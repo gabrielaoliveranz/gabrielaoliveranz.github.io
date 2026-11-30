@@ -820,3 +820,10 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
   .tst3 .who3 footer .rl{grid-area:rl;justify-self:start;margin-top:18px;column-gap:14px}
   .tst3 .who3 .rl .stars{font-size:16px;letter-spacing:2px}
 }
+/* review on phones: name, business, then link + stars, all beside the avatar (1 Dec 2026) */
+@media (max-width:640px){
+  .tst3 .who3{grid-template-areas:"av nm" "av co" ". rl";align-items:start}
+  .tst3 .who3 .av{align-self:center}
+  .tst3 .who3 footer .rl{margin-top:8px;column-gap:10px;row-gap:4px;align-items:center}
+  .tst3 .who3 .rl .stars{font-size:14px;letter-spacing:1px}
+}
