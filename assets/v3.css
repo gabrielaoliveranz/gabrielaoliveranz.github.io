@@ -827,3 +827,18 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
   .tst3 .who3 footer .rl{margin-top:8px;column-gap:10px;row-gap:4px;align-items:center}
   .tst3 .who3 .rl .stars{font-size:14px;letter-spacing:1px}
 }
+
+/* hero example switcher (assets/hero-examples.js): café, online shop, trades */
+.hx{min-width:0}
+.hx-tabs{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 12px;margin-bottom:20px}
+.hx-lab{font:500 14px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hx-tabs [role=tablist]{display:flex;gap:4px;padding:4px;background:#fff;border-radius:999px;box-shadow:0 0 0 1px rgba(16,27,46,.08),0 8px 20px -12px rgba(16,27,46,.3)}
+.hx-tabs [role=tab]{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px var(--label);cursor:pointer;transition:background .2s,color .2s}
+.hx-tabs [role=tab]:hover{background:#eef3f8}
+.hx-tabs [role=tab][aria-selected=true]{background:var(--navy);color:#fff}
+.hx-tabs [role=tab]:focus-visible{outline:3px solid #2e6fb0;outline-offset:2px}
+.cluster .cc,.cluster .chip2{transition:opacity .22s ease,transform .22s ease}
+.cluster.hx-out .cc,.cluster.hx-out .chip2{opacity:0;transform:translateY(6px)}
+.cluster .draw,.cluster .area,.cluster .bars rect{transition:none}
+@media (max-width:900px){.hx-tabs{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.cluster .cc,.cluster .chip2,.hx-tabs [role=tab]{transition:none}.cluster.hx-out .cc,.cluster.hx-out .chip2{opacity:1;transform:none}}
