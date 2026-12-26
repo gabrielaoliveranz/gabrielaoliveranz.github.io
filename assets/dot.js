@@ -1,0 +1,214 @@
+/* Dot, Gabriela's website assistant.
+   Adds a chat bubble to the bottom corner. Questions go to a small Cloudflare Worker
+   (repo microapps, folder dot-assistant), which answers with Claude using only the facts
+   Gabriela wrote. The conversation is not stored anywhere: it lives in this page until
+   the visitor closes or leaves it. Only anonymous counts are kept (opened, asked, contacted). */
+(() => {
+  if (window.__dot) return; window.__dot = true;
+  const API = 'https://dot-assistant.plainmoney.workers.dev';
+  const EMAIL = 'hello@gabrielaolivera.nz';
+  const MAX_CHARS = 500, MAX_TURNS = 15, MIN_WORK = 1200;
+  const DOWN = "I can't answer right now. Please email " + EMAIL + " and Gabriela will reply within 2 working days.";
+  const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* the stylesheet sits next to this file */
+  const me = document.currentScript && document.currentScript.src;
+  const css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = me ? me.replace(/dot\.js(\?.*)?$/, 'dot.css$1') : '/assets/dot.css';
+  document.head.appendChild(css);
+
+  /* Perch Dot: a sky-blue ball sitting on the three bars of the logo */
+  const DOT = `<ellipse cx="60" cy="114" rx="40" ry="4" fill="#101b2e" opacity=".14" filter="url(#dotg-soft)"/>
+<g class="pb pb1"><rect x="14" y="74" width="22" height="40" rx="6" fill="url(#dotg-barA)"/><rect class="lit lit1" x="14" y="74" width="22" height="40" rx="6" fill="#4fc3ff"/><rect x="18" y="78" width="4" height="30" rx="2" fill="#fff" opacity=".18"/></g>
+<g class="pb pb2"><rect x="44" y="56" width="22" height="58" rx="6" fill="url(#dotg-barB)"/><rect class="lit lit2" x="44" y="56" width="22" height="58" rx="6" fill="#4fc3ff"/><rect x="48" y="60" width="4" height="48" rx="2" fill="#fff" opacity=".18"/></g>
+<g class="pb pb3"><rect x="74" y="66" width="22" height="48" rx="6" fill="url(#dotg-barB)"/><rect class="lit lit3" x="74" y="66" width="22" height="48" rx="6" fill="#4fc3ff"/><rect x="78" y="70" width="4" height="38" rx="2" fill="#fff" opacity=".18"/></g>
+<g class="mover">
+ <g class="legs"><g class="sw1"><rect x="78.5" y="58" width="5" height="15" rx="2.5" fill="#3fb4f2"/><ellipse cx="81" cy="73.5" rx="4.5" ry="3" fill="#1e86cf"/></g><g class="sw2"><rect x="88" y="58" width="5" height="15" rx="2.5" fill="#3fb4f2"/><ellipse cx="90.5" cy="73.5" rx="4.5" ry="3" fill="#1e86cf"/></g></g>
+ <g class="body3">
+  <ellipse cx="66" cy="44" rx="5.5" ry="8.5" fill="url(#dotg-dg)"/>
+  <g class="armw"><ellipse cx="104" cy="44" rx="5.5" ry="8.5" fill="url(#dotg-dg)"/></g>
+  <circle cx="85" cy="40" r="22" fill="url(#dotg-dg)"/><circle cx="85" cy="40" r="22" fill="url(#dotg-rim)"/>
+  <ellipse cx="77" cy="26" rx="8.5" ry="4.5" fill="#fff" opacity=".6" filter="url(#dotg-soft)"/>
+  <ellipse cx="75" cy="44" rx="4" ry="2.6" fill="#ff8fab" opacity=".55" filter="url(#dotg-soft)"/>
+  <ellipse cx="95" cy="44" rx="4" ry="2.6" fill="#ff8fab" opacity=".55" filter="url(#dotg-soft)"/>
+  <g class="blink"><g class="look"><ellipse cx="79" cy="38" rx="3" ry="4" fill="#101b2e"/><ellipse cx="91" cy="38" rx="3" ry="4" fill="#101b2e"/><circle cx="80" cy="36.4" r="1.1" fill="#fff"/><circle cx="92" cy="36.4" r="1.1" fill="#fff"/></g></g>
+  <path d="M82 45.5 q3 2.8 6 0" stroke="#101b2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g class="specs3" fill="rgba(255,255,255,.25)" stroke="#101b2e" stroke-width="1.6"><circle cx="79" cy="38.5" r="5.2"/><circle cx="91" cy="38.5" r="5.2"/><path d="M84.2 37.8 q.8 -1.4 1.6 0" fill="none"/></g>
+ </g>
+</g>`;
+  const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="dotg-dg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#d9f4ff"/><stop offset=".35" stop-color="#7fd5ff"/><stop offset=".75" stop-color="#3fb4f2"/><stop offset="1" stop-color="#1e86cf"/></radialGradient>
+<radialGradient id="dotg-rim" cx="50%" cy="20%" r="85%"><stop offset=".7" stop-color="#0b3f73" stop-opacity="0"/><stop offset="1" stop-color="#0b3f73" stop-opacity=".35"/></radialGradient>
+<linearGradient id="dotg-barA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d82c6"/><stop offset="1" stop-color="#2e6fb0"/></linearGradient>
+<linearGradient id="dotg-barB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#245a9a"/><stop offset="1" stop-color="#1a4a82"/></linearGradient>
+<filter id="dotg-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs></svg>`;
+  const ICON = {
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
+  };
+  /* quick questions answer from here, without calling the Worker */
+  const QUICK = {
+    'What do you do?': ["Gabriela helps small businesses across New Zealand turn the numbers they already have into clear answers: sales, costs, margins and stock. You get a dashboard and a plain-English summary of what to do next.", false],
+    'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. What kind of business do you run?", false],
+    'How do I start?': ["Email Gabriela at " + EMAIL + ", or use the contact form, and tell her what you need. She replies within 2 working days with the plan that fits and her service catalogue.", true]
+  };
+
+  const root = document.createElement('div');
+  root.className = 'dot-root';
+  root.innerHTML = DEFS + `
+<div class="dot-launch" id="dotLaunch">
+  <div class="dot-teaser" id="dotTeaser" hidden>
+    <button type="button" class="dot-teaser-open" id="dotTeaserOpen">Hi! I'm <b>Dot</b> 👋 Got a question about your numbers?</button>
+    <button type="button" class="dot-teaser-x" id="dotTeaserX" aria-label="Hide this message">${ICON.x}</button>
+  </div>
+  <button type="button" class="dot-bub" id="dotBub" aria-expanded="false" aria-controls="dotPanel" aria-label="Chat with Dot, Gabriela's assistant"><svg class="dot-c" viewBox="52 14 64 64" aria-hidden="true" focusable="false">${DOT}</svg></button>
+</div>
+<section class="dot-panel" id="dotPanel" role="dialog" aria-labelledby="dotName" hidden>
+  <div class="dot-head">
+    <div class="dot-av"><svg class="dot-c" id="dotHead" viewBox="52 14 64 64" aria-hidden="true" focusable="false">${DOT}</svg></div>
+    <div><h2 class="dot-name" id="dotName">Dot</h2><span class="dot-status">Gabriela's assistant</span></div>
+    <div class="dot-hbtns">
+      <button type="button" class="dot-ibtn" id="dotAgain" aria-label="Start a new chat" title="Start a new chat">${ICON.again}</button>
+      <button type="button" class="dot-ibtn" id="dotClose" aria-label="Close chat" title="Close chat">${ICON.x}</button>
+    </div>
+  </div>
+  <div class="dot-log" id="dotLog" role="log" aria-live="polite"></div>
+  <div class="dot-quick" id="dotQuick"></div>
+  <form class="dot-form" id="dotForm">
+    <label for="dotIn" class="dot-sr">Your question</label>
+    <input class="dot-in" id="dotIn" type="text" placeholder="Ask about Gabriela's services" autocomplete="off" maxlength="${MAX_CHARS}" enterkeyhint="send">
+    <button class="dot-send" id="dotSend" type="submit" aria-label="Send">${ICON.send}</button>
+  </form>
+  <p class="dot-fine">Dot is an AI assistant and can make mistakes. Please don't share personal or business details here. <a href="/privacy/#dot">Privacy</a></p>
+</section>`;
+  document.body.appendChild(root);
+
+  const $ = id => document.getElementById(id);
+  const launch = $('dotLaunch'), bub = $('dotBub'), teaser = $('dotTeaser'), panel = $('dotPanel'), log = $('dotLog'),
+        quick = $('dotQuick'), form = $('dotForm'), input = $('dotIn'), send = $('dotSend'), head = $('dotHead');
+  const bubDot = bub.querySelector('.dot-c');
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const linkify = t => esc(t).replace(/hello@gabrielaolivera\.nz/g, `<a href="mailto:${EMAIL}">${EMAIL}</a>`);
+  const replay = (el, c) => { if (!el || rm()) return; el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: k => { try { sessionStorage.setItem(k, '1'); } catch (e) {} } };
+
+  /* anonymous counts: GoatCounter (already on the site) and a daily total on the Worker */
+  const count = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title, event: true }); } catch (e) {} };
+  const ping = type => { try { fetch(API + '/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type }), keepalive: true }).catch(() => {}); } catch (e) {} };
+
+  function add(text, who, cta) {
+    const d = document.createElement('div');
+    d.className = 'dot-msg ' + (who === 'me' ? 'dot-me' : 'dot-bot');
+    d.innerHTML = (who === 'me' ? esc(text) : linkify(text)) +
+      (cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
+    log.appendChild(d);
+    /* a long answer opens at its first line, not its last */
+    if (who !== 'me' && d.offsetHeight > log.clientHeight * 0.6) log.scrollTop = Math.max(0, d.offsetTop - 12); else scroll();
+  }
+
+  let hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
+
+  function setWork(on) {
+    [head, log.querySelector('.dot-intro .dot-c')].forEach(el => {
+      if (!el) return;
+      if (on) { if (!rm()) el.classList.add('work'); }
+      else { el.classList.remove('work'); replay(el, 'done'); }
+    });
+  }
+  function setBusy(on) { busy = on; send.disabled = on; quick.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
+
+  async function think(q) {
+    if (QUICK[q]) return { reply: QUICK[q][0], cta: QUICK[q][1], flag: 'none' };
+    try {
+      const r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.concat([{ role: 'user', content: q }]) }) });
+      const j = await r.json();
+      if (!j || typeof j.reply !== 'string') throw 0;
+      return j;
+    } catch (e) { return { reply: DOWN, cta: true, flag: 'none' }; }
+  }
+
+  async function ask(q) {
+    q = (q || '').trim();
+    if (busy || ended || !q) return;
+    if (q.length > MAX_CHARS) { add('Could you shorten that a little? I can read up to 500 characters at a time.', 'bot'); return; }
+    if (turns >= MAX_TURNS) { add("That's all I can answer for now. For anything else, email " + EMAIL + '.', 'bot', true); return; }
+    turns++; setBusy(true); quick.hidden = true; add(q, 'me'); setWork(true);
+    if (!asked) { asked = true; count('dot-question', 'Dot: first question'); }
+    const ty = document.createElement('div');
+    ty.className = 'dot-msg dot-bot dot-typing';
+    ty.innerHTML = 'Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';
+    log.appendChild(ty); scroll();
+    const t0 = Date.now();
+    const r = await think(q);
+    const wait = MIN_WORK - (Date.now() - t0);
+    if (wait > 0) await new Promise(x => setTimeout(x, wait));
+    ty.remove(); setWork(false); add(r.reply, 'bot', !!r.cta);
+    hist.push({ role: 'user', content: q }, { role: 'assistant', content: r.reply });
+    setBusy(false);
+    if (r.flag === 'end') endChat(); else if (!panel.hidden) input.focus({ preventScroll: true });
+  }
+
+  function endChat() {
+    ended = true; input.disabled = true; input.placeholder = 'Chat ended'; send.disabled = true; quick.hidden = true;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dot-cta'; b.textContent = 'Start a new chat';
+    b.addEventListener('click', restart);
+    log.appendChild(b); scroll(); b.focus();
+  }
+
+  function restart() {
+    if (busy) return;
+    hist = []; turns = 0; ended = false; started = false;
+    input.disabled = false; input.placeholder = "Ask about Gabriela's services"; send.disabled = false; quick.hidden = false;
+    open();
+  }
+
+  function open() {
+    panel.hidden = false; launch.hidden = true; bub.setAttribute('aria-expanded', 'true');
+    store.set('dot-teased');
+    if (!openedOnce) { openedOnce = true; ping('open'); count('dot-open', 'Dot: opened'); }
+    if (!started) {
+      started = true;
+      log.innerHTML = `<div class="dot-intro"><svg class="dot-c" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
+      replay(log.querySelector('.dot-intro .dot-c'), 'hello');
+      setTimeout(() => add('I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', 'bot'), rm() ? 0 : 500);
+    }
+    replay(head, 'hello');
+    input.focus({ preventScroll: true });
+  }
+
+  function close(back) {
+    panel.hidden = true; launch.hidden = false; teaser.hidden = true; bub.setAttribute('aria-expanded', 'false');
+    replay(bubDot, 'hello');
+    if (back !== false) bub.focus({ preventScroll: true });
+  }
+
+  quick.innerHTML = Object.keys(QUICK).map(q => `<button type="button">${esc(q)}</button>`).join('');
+  quick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+  bub.addEventListener('click', open);
+  $('dotTeaserOpen').addEventListener('click', open);
+  $('dotTeaserX').addEventListener('click', () => { teaser.hidden = true; store.set('dot-teased'); bub.focus(); });
+  $('dotClose').addEventListener('click', () => close());
+  $('dotAgain').addEventListener('click', restart);
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+
+  /* "Get in touch with Gabriela": counted, the chat closes, and the site's own contact form
+     opens (the page scripts open it for any "Get in touch" link; without them it is a mailto link).
+     Runs in the capture phase on window so it happens before the page's handler. */
+  window.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('.dot-cta[href^="mailto:"]');
+    if (!a) return;
+    ping('contact'); count('dot-contact', 'Dot: contact clicked');
+    if (document.getElementById('cmodal')) close(); /* focus goes back to the bubble when the form closes */
+  }, true);
+
+  /* say hello once per visit, then a small wave now and then while waiting */
+  if (!store.get('dot-teased')) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; replay(bubDot, 'hello'); } }, 4000);
+  else setTimeout(() => replay(bubDot, 'hello'), 1400);
+  setInterval(() => { if (panel.hidden && !document.hidden) replay(bubDot, 'hello'); }, 15000);
+})();

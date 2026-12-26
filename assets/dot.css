@@ -1,0 +1,137 @@
+/* Dot, the chat assistant in the bottom corner of every page.
+   Loaded by assets/dot.js. Uses the site's own fonts and brand colours (see v3.css).
+   Every class starts with "dot-" so nothing clashes with the page styles. */
+@font-face{font-family:'Archivo';font-weight:500 900;font-display:swap;src:url("fonts/archivo-latin.woff2") format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400 700;font-display:swap;src:url("fonts/source-sans-3-latin.woff2") format('woff2')}
+
+.dot-root{--d-navy:#101b2e;--d-navy2:#16233a;--d-blue:#1a4a82;--d-blue2:#2e6fb0;--d-sky:#4fc3ff;--d-paper:#faf8f3;--d-cream:#e8e8e3;--d-ink:#201c17;--d-body:#3d3a34;--d-muted:#5f5a51;--d-line:#dcd9d0;--d-tint:#e3eefa;
+  --d-label:"Archivo",system-ui,sans-serif;--d-sans:"Source Sans 3",system-ui,sans-serif;
+  font:16px/1.5 var(--d-sans);color:var(--d-ink)}
+.dot-root *,.dot-root *::before,.dot-root *::after{box-sizing:border-box}
+.dot-root [hidden]{display:none!important}
+.dot-root button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dot-root :focus-visible{outline:3px solid var(--d-blue2);outline-offset:3px}
+.dot-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the back-to-top button moves up so it sits above Dot */
+.totop{bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+
+/* ---------- the character: Perch Dot ---------- */
+.dot-c{display:block;overflow:visible}
+.dot-c .blink{transform-box:fill-box;transform-origin:center;animation:dot-blink 4.6s infinite}
+.dot-c .look{animation:dot-look 9s ease-in-out infinite}
+.dot-c .body3{transform-box:view-box;transform-origin:85px 64px;animation:dot-idle 6s ease-in-out infinite}
+.dot-c .armw{transform-box:fill-box;transform-origin:50% 12%}
+.dot-c .sw1,.dot-c .sw2{transform-box:fill-box;transform-origin:50% 0;animation:dot-swing 2.4s ease-in-out infinite}
+.dot-c .sw2{animation-delay:.6s}
+.dot-c .pb{transform-box:fill-box;transform-origin:50% 100%}
+.dot-c .specs3{opacity:0;transition:opacity .25s}
+.dot-c .legs{transition:opacity .2s}
+.dot-c .lit{opacity:0}
+@keyframes dot-blink{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+@keyframes dot-look{0%,25%{transform:none}32%,48%{transform:translate(-2px,.5px)}55%,70%{transform:translate(2px,-.5px)}78%,100%{transform:none}}
+@keyframes dot-idle{0%,70%,100%{transform:none}78%{transform:scale(1.05,.94)}86%{transform:translateY(-6px) scale(.97,1.04)}94%{transform:none}}
+@keyframes dot-swing{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+/* hello: a jump and a wave */
+.dot-c.hello .body3{animation:dot-cheer .9s ease-out 1}
+.dot-c.hello .armw{animation:dot-wave 1.2s ease-in-out 1}
+@keyframes dot-cheer{0%{transform:none}30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:scale(1.06,.94)}100%{transform:none}}
+@keyframes dot-wave{0%,100%{transform:none}25%{transform:rotate(-150deg)}45%{transform:rotate(-115deg)}65%{transform:rotate(-150deg)}85%{transform:rotate(-120deg)}}
+/* working: glasses on, hopping from bar to bar; the bar he lands on lights up */
+.dot-c.work .specs3{opacity:1}
+.dot-c.work .legs{opacity:0}
+.dot-c.work .body3{animation:none}
+.dot-c.work .armw{transform:rotate(-30deg)}
+.dot-c.work .look{animation:none;transform:translate(-2px,2px)}
+.dot-c.work .mover{animation:dot-bars 2.6s ease-in-out infinite}
+.dot-c.work .pb1{animation:dot-grow 1.3s ease-in-out infinite}
+.dot-c.work .pb2{animation:dot-grow 1.3s ease-in-out .25s infinite}
+.dot-c.work .pb3{animation:dot-grow 1.3s ease-in-out .5s infinite}
+.dot-c.work .lit1{animation:dot-lit1 2.6s ease-in-out infinite}
+.dot-c.work .lit2{animation:dot-lit2 2.6s ease-in-out infinite}
+.dot-c.work .lit3{animation:dot-lit3 2.6s ease-in-out infinite}
+@keyframes dot-bars{0%{transform:none}12%{transform:translate(-15px,-24px)}25%{transform:translate(-30px,-10px)}37%{transform:translate(-45px,-22px)}50%{transform:translate(-60px,8px)}62%{transform:translate(-45px,-22px)}75%{transform:translate(-30px,-10px)}87%{transform:translate(-15px,-24px)}100%{transform:none}}
+@keyframes dot-lit1{0%,40%{opacity:0}48%,54%{opacity:.95}62%,100%{opacity:0}}
+@keyframes dot-lit2{0%,15%{opacity:0}23%,29%{opacity:.95}37%,65%{opacity:0}73%,79%{opacity:.95}87%,100%{opacity:0}}
+@keyframes dot-lit3{0%,6%{opacity:.95}14%,88%{opacity:0}96%,100%{opacity:.95}}
+@keyframes dot-grow{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1.08)}}
+/* in the small circles he stays in place: bobs, reads, and his bar pulses */
+.dot-av .dot-c.work .mover,.dot-bub .dot-c.work .mover{animation:none}
+.dot-av .dot-c.work .legs{opacity:1}
+.dot-av .dot-c.work .body3{animation:dot-bob .65s ease-in-out infinite}
+.dot-av .dot-c.work .look{animation:dot-read 1.3s ease-in-out infinite}
+.dot-av .dot-c.work .lit3{animation:dot-pulse 1.3s ease-in-out infinite}
+.dot-av .dot-c.work .sw1,.dot-av .dot-c.work .sw2{animation-duration:.65s}
+@keyframes dot-bob{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.02,.98)}}
+@keyframes dot-read{0%,100%{transform:translate(-2px,1.5px)}50%{transform:translate(2px,1.5px)}}
+@keyframes dot-pulse{0%,100%{opacity:.15}50%{opacity:.95}}
+/* done: a little jump */
+.dot-c.done .body3{animation:dot-cheer .9s ease-out 1}
+
+/* ---------- the bubble in the corner ---------- */
+.dot-launch{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:flex-end;gap:12px}
+.dot-bub{position:relative;width:72px;height:72px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 50% 35%,#fff,#eef4f9);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--d-sky),0 16px 34px -12px rgba(16,27,46,.6);display:grid;place-items:center;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.dot-bub:hover{transform:scale(1.07) rotate(-3deg)}
+.dot-bub .dot-c{width:76px;height:76px;margin-top:6px}
+.dot-bub::after{content:"";position:absolute;top:7px;right:8px;width:12px;height:12px;border-radius:50%;background:#1f9d5c;box-shadow:0 0 0 2.5px #fff}
+.dot-teaser{position:relative;background:var(--d-paper);color:var(--d-ink);border:1px solid var(--d-line);border-radius:18px 18px 4px 18px;padding:12px 40px 12px 16px;font-size:15px;line-height:1.4;max-width:240px;box-shadow:0 12px 28px -12px rgba(16,27,46,.45);animation:dot-pop .45s cubic-bezier(.3,1.4,.5,1) both}
+.dot-teaser-open{all:unset;cursor:pointer;display:block}
+.dot-teaser-open:focus-visible{outline:3px solid var(--d-blue2);outline-offset:6px;border-radius:6px}
+.dot-teaser b{font-family:var(--d-label);font-weight:700}
+.dot-teaser-x{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--d-muted);display:grid;place-items:center}
+.dot-teaser-x:hover{background:var(--d-cream);color:var(--d-ink)}
+.dot-teaser-x svg{width:14px;height:14px}
+@keyframes dot-pop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+@media (max-width:480px){.dot-bub{width:64px;height:64px}.dot-bub .dot-c{width:68px;height:68px}.dot-teaser{max-width:200px;font-size:14px}.totop{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}}
+
+/* ---------- the chat panel ---------- */
+.dot-panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:75;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100dvh - 120px));background:var(--d-paper);border:1px solid var(--d-line);border-radius:18px;box-shadow:0 30px 70px -24px rgba(16,27,46,.55);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:dot-open .3s cubic-bezier(.3,1.3,.5,1)}
+@keyframes dot-open{from{opacity:0;transform:scale(.85) translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:480px){.dot-panel{right:8px;left:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:calc(100dvh - 16px - env(safe-area-inset-bottom,0px))}}
+.dot-head{background:var(--d-navy);color:#fff;display:flex;gap:12px;align-items:center;padding:12px 10px 12px 14px;flex:none}
+.dot-av{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#e3edf6);display:grid;place-items:center;overflow:hidden;flex:none}
+.dot-av .dot-c{width:54px;height:54px;margin-top:4px}
+.dot-name{font:700 17px/1.2 var(--d-label);display:block;margin:0}
+.dot-status{font-size:14px;color:#c9d6ea;display:flex;align-items:center;gap:6px}
+.dot-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71;flex:none}
+.dot-hbtns{margin-left:auto;display:flex;gap:4px}
+.dot-ibtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--d-navy2);color:#fff;display:grid;place-items:center}
+.dot-ibtn:hover{background:var(--d-blue)}
+.dot-ibtn svg{width:18px;height:18px}
+.dot-head .dot-ibtn:focus-visible{outline-color:var(--d-sky)}
+.dot-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
+.dot-intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 8px 8px}
+.dot-intro .dot-c{width:140px;height:140px}
+.dot-intro-t{font:700 19px/1.2 var(--d-label);margin-top:4px}
+.dot-intro-s{color:var(--d-muted);font-size:14px}
+.dot-msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.45;overflow-wrap:anywhere;animation:dot-in .3s ease-out}
+@keyframes dot-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dot-bot{background:var(--d-tint);color:var(--d-ink);border-bottom-left-radius:5px;align-self:flex-start}
+.dot-bot a{color:var(--d-blue);font-weight:600;text-underline-offset:2px}
+.dot-me{background:var(--d-navy);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.dot-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:999px;background:var(--d-navy);color:#fff!important;font:600 15px var(--d-label);text-decoration:none;border:0}
+.dot-cta:hover{background:var(--d-blue)}
+.dot-log>.dot-cta{align-self:center;margin-top:4px}
+.dot-typing{display:flex;align-items:center;gap:6px;color:var(--d-muted);font-size:14px;font-style:italic}
+.dot-typing i{width:6px;height:6px;border-radius:50%;background:var(--d-blue2);animation:dot-tp 1s infinite}
+.dot-typing i:nth-child(2){animation-delay:.15s}.dot-typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot-tp{50%{opacity:.25;transform:translateY(-3px)}}
+.dot-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;flex:none}
+.dot-quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--d-blue);background:transparent;color:var(--d-blue);font:600 14px var(--d-label);transition:background .2s,color .2s}
+.dot-quick button:hover{background:var(--d-blue);color:#fff}
+.dot-form{display:flex;gap:8px;padding:12px 16px 8px;border-top:1px solid var(--d-line);flex:none;margin:0}
+.dot-in{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1.5px solid #b9b5aa;background:#fff;color:var(--d-ink);padding:0 14px;font:16px var(--d-sans)}
+.dot-in::placeholder{color:#6f695f}
+.dot-in:focus-visible{outline:3px solid var(--d-blue2);outline-offset:1px}
+.dot-in:disabled{background:var(--d-cream)}
+.dot-send{width:46px;height:46px;flex:none;border-radius:12px;border:0;background:var(--d-navy);color:#fff;display:grid;place-items:center}
+.dot-send:hover{background:var(--d-blue)}
+.dot-send:disabled{opacity:.5;cursor:default}
+.dot-send svg{width:20px;height:20px}
+.dot-fine{font-size:14px;line-height:1.4;color:var(--d-muted);text-align:center;margin:0;padding:0 16px 12px;flex:none}
+.dot-fine a{color:var(--d-blue)}
+
+@media (prefers-reduced-motion:reduce){
+  .dot-root *,.dot-root *::before,.dot-root *::after{animation:none!important;transition:none!important}
+}
+@media print{.dot-root{display:none!important}}

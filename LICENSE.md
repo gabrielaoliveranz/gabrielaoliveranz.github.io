@@ -60,6 +60,11 @@ covers it, rather than a software licence like MIT.
   GoatCounter's server anyway, so a local copy would add a file to keep in
   sync without keeping any traffic off a third party. Described in the
   privacy policy (sections 02 and 06).
+- **Dot** (`assets/dot.js`, `assets/dot.css`): the website chat assistant and
+  its character, made for this site. All rights reserved. Nothing is loaded
+  from a third party to show it; questions typed into it go to Gabriela's own
+  Cloudflare Worker (repo `microapps`, folder `dot-assistant`), which calls
+  Anthropic's Claude API. Described in the privacy policy (sections 02 and 06).
 - **`assets/video/promo-1080.mp4`** — the home page promo video, made for
   this site (animation, voiceover and captions). All rights reserved, like
   the headshot it includes. Its music is "Corporate Advertising" by
