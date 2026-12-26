@@ -17,6 +17,8 @@ const PAGES = [
   "newsletter/ai-and-customer-data/index.html",
   "newsletter/predict-your-income/index.html",
   "newsletter/margin-vs-markup/index.html",
+  "newsletter/hour-worth/index.html",
+  "newsletter/best-customers/index.html",
   "terms/index.html",
 ];
 
