@@ -111,6 +111,7 @@
 .dot-me{background:var(--d-navy);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
 .dot-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:999px;background:var(--d-navy);color:#fff!important;font:600 15px var(--d-label);text-decoration:none;border:0}
 .dot-cta:hover{background:var(--d-blue)}
+.dot-more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--d-blue);font:600 15px var(--d-label);text-underline-offset:3px}
 .dot-log>.dot-cta{align-self:center;margin-top:4px}
 .dot-typing{display:flex;align-items:center;gap:4px;color:var(--d-muted);font-size:14px;font-style:italic;padding:12px 18px 8px 10px}
 .dot-typing .dot-c{width:96px;height:96px;flex:none}
@@ -118,9 +119,9 @@
 .dot-typing i{width:6px;height:6px;border-radius:50%;background:var(--d-blue2);animation:dot-tp 1s infinite}
 .dot-typing i:nth-child(2){animation-delay:.15s}.dot-typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot-tp{50%{opacity:.25;transform:translateY(-3px)}}
-.dot-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;flex:none}
+.dot-quick{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 12px;flex:none}
 .dot-quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--d-blue);background:transparent;color:var(--d-blue);font:600 14px var(--d-label);transition:background .2s,color .2s}
-.dot-quick button:hover{background:var(--d-blue);color:#fff}
+@media (hover:hover){.dot-quick button:hover{background:var(--d-blue);color:#fff}}
 .dot-form{display:flex;gap:8px;padding:12px 16px 8px;border-top:1px solid var(--d-line);flex:none;margin:0}
 .dot-in{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1.5px solid #b9b5aa;background:#fff;color:var(--d-ink);padding:0 14px;font:16px var(--d-sans)}
 .dot-in::placeholder{color:#6f695f}

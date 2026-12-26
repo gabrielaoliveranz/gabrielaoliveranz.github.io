@@ -48,12 +48,20 @@
     again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
   };
-  /* quick questions answer from here, without calling the Worker */
+  /* suggested questions: answered from here (Gabriela's own facts), without calling the Worker.
+     After every answer Dot offers the next ones the visitor hasn't asked yet. */
+  const CASE = '/case-studies/litchfields-grain/';
   const QUICK = {
-    'What do you do?': ["Gabriela helps small businesses across New Zealand turn the numbers they already have into clear answers: sales, costs, margins and stock. You get a dashboard and a plain-English summary of what to do next.", false],
-    'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. What kind of business do you run?", false],
-    'How do I start?': ["Email Gabriela at " + EMAIL + ", or use the contact form, and tell her what you need. She replies within 2 working days with the plan that fits and her service catalogue.", true]
+    'What services does Gabriela offer?': ["Gabriela offers three plans, each at a fixed price confirmed in writing: a One-off Snapshot Report (the place to start), a Quarterly Check-in, and a Quarterly Growth Dashboard in Power BI. All of them turn the numbers you already have into a dashboard and a plain-English summary of what to do next.", false],
+    'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. Gabriela works with small businesses across New Zealand. What kind of business do you run?", false],
+    'How do I start?': ["Email Gabriela at " + EMAIL + ", or use the contact form, and tell her what you need. She replies within 2 working days with the plan that fits and her service catalogue.", true],
+    'How much does it cost?': ["Every plan has a fixed price, confirmed in writing before any work starts. It depends on how many data sources you have and how much preparation they need. Email " + EMAIL + " and Gabriela will send her service catalogue with prices.", true],
+    'Which systems does she use?': ["Xero, MYOB, QuickBooks, Shopify, Square, Lightspeed, Unleashed, Cin7, Excel, Google Sheets, Power BI, CSV exports and bank statements. You don't need Xero, and there's no new software to install.", false],
+    'How long does it take?': ["About 2 weeks once all your data is in: first findings within a week and the final dashboard within 2 weeks (the Growth Dashboard can take up to 4). Then a walkthrough call, and a check-in 30 days later.", false],
+    'Is my data safe?': ["Yes. Your files are shared through a private OneDrive folder with two-step verification and worked on an encrypted laptop, by Gabriela only. AI is never used with client data, and everything is deleted within 30 days of the project ending.", false],
+    'Can I see an example?': ["Yes. For Litchfields Grain, a family-run maize company in Te Puke, Gabriela combined three sets of records into one dashboard. It showed which products bring most of the sales and that price is their main lever.", false, { href: CASE, text: 'Read the case study' }]
   };
+  const ORDER = ['What services does Gabriela offer?', 'Is this for my business?', 'How do I start?', 'How much does it cost?', 'Can I see an example?', 'Which systems does she use?', 'How long does it take?', 'Is my data safe?'];
 
   const root = document.createElement('div');
   root.className = 'dot-root';
@@ -100,17 +108,18 @@
   const count = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title, event: true }); } catch (e) {} };
   const ping = type => { try { fetch(API + '/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type }), keepalive: true }).catch(() => {}); } catch (e) {} };
 
-  function add(text, who, cta) {
+  function add(text, who, cta, link) {
     const d = document.createElement('div');
     d.className = 'dot-msg ' + (who === 'me' ? 'dot-me' : 'dot-bot');
     d.innerHTML = (who === 'me' ? esc(text) : linkify(text)) +
+      (link ? `<br><a class="dot-more" href="${esc(link.href)}">${esc(link.text)}</a>` : '') +
       (cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
     log.appendChild(d);
     /* a long answer opens at its first line, not its last */
     if (who !== 'me' && d.offsetHeight > log.clientHeight * 0.6) log.scrollTop = Math.max(0, d.offsetTop - 12); else scroll();
   }
 
-  let hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
+  let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
 
   function setWork(on) {
     [head].forEach(el => {
@@ -122,7 +131,7 @@
   function setBusy(on) { busy = on; send.disabled = on; quick.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
 
   async function think(q) {
-    if (QUICK[q]) return { reply: QUICK[q][0], cta: QUICK[q][1], flag: 'none' };
+    if (QUICK[q]) return { reply: QUICK[q][0], cta: QUICK[q][1], link: QUICK[q][2], flag: 'none' };
     try {
       const r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.concat([{ role: 'user', content: q }]) }) });
       const j = await r.json();
@@ -136,7 +145,7 @@
     if (busy || ended || !q) return;
     if (q.length > MAX_CHARS) { add('Could you shorten that a little? I can read up to 500 characters at a time.', 'bot'); return; }
     if (turns >= MAX_TURNS) { add("That's all I can answer for now. For anything else, email " + EMAIL + '.', 'bot', true); return; }
-    turns++; setBusy(true); quick.hidden = true; add(q, 'me'); setWork(true);
+    turns++; setBusy(true); add(q, 'me'); setWork(true);
     if (!asked) { asked = true; count('dot-question', 'Dot: first question'); }
     const ty = document.createElement('div');
     ty.className = 'dot-msg dot-bot dot-typing';
@@ -147,7 +156,8 @@
     const r = await think(q);
     const wait = MIN_WORK - (Date.now() - t0);
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
-    ty.remove(); setWork(false); add(r.reply, 'bot', !!r.cta);
+    if (QUICK[q]) askedQ.add(q);
+    ty.remove(); setWork(false); suggest(); add(r.reply, 'bot', !!r.cta, r.link);
     hist.push({ role: 'user', content: q }, { role: 'assistant', content: r.reply });
     setBusy(false);
     if (r.flag === 'end') endChat(); else if (!panel.hidden) input.focus({ preventScroll: true });
@@ -163,7 +173,7 @@
 
   function restart() {
     if (busy) return;
-    hist = []; turns = 0; ended = false; started = false;
+    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); suggest();
     input.disabled = false; input.placeholder = "Ask about Gabriela's services"; send.disabled = false; quick.hidden = false;
     open();
   }
@@ -188,7 +198,14 @@
     if (back !== false) bub.focus({ preventScroll: true });
   }
 
-  quick.innerHTML = Object.keys(QUICK).map(q => `<button type="button">${esc(q)}</button>`).join('');
+  /* three suggestions to start, then two at a time (the next ones not asked yet) so answers keep their room;
+     when all are used, typing is the way */
+  function suggest() {
+    const next = ORDER.filter(q => !askedQ.has(q)).slice(0, turns ? 2 : 3);
+    quick.innerHTML = next.map(q => `<button type="button">${esc(q)}</button>`).join('');
+    quick.hidden = !next.length || ended;
+  }
+  suggest();
   quick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
   form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
   bub.addEventListener('click', open);
