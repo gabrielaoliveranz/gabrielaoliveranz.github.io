@@ -842,3 +842,17 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 .cluster .draw,.cluster .area,.cluster .bars rect{transition:none}
 @media (max-width:900px){.hx-tabs{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){.cluster .cc,.cluster .chip2,.hx-tabs [role=tab]{transition:none}.cluster.hx-out .cc,.cluster.hx-out .chip2{opacity:1;transform:none}}
+
+/* phones: under the chart, revenue and profitability side by side, so no example loses its numbers */
+@media (max-width:640px){
+  .hx .cluster{display:flex!important;flex-wrap:wrap;gap:12px}
+  .hx .cluster .c1{order:1;flex:1 1 100%}
+  .hx .cluster .chip2{order:2;flex:0 0 86%;max-width:86%;margin:-26px 14px 2px auto}
+  .hx .cluster .c2,.hx .cluster .c3{display:block!important;order:3;flex:1 1 calc(50% - 6px);position:static;width:auto;padding:14px}
+  .hx .cluster .cl-note{order:4;flex:1 1 100%;margin-top:0}
+  .hx .cluster .c2 .bars{display:none}
+  .hx .cluster .c2 .big{font-size:30px;margin-top:10px}
+  .hx .cluster .c3 .ring{flex-direction:column;gap:8px}
+  .hx .cluster .c3 .ring li:not(:first-child){display:none}
+  .hx .cluster .c3 .ring svg{width:80px;height:80px;flex-basis:80px}
+}
