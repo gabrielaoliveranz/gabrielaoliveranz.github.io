@@ -113,7 +113,7 @@
   let hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
 
   function setWork(on) {
-    [head, log.querySelector('.dot-intro .dot-c')].forEach(el => {
+    [head].forEach(el => {
       if (!el) return;
       if (on) { if (!rm()) el.classList.add('work'); }
       else { el.classList.remove('work'); replay(el, 'done'); }
@@ -140,7 +140,8 @@
     if (!asked) { asked = true; count('dot-question', 'Dot: first question'); }
     const ty = document.createElement('div');
     ty.className = 'dot-msg dot-bot dot-typing';
-    ty.innerHTML = 'Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';
+    /* Dot works right where the visitor is looking: hopping across his bars inside the "checking" bubble */
+    ty.innerHTML = `<svg class="dot-c work" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
     log.appendChild(ty); scroll();
     const t0 = Date.now();
     const r = await think(q);

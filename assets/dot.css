@@ -112,7 +112,9 @@
 .dot-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:999px;background:var(--d-navy);color:#fff!important;font:600 15px var(--d-label);text-decoration:none;border:0}
 .dot-cta:hover{background:var(--d-blue)}
 .dot-log>.dot-cta{align-self:center;margin-top:4px}
-.dot-typing{display:flex;align-items:center;gap:6px;color:var(--d-muted);font-size:14px;font-style:italic}
+.dot-typing{display:flex;align-items:center;gap:4px;color:var(--d-muted);font-size:14px;font-style:italic;padding:12px 18px 8px 10px}
+.dot-typing .dot-c{width:96px;height:96px;flex:none}
+.dot-typing-t{display:flex;align-items:center;gap:6px}
 .dot-typing i{width:6px;height:6px;border-radius:50%;background:var(--d-blue2);animation:dot-tp 1s infinite}
 .dot-typing i:nth-child(2){animation-delay:.15s}.dot-typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot-tp{50%{opacity:.25;transform:translateY(-3px)}}
