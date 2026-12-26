@@ -73,7 +73,6 @@
 .dot-bub{position:relative;width:72px;height:72px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 50% 35%,#fff,#eef4f9);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--d-sky),0 16px 34px -12px rgba(16,27,46,.6);display:grid;place-items:center;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .dot-bub:hover{transform:scale(1.07) rotate(-3deg)}
 .dot-bub .dot-c{width:76px;height:76px;margin-top:6px}
-.dot-bub::after{content:"";position:absolute;top:7px;right:8px;width:12px;height:12px;border-radius:50%;background:#1f9d5c;box-shadow:0 0 0 2.5px #fff}
 .dot-teaser{position:relative;background:var(--d-paper);color:var(--d-ink);border:1px solid var(--d-line);border-radius:18px 18px 4px 18px;padding:12px 40px 12px 16px;font-size:15px;line-height:1.4;max-width:240px;box-shadow:0 12px 28px -12px rgba(16,27,46,.45);animation:dot-pop .45s cubic-bezier(.3,1.4,.5,1) both}
 .dot-teaser-open{all:unset;cursor:pointer;display:block}
 .dot-teaser-open:focus-visible{outline:3px solid var(--d-blue2);outline-offset:6px;border-radius:6px}
@@ -93,16 +92,17 @@
 .dot-av .dot-c{width:54px;height:54px;margin-top:4px}
 .dot-name{font:700 17px/1.2 var(--d-label);display:block;margin:0}
 .dot-status{font-size:14px;color:#c9d6ea;display:flex;align-items:center;gap:6px}
-.dot-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71;flex:none}
 .dot-hbtns{margin-left:auto;display:flex;gap:4px}
 .dot-ibtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--d-navy2);color:#fff;display:grid;place-items:center}
 .dot-ibtn:hover{background:var(--d-blue)}
 .dot-ibtn svg{width:18px;height:18px}
 .dot-head .dot-ibtn:focus-visible{outline-color:var(--d-sky)}
 .dot-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
-.dot-intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 8px 8px}
-.dot-intro .dot-c{width:140px;height:140px}
-.dot-intro-t{font:700 19px/1.2 var(--d-label);margin-top:4px}
+/* welcome: a small Dot beside the title, so the greeting and the suggested questions fit without scrolling */
+.dot-intro{display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:0 4px 2px}
+.dot-intro .dot-c{width:64px;height:64px;grid-row:1 / 3}
+.dot-intro-t{font:700 18px/1.2 var(--d-label);align-self:end}
+.dot-intro-s{align-self:start}
 .dot-intro-s{color:var(--d-muted);font-size:14px}
 .dot-msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.45;overflow-wrap:anywhere;animation:dot-in .3s ease-out}
 @keyframes dot-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -123,7 +123,8 @@
 .dot-quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--d-blue);background:transparent;color:var(--d-blue);font:600 14px var(--d-label);transition:background .2s,color .2s}
 @media (hover:hover){.dot-quick button:hover{background:var(--d-blue);color:#fff}}
 .dot-form{display:flex;gap:8px;padding:12px 16px 8px;border-top:1px solid var(--d-line);flex:none;margin:0}
-.dot-in{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1.5px solid #b9b5aa;background:#fff;color:var(--d-ink);padding:0 14px;font:16px var(--d-sans)}
+.dot-in{flex:1;min-width:0;min-height:46px;max-height:120px;border-radius:12px;border:1.5px solid #b9b5aa;background:#fff;color:var(--d-ink);padding:11px 14px;font:16px/1.4 var(--d-sans);resize:none;overflow-y:auto;display:block}
+.dot-form{align-items:flex-end}
 .dot-in::placeholder{color:#6f695f}
 .dot-in:focus-visible{outline:3px solid var(--d-blue2);outline-offset:1px}
 .dot-in:disabled{background:var(--d-cream)}

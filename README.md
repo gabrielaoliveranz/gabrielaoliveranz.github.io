@@ -41,7 +41,10 @@ on each page.
 - Typed questions go to a Cloudflare Worker (repo `microapps`, folder
   `dot-assistant`), which answers with Claude using only the facts and
   rules Gabriela wrote. The API key lives in Cloudflare, never in this repo.
-- Nothing typed is stored. Only anonymous counts are kept (GoatCounter
+- If Dot can't answer a question about Gabriela's work, it says so and the
+  question is emailed to her (emails and phone numbers removed) so she can
+  add the answer to the Worker.
+- Nothing else typed is stored. Only anonymous counts are kept (GoatCounter
   events `dot-open`, `dot-question`, `dot-contact`, plus daily totals on
   the Worker). The privacy policy describes it (section 02, "When you chat
   with Dot", and section 06).

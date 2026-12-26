@@ -7,7 +7,10 @@
   if (window.__dot) return; window.__dot = true;
   const API = 'https://dot-assistant.plainmoney.workers.dev';
   const EMAIL = 'hello@gabrielaolivera.nz';
-  const MAX_CHARS = 500, MAX_TURNS = 15, MIN_WORK = 1200;
+  const MAX_CHARS = 500, MAX_TURNS = 15, MIN_WORK = 1200, WAIT = 25000;
+  const SLOW = "Sorry, that took me too long. Please try again, or email " + 'hello@gabrielaolivera.nz' + " and Gabriela will reply within 2 working days.";
+  /* phones and tablets: Enter adds a new line and the arrow sends; with a mouse and keyboard, Enter sends */
+  const touch = () => matchMedia('(pointer: coarse)').matches;
   const DOWN = "I can't answer right now. Please email " + EMAIL + " and Gabriela will reply within 2 working days.";
   const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -86,7 +89,7 @@
   <div class="dot-quick" id="dotQuick"></div>
   <form class="dot-form" id="dotForm">
     <label for="dotIn" class="dot-sr">Your question</label>
-    <input class="dot-in" id="dotIn" type="text" placeholder="Ask about Gabriela's services" autocomplete="off" maxlength="${MAX_CHARS}" enterkeyhint="send">
+    <textarea class="dot-in" id="dotIn" rows="1" placeholder="Ask about Gabriela's services" autocomplete="off" maxlength="${MAX_CHARS}"></textarea>
     <button class="dot-send" id="dotSend" type="submit" aria-label="Send">${ICON.send}</button>
   </form>
   <p class="dot-fine">Dot is an AI assistant and can make mistakes. Please don't share personal or business details here. <a href="/privacy/#dot">Privacy</a></p>
@@ -132,12 +135,16 @@
 
   async function think(q) {
     if (QUICK[q]) return { reply: QUICK[q][0], cta: QUICK[q][1], link: QUICK[q][2], flag: 'none' };
+    /* never leave the visitor waiting: after 25 seconds Dot apologises and points to email */
+    const ctl = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(() => ctl && ctl.abort(), WAIT);
     try {
-      const r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.concat([{ role: 'user', content: q }]) }) });
+      const r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.concat([{ role: 'user', content: q }]) }), signal: ctl ? ctl.signal : undefined });
       const j = await r.json();
       if (!j || typeof j.reply !== 'string') throw 0;
       return j;
-    } catch (e) { return { reply: DOWN, cta: true, flag: 'none' }; }
+    } catch (e) { return { reply: e && e.name === 'AbortError' ? SLOW : DOWN, cta: true, flag: 'none' }; }
+    finally { clearTimeout(timer); }
   }
 
   async function ask(q) {
@@ -160,7 +167,7 @@
     ty.remove(); setWork(false); suggest(); add(r.reply, 'bot', !!r.cta, r.link);
     hist.push({ role: 'user', content: q }, { role: 'assistant', content: r.reply });
     setBusy(false);
-    if (r.flag === 'end') endChat(); else if (!panel.hidden) input.focus({ preventScroll: true });
+    if (r.flag === 'end') endChat(); else if (!panel.hidden && !touch()) input.focus({ preventScroll: true }); /* on phones the keyboard stays closed until they tap */
   }
 
   function endChat() {
@@ -189,7 +196,7 @@
       setTimeout(() => add('I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', 'bot'), rm() ? 0 : 500);
     }
     replay(head, 'hello');
-    input.focus({ preventScroll: true });
+    if (!touch()) input.focus({ preventScroll: true });
   }
 
   function close(back) {
@@ -207,7 +214,12 @@
   }
   suggest();
   quick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
-  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+  const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; };
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; grow(); ask(v); });
+  input.addEventListener('input', grow);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch()) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }
+  });
   bub.addEventListener('click', open);
   $('dotTeaserOpen').addEventListener('click', open);
   $('dotTeaserX').addEventListener('click', () => { teaser.hidden = true; store.set('dot-teased'); bub.focus(); });
