@@ -1,6 +1,6 @@
 # Gabriela Olivera, Data Analyst: website
 
-![Website home page](assets/preview/hero.png)
+![Website home page with Dot, the chat assistant, open in the corner](assets/preview/home-with-dot.png)
 
 [![Checks](https://github.com/gabrielaoliveranz/gabrielaoliveranz.github.io/actions/workflows/checks.yml/badge.svg)](https://github.com/gabrielaoliveranz/gabrielaoliveranz.github.io/actions/workflows/checks.yml)
 
@@ -18,6 +18,9 @@ the [Terroir case study](https://github.com/gabrielaoliveranz/terroir-case-study
 | `small-business/index.html` (`/small-business/`) | Redirect stub to `/` (noindex), kept so old links still work |
 | `case-studies/litchfields-grain/index.html` (`/case-studies/litchfields-grain/`) | Live, linked from the home page |
 | `privacy/index.html` (`/privacy/`) | Live, linked from every page's footer |
+| `newsletter/index.html` (`/newsletter/`) | Live, all Plain Numbers issues as a carousel, plus the sign-up form |
+| `newsletter/best-customers/index.html` (`/newsletter/best-customers/`) | Ready, web version of Plain Numbers issue 6 (goes out 26 Jan 2027), who actually pays your bills; not linked or in `sitemap.xml` until it goes out |
+| `newsletter/hour-worth/index.html` (`/newsletter/hour-worth/`) | Ready, web version of Plain Numbers issue 5 (goes out 12 Jan 2027), what your hour is really worth; not linked or in `sitemap.xml` until it goes out |
 | `newsletter/margin-vs-markup/index.html` (`/newsletter/margin-vs-markup/`) | Live, web version of Plain Numbers issue 4 (15 Dec 2026), margin versus markup; linked as the latest issue from the newsletter section |
 | `newsletter/predict-your-income/index.html` (`/newsletter/predict-your-income/`) | Live, web version of Plain Numbers issue 3 (1 Dec 2026), forecasting next month's income |
 | `newsletter/ai-and-customer-data/index.html` (`/newsletter/ai-and-customer-data/`) | Live, web version of Plain Numbers issue 2 (17 Nov 2026), AI and customer data |
@@ -25,7 +28,26 @@ the [Terroir case study](https://github.com/gabrielaoliveranz/terroir-case-study
 | `terms/index.html` (`/terms/`) | Live, linked from every page's footer |
 | `404.html` | Live, deliberately not in `sitemap.xml` (`noindex`) |
 
-Every indexable page is listed in `sitemap.xml`.
+Every indexable page that is live is listed in `sitemap.xml`.
+
+## Dot, the chat assistant
+
+Every page has Dot in the bottom corner: a small assistant that answers
+visitors' questions about Gabriela's services. It is one script,
+`assets/dot.js` (it loads `assets/dot.css` itself), added after `menu.js`
+on each page.
+
+- Suggested questions are answered from the script itself, with no AI call.
+- Typed questions go to a Cloudflare Worker (repo `microapps`, folder
+  `dot-assistant`), which answers with Claude using only the facts and
+  rules Gabriela wrote. The API key lives in Cloudflare, never in this repo.
+- Nothing typed is stored. Only anonymous counts are kept (GoatCounter
+  events `dot-open`, `dot-question`, `dot-contact`, plus daily totals on
+  the Worker). The privacy policy describes it (section 02, "When you chat
+  with Dot", and section 06).
+- "Get in touch with Gabriela" opens the site's own contact form.
+- After changing `dot.js` or `dot.css`, bump `?v=` on the script tag in
+  every page so browsers load the new version.
 
 ## Structure
 
@@ -49,6 +71,7 @@ gabrielaoliveranz.github.io/
 │   ├── chrome.css                     # shared header, footer, contact form, fonts and mobile menu (every page)
 │   ├── v3.css / v3.js                 # styles and scripts for the home and case study pages (October 2026 redesign)
 │   ├── menu.js                        # mobile menu behaviour (every page)
+│   ├── dot.js / dot.css               # Dot, the chat assistant in the corner (every page)
 │   ├── site.css / site.js             # base styles and scripts for the work, privacy, terms, newsletter and 404 pages
 │   ├── pro.css                        # editorial layer on top of site.css for those pages
 │   ├── case-study-v2.css              # previous case study styles (no longer loaded)
@@ -61,7 +84,7 @@ gabrielaoliveranz.github.io/
 │   │                                  # and Bricolage Grotesque (no Google Fonts requests)
 │   ├── images/                        # headshot, project screenshots, logos, OG cards
 │   │   └── case-studies/              # client logo and dashboard images for the case study
-│   └── preview/hero.png               # this README's cover image
+│   └── preview/home-with-dot.png      # this README's cover image
 ├── scripts/                           # html, link, a11y, overflow, contrast, asset,
 │                                      # canonical, footer and OG card checks, plus the OG card generator
 ├── .github/workflows/checks.yml       # runs the checks on every push
