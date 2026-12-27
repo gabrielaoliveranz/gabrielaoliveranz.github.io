@@ -44,10 +44,21 @@ on each page.
 - If Dot can't answer a question about Gabriela's work, it says so and the
   question is emailed to her (emails and phone numbers removed) so she can
   add the answer to the Worker.
-- Nothing else typed is stored. Only anonymous counts are kept (GoatCounter
-  events `dot-open`, `dot-question`, `dot-contact`, plus daily totals on
-  the Worker). The privacy policy describes it (section 02, "When you chat
-  with Dot", and section 06).
+- Dot gives the starting ("from") prices, asks interested visitors up to four
+  short questions with tap-to-answer replies, and recommends one plan.
+- "Send my details to Gabriela" opens a small form inside the chat. Nothing
+  is sent unless the visitor ticks the consent box; the details go by email
+  to Gabriela's inbox, never to the AI.
+- "Book a 20-minute call" opens Gabriela's Cal.com page in a new tab (name and
+  email filled in only after the form was sent with consent). Without a
+  booking page it opens the site's contact form.
+- Nothing typed in the chat is stored. Only anonymous counts are kept
+  (GoatCounter events `dot-open`, `dot-question`, `dot-contact`, `dot-lead`,
+  `dot-book`, plus totals on the Worker, shown on Gabriela's private numbers
+  page). The privacy policy describes it (section 02, "When you chat with
+  Dot", "When you send your details through Dot", "When you book a call", and
+  sections 06 and 07). Dot's rules on prices and results are in the terms
+  (section 05).
 - "Get in touch with Gabriela" opens the site's own contact form.
 - After changing `dot.js` or `dot.css`, bump `?v=` on the script tag in
   every page so browsers load the new version.
