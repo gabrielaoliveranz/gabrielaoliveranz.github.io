@@ -2,7 +2,9 @@
    Adds a chat bubble to the bottom corner. Questions go to a small Cloudflare Worker
    (repo microapps, folder dot-assistant), which answers with Claude using only the facts
    Gabriela wrote. The conversation is not stored anywhere: it lives in this page until
-   the visitor closes or leaves it. Only anonymous counts are kept (opened, asked, contacted). */
+   the visitor closes or leaves it. Only anonymous counts are kept (opened, asked, contacted).
+   An interested visitor can send their details to Gabriela with the small form in the chat. It is sent
+   only when they tick the consent box, goes straight to her inbox (never to the AI) and is not stored. */
 (() => {
   if (window.__dot) return; window.__dot = true;
   const API = 'https://dot-assistant.plainmoney.workers.dev';
@@ -56,6 +58,8 @@
   /* suggested questions: answered from here (Gabriela's own facts), without calling the Worker.
      After every answer Dot offers the next ones the visitor hasn't asked yet. */
   const CASE = '/case-studies/litchfields-grain/';
+  /* after these local answers Dot offers the form to send details to Gabriela */
+  const LEAD_Q = new Set(['How do I start?', 'How much does it cost?']);
   const QUICK = {
     'What services does Gabriela offer?': ["Gabriela offers three plans, each at a fixed price confirmed in writing: a One-off Snapshot Report (the place to start), a Quarterly Check-in, and a Quarterly Growth Dashboard in Power BI. All of them turn the numbers you already have into a dashboard and a plain-English summary of what to do next.", false],
     'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. Gabriela works with small businesses across New Zealand. What kind of business do you run?", false, null, ['Café or restaurant', 'Shop or online store', 'Trades or services', 'Something else']],
@@ -94,7 +98,7 @@
     <textarea class="dot-in" id="dotIn" rows="1" placeholder="Ask about Gabriela's services" autocomplete="off" maxlength="${MAX_CHARS}"></textarea>
     <button class="dot-send" id="dotSend" type="submit" aria-label="Send">${ICON.send}</button>
   </form>
-  <p class="dot-fine">Dot is an AI assistant and can make mistakes. Please don't share personal or business details here. <a href="/privacy/#dot">Privacy</a></p>
+  <p class="dot-fine">Dot is an AI assistant and can make mistakes. Please keep personal and business details out of your messages. <a href="/privacy/#dot">Privacy</a></p>
 </section>`;
   document.body.appendChild(root);
 
@@ -113,13 +117,15 @@
   const count = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title, event: true }); } catch (e) {} };
   const ping = type => { try { fetch(API + '/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type }), keepalive: true }).catch(() => {}); } catch (e) {} };
 
-  function add(text, who, cta, link, rate) {
+  function add(text, who, cta, link, rate, offer) {
     const d = document.createElement('div');
     d.className = 'dot-msg ' + (who === 'me' ? 'dot-me' : 'dot-bot');
     d.innerHTML = (who === 'me' ? esc(text) : linkify(text)) +
       (link ? `<br><a class="dot-more" href="${esc(link.href)}">${esc(link.text)}</a>` : '') +
-      (cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
+      (offer ? `<br><button type="button" class="dot-cta dot-leadbtn">Send my details to Gabriela</button>`
+        : cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
     log.appendChild(d);
+    if (offer) d.querySelector('.dot-leadbtn').addEventListener('click', leadForm);
     /* thumbs under each answer: only anonymous counts are kept, nothing about the visitor */
     if (rate) {
       const r = document.createElement('div');
@@ -139,6 +145,15 @@
   }
 
   let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
+  /* what the visitor has told Dot so far (kind of business, systems, question...), never names or contact details;
+     sent back with each question so Dot doesn't ask twice, and used to fill in the form */
+  let known = {}, offered = false, leadSent = false;
+  const DEFAULTS = { intent: 'other', urgency: 'unknown', plan: 'none', topic: 'other' };
+  function remember(l) {
+    if (!l || typeof l !== 'object') return;
+    for (const k of ['business', 'systems', 'question']) if (typeof l[k] === 'string' && l[k].trim()) known[k] = l[k].trim();
+    for (const k of Object.keys(DEFAULTS)) if (typeof l[k] === 'string' && l[k] && l[k] !== DEFAULTS[k]) known[k] = l[k];
+  }
 
   function setWork(on) {
     [head].forEach(el => {
@@ -155,7 +170,7 @@
     const ctl = window.AbortController ? new AbortController() : null;
     const timer = setTimeout(() => ctl && ctl.abort(), WAIT);
     try {
-      const r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.concat([{ role: 'user', content: q }]) }), signal: ctl ? ctl.signal : undefined });
+      const r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.concat([{ role: 'user', content: q }]), known }), signal: ctl ? ctl.signal : undefined });
       const j = await r.json();
       if (!j || typeof j.reply !== 'string') throw 0;
       return j;
@@ -180,11 +195,70 @@
     const wait = MIN_WORK - (Date.now() - t0);
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
     if (QUICK[q]) askedQ.add(q);
-    ty.remove(); setWork(false); suggest(r.options); add(r.reply, 'bot', !!r.cta, r.link, true);
+    remember(r.lead);
+    if (r.offer_call) offered = true;
+    const offer = !leadSent && r.flag !== 'end' && (r.offer_call || LEAD_Q.has(q) || (r.cta && ['interested', 'price', 'call'].includes(known.intent)));
+    if (offer) log.querySelectorAll('.dot-leadbtn').forEach(b => b.remove()); /* only the newest offer stays */
+    ty.remove(); setWork(false); suggest(r.options); add(r.reply, 'bot', !!r.cta, r.link, true, offer);
     /* Dot's own replies carry a signature from the server; replies without one are ignored there */
     hist.push({ role: 'user', content: q }, r.sig ? { role: 'assistant', content: r.reply, sig: r.sig } : { role: 'assistant', content: r.reply });
     setBusy(false);
     if (r.flag === 'end') endChat(); else if (!panel.hidden && !touch()) input.focus({ preventScroll: true }); /* on phones the keyboard stays closed until they tap */
+  }
+
+  /* the form to send details to Gabriela: inside the chat, nothing sent until they tick the box and press Send */
+  function leadForm() {
+    const old = log.querySelector('.dot-lead'); if (old) { old.querySelector('.dot-lead-t').focus(); return; }
+    log.querySelectorAll('.dot-leadbtn').forEach(b => b.remove());
+    const f = document.createElement('form');
+    f.className = 'dot-lead'; f.noValidate = true; f.setAttribute('aria-labelledby', 'dotLeadT');
+    f.innerHTML = `<p class="dot-lead-t" id="dotLeadT" tabindex="-1">Send your details to Gabriela</p>
+<p class="dot-lead-s">She replies within 2 working days. Please don't include figures, client details or files.</p>
+<label for="dotLn">Your name</label><input id="dotLn" name="name" autocomplete="name" maxlength="80" required>
+<label for="dotLe">Email</label><input id="dotLe" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+<label for="dotLb">Business <span>(name or type)</span></label><input id="dotLb" name="business" autocomplete="organization" maxlength="80" required>
+<label for="dotLt">What would you like to talk about? <span>(optional)</span></label><textarea id="dotLt" name="topic" rows="3" maxlength="300"></textarea>
+<div class="dot-hp" aria-hidden="true"><label for="dotLw">Leave this empty</label><input id="dotLw" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="dot-ok"><input id="dotLc" name="consent" type="checkbox" required><label for="dotLc">I agree to send these details, Dot's short summary of this chat and the messages I wrote to Gabriela, so she can reply. <a href="/privacy/#dot">Privacy</a></label></div>
+<p class="dot-err" id="dotLerr" role="alert"></p>
+<div class="dot-lead-b"><button type="submit" class="dot-cta">Send to Gabriela</button><button type="button" class="dot-lead-x">Not now</button></div>`;
+    log.appendChild(f); quick.hidden = true; /* the form gets the room */
+    f.elements.business.value = known.business || '';
+    f.elements.topic.value = known.question || '';
+    const err = f.querySelector('.dot-err');
+    f.querySelector('.dot-lead-x').addEventListener('click', () => { f.remove(); suggest(); add('No problem. You can also email ' + EMAIL + ' any time.', 'bot', false, null, false, !leadSent); input.focus({ preventScroll: true }); });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const el = k => f.elements[k], v = k => el(k).value.trim();
+      const bad = [];
+      f.querySelectorAll('input,textarea').forEach(x => x.removeAttribute('aria-invalid'));
+      if (!v('name')) bad.push(['name', 'your name']);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) bad.push(['email', 'a valid email']);
+      if (!v('business')) bad.push(['business', 'your business']);
+      if (!el('consent').checked) bad.push(['consent', 'your consent (tick the box)']);
+      if (bad.length) {
+        bad.forEach(([k]) => el(k).setAttribute('aria-invalid', 'true'));
+        err.textContent = 'Please add ' + bad.map(b => b[1]).join(', ') + '.';
+        el(bad[0][0]).focus(); return;
+      }
+      const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending...'; err.textContent = '';
+      let ok = false, why = '';
+      try {
+        const r = await fetch(API + '/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+          name: v('name'), email: v('email'), business: v('business'), topic: v('topic'), website: el('website').value, consent: true,
+          lead: known, offered_call: offered, said: hist.filter(m => m.role === 'user').map(m => m.content) }) });
+        const j = await r.json(); ok = !!(j && j.ok); why = j && j.error;
+      } catch (x) { ok = false; }
+      if (ok) {
+        leadSent = true; f.remove(); suggest(); count('dot-lead', 'Dot: details sent');
+        add('Thanks, ' + v('name') + '. Gabriela has your details and will reply within 2 working days.', 'bot');
+        log.lastElementChild.setAttribute('tabindex', '-1'); log.lastElementChild.focus({ preventScroll: true });
+      } else {
+        btn.disabled = false; btn.textContent = 'Send to Gabriela';
+        err.textContent = why === 'fields' ? 'Please check your name, email and business.' : why === 'limit' ? "We've already received your details today. Gabriela will be in touch." : "Sorry, that didn't go through. Please email " + EMAIL + '.';
+      }
+    });
+    scroll(); f.querySelector('.dot-lead-t').focus({ preventScroll: true }); f.scrollIntoView({ block: 'start' });
   }
 
   function endChat() {
@@ -197,7 +271,7 @@
 
   function restart() {
     if (busy) return;
-    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); suggest();
+    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; suggest();
     input.disabled = false; input.placeholder = "Ask about Gabriela's services"; send.disabled = false; quick.hidden = false;
     open();
   }
