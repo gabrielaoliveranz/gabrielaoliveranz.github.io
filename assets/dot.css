@@ -113,6 +113,14 @@
 .dot-cta:hover{background:var(--d-blue)}
 .dot-more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--d-blue);font:600 15px var(--d-label);text-underline-offset:3px}
 .dot-log>.dot-cta{align-self:center;margin-top:4px}
+.dot-rate{display:flex;align-items:center;gap:2px;margin:-4px 0 2px;align-self:flex-start}
+.dot-rate button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5f5a51;display:grid;place-items:center}
+.dot-rate button svg{width:19px;height:19px}
+@media (hover:hover){.dot-rate button:hover:not(:disabled){background:var(--d-cream);color:var(--d-ink)}}
+.dot-rate button:disabled{cursor:default}
+.dot-rate button[aria-pressed=true]{color:var(--d-blue);background:var(--d-tint)}
+.dot-rate button:disabled:not([aria-pressed=true]){opacity:.45}
+.dot-thanks{font-size:14px;color:#5f5a51;margin-left:6px}
 .dot-typing{display:flex;align-items:center;gap:4px;color:var(--d-muted);font-size:14px;font-style:italic;padding:12px 18px 8px 10px}
 .dot-typing .dot-c{width:96px;height:96px;flex:none}
 .dot-typing-t{display:flex;align-items:center;gap:6px}

@@ -49,6 +49,8 @@
   const ICON = {
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10v11H4V10z"/><path d="M7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 14V3H4v11z"/><path d="M7 14l4 7a2 2 0 0 0 3-2l-1-5h6a2 2 0 0 0 2-2.3l-1.3-7A2 2 0 0 0 17.7 3H7"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
   };
   /* suggested questions: answered from here (Gabriela's own facts), without calling the Worker.
@@ -111,13 +113,27 @@
   const count = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title, event: true }); } catch (e) {} };
   const ping = type => { try { fetch(API + '/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type }), keepalive: true }).catch(() => {}); } catch (e) {} };
 
-  function add(text, who, cta, link) {
+  function add(text, who, cta, link, rate) {
     const d = document.createElement('div');
     d.className = 'dot-msg ' + (who === 'me' ? 'dot-me' : 'dot-bot');
     d.innerHTML = (who === 'me' ? esc(text) : linkify(text)) +
       (link ? `<br><a class="dot-more" href="${esc(link.href)}">${esc(link.text)}</a>` : '') +
       (cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
     log.appendChild(d);
+    /* thumbs under each answer: only anonymous counts are kept, nothing about the visitor */
+    if (rate) {
+      const r = document.createElement('div');
+      r.className = 'dot-rate';
+      r.innerHTML = `<button type="button" data-v="up" aria-label="Helpful answer" aria-pressed="false">${ICON.up}</button><button type="button" data-v="down" aria-label="Not helpful" aria-pressed="false">${ICON.down}</button><span class="dot-thanks" aria-live="polite"></span>`;
+      r.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b || r.dataset.done) return;
+        r.dataset.done = '1'; b.setAttribute('aria-pressed', 'true');
+        r.querySelectorAll('button').forEach(x => { x.disabled = true; });
+        r.querySelector('.dot-thanks').textContent = 'Thanks!';
+        const v = b.dataset.v; count('dot-thumb-' + v, v === 'up' ? 'Dot: helpful' : 'Dot: not helpful'); ping(v);
+      });
+      log.appendChild(r);
+    }
     /* a long answer opens at its first line, not its last */
     if (who !== 'me' && d.offsetHeight > log.clientHeight * 0.6) log.scrollTop = Math.max(0, d.offsetTop - 12); else scroll();
   }
@@ -164,7 +180,7 @@
     const wait = MIN_WORK - (Date.now() - t0);
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
     if (QUICK[q]) askedQ.add(q);
-    ty.remove(); setWork(false); suggest(); add(r.reply, 'bot', !!r.cta, r.link);
+    ty.remove(); setWork(false); suggest(); add(r.reply, 'bot', !!r.cta, r.link, true);
     hist.push({ role: 'user', content: q }, { role: 'assistant', content: r.reply });
     setBusy(false);
     if (r.flag === 'end') endChat(); else if (!panel.hidden && !touch()) input.focus({ preventScroll: true }); /* on phones the keyboard stays closed until they tap */
