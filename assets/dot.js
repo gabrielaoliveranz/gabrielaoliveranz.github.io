@@ -60,7 +60,7 @@
     'What services does Gabriela offer?': ["Gabriela offers three plans, each at a fixed price confirmed in writing: a One-off Snapshot Report (the place to start), a Quarterly Check-in, and a Quarterly Growth Dashboard in Power BI. All of them turn the numbers you already have into a dashboard and a plain-English summary of what to do next.", false],
     'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. Gabriela works with small businesses across New Zealand. What kind of business do you run?", false],
     'How do I start?': ["Email Gabriela at " + EMAIL + ", or use the contact form, and tell her what you need. She replies within 2 working days with the plan that fits and her service catalogue.", true],
-    'How much does it cost?': ["Every plan has a fixed price, confirmed in writing before any work starts. It depends on how many data sources you have and how much preparation they need. Email " + EMAIL + " and Gabriela will send her service catalogue with prices.", true],
+    'How much does it cost?': ["Snapshot Report from NZ$1,450. Quarterly Check-in from NZ$395 a month (if you've already done a Snapshot, it's credited). Growth Dashboard from NZ$595 a month plus setup from NZ$1,450. Prices are in NZD, with no GST added. Your final price is fixed and confirmed in writing before work starts, based on the size of your business, your data sources and how much history you have. To get yours, email " + EMAIL + " to arrange a 20-minute call with Gabriela.", true],
     'Which systems does she use?': ["Xero, MYOB, QuickBooks, Shopify, Square, Lightspeed, Unleashed, Cin7, Excel, Google Sheets, Power BI, CSV exports and bank statements. You don't need Xero, and there's no new software to install.", false],
     'How long does it take?': ["About 2 weeks once all your data is in: first findings within a week and the final dashboard within 2 weeks (the Growth Dashboard can take up to 4). Then a walkthrough call, and a check-in 30 days later.", false],
     'Is my data safe?': ["Yes. Your files are shared through a private OneDrive folder with two-step verification and worked on an encrypted laptop, by Gabriela only. AI is never used with client data, and everything is deleted within 30 days of the project ending.", false],
@@ -181,7 +181,8 @@
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
     if (QUICK[q]) askedQ.add(q);
     ty.remove(); setWork(false); suggest(); add(r.reply, 'bot', !!r.cta, r.link, true);
-    hist.push({ role: 'user', content: q }, { role: 'assistant', content: r.reply });
+    /* Dot's own replies carry a signature from the server; replies without one are ignored there */
+    hist.push({ role: 'user', content: q }, r.sig ? { role: 'assistant', content: r.reply, sig: r.sig } : { role: 'assistant', content: r.reply });
     setBusy(false);
     if (r.flag === 'end') endChat(); else if (!panel.hidden && !touch()) input.focus({ preventScroll: true }); /* on phones the keyboard stays closed until they tap */
   }
