@@ -4,7 +4,10 @@
    Gabriela wrote. The conversation is not stored anywhere: it lives in this page until
    the visitor closes or leaves it. Only anonymous counts are kept (opened, asked, contacted).
    An interested visitor can send their details to Gabriela with the small form in the chat. It is sent
-   only when they tick the consent box, goes straight to her inbox (never to the AI) and is not stored. */
+   only when they tick the consent box, goes straight to her inbox (never to the AI) and is not stored.
+   "Book a 20-minute call" opens Gabriela's Cal.com page in a new tab (the Worker says which page). Name and
+   email are filled in there only after the visitor has sent the form with consent. Without a booking page,
+   the button opens the site's contact form. */
 (() => {
   if (window.__dot) return; window.__dot = true;
   const API = 'https://dot-assistant.plainmoney.workers.dev';
@@ -117,15 +120,19 @@
   const count = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title, event: true }); } catch (e) {} };
   const ping = type => { try { fetch(API + '/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type }), keepalive: true }).catch(() => {}); } catch (e) {} };
 
+  /* offer = { book: show "Book a 20-minute call", lead: show "Send my details to Gabriela" } */
   function add(text, who, cta, link, rate, offer) {
     const d = document.createElement('div');
     d.className = 'dot-msg ' + (who === 'me' ? 'dot-me' : 'dot-bot');
+    const o = offer || {};
     d.innerHTML = (who === 'me' ? esc(text) : linkify(text)) +
       (link ? `<br><a class="dot-more" href="${esc(link.href)}">${esc(link.text)}</a>` : '') +
-      (offer ? `<br><button type="button" class="dot-cta dot-leadbtn">Send my details to Gabriela</button>`
-        : cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
+      (o.book ? `<br><a class="dot-cta dot-book" href="${esc(bookHref())}" target="_blank" rel="noopener">Book a 20-minute call<span class="dot-sr"> (opens in a new tab)</span></a>` : '') +
+      (o.lead ? (o.book ? `<br><button type="button" class="dot-link dot-leadbtn">Or send your details to Gabriela first</button>` : `<br><button type="button" class="dot-cta dot-leadbtn">Send my details to Gabriela</button>`) : '') +
+      (!o.book && !o.lead && cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
     log.appendChild(d);
-    if (offer) d.querySelector('.dot-leadbtn').addEventListener('click', leadForm);
+    if (o.lead) d.querySelector('.dot-leadbtn').addEventListener('click', leadForm);
+    if (o.book) d.querySelector('.dot-book').addEventListener('click', book);
     /* thumbs under each answer: only anonymous counts are kept, nothing about the visitor */
     if (rate) {
       const r = document.createElement('div');
@@ -147,7 +154,32 @@
   let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
   /* what the visitor has told Dot so far (kind of business, systems, question...), never names or contact details;
      sent back with each question so Dot doesn't ask twice, and used to fill in the form */
-  let known = {}, offered = false, leadSent = false;
+  let known = {}, offered = false, leadSent = false, sentDetails = null, booking = '';
+  /* the booking page comes from the Worker (BOOKING_URL); only a Cal.com page is accepted */
+  const okBooking = u => typeof u === 'string' && /^https:\/\/cal\.com\/[\w-]+\/[\w-]+$/.test(u);
+  /* name, email and topic go into the booking page only after they sent the form with consent */
+  function bookHref() {
+    if (!booking) return 'mailto:' + EMAIL;
+    const q = new URLSearchParams();
+    if (sentDetails) {
+      q.set('name', sentDetails.name); q.set('email', sentDetails.email);
+      q.set('notes', ('Business: ' + sentDetails.business + (sentDetails.topic ? '. Topic: ' + sentDetails.topic : '')).slice(0, 400));
+    }
+    q.set('metadata[source]', 'dot');
+    return booking + '?' + q.toString();
+  }
+  function book(e) {
+    ping('book'); count('dot-book', 'Dot: book a call clicked');
+    if (booking) return; /* the link opens Cal.com in a new tab */
+    /* no booking page yet: open the site's contact form (its scripts open it for "Get in touch" links) */
+    if (document.getElementById('cmodal')) {
+      e.preventDefault(); close(false);
+      const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = 'Get in touch'; a.hidden = true;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  }
+  /* while the form is open the chat box steps aside so it doesn't distract */
+  const chatBox = on => { form.hidden = !on; };
   const DEFAULTS = { intent: 'other', urgency: 'unknown', plan: 'none', topic: 'other' };
   function remember(l) {
     if (!l || typeof l !== 'object') return;
@@ -196,9 +228,11 @@
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
     if (QUICK[q]) askedQ.add(q);
     remember(r.lead);
+    if (okBooking(r.booking)) booking = r.booking;
     if (r.offer_call) offered = true;
-    const offer = !leadSent && r.flag !== 'end' && (r.offer_call || LEAD_Q.has(q) || (r.cta && ['interested', 'price', 'call'].includes(known.intent)));
-    if (offer) log.querySelectorAll('.dot-leadbtn').forEach(b => b.remove()); /* only the newest offer stays */
+    const want = r.flag !== 'end' && (r.offer_call || LEAD_Q.has(q) || (r.cta && ['interested', 'price', 'call'].includes(known.intent)));
+    const offer = want ? { book: !!r.offer_call || leadSent, lead: !leadSent } : null;
+    if (offer) log.querySelectorAll('.dot-leadbtn,.dot-book').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); }); /* only the newest offer stays */
     ty.remove(); setWork(false); suggest(r.options); add(r.reply, 'bot', !!r.cta, r.link, true, offer);
     /* Dot's own replies carry a signature from the server; replies without one are ignored there */
     hist.push({ role: 'user', content: q }, r.sig ? { role: 'assistant', content: r.reply, sig: r.sig } : { role: 'assistant', content: r.reply });
@@ -209,7 +243,7 @@
   /* the form to send details to Gabriela: inside the chat, nothing sent until they tick the box and press Send */
   function leadForm() {
     const old = log.querySelector('.dot-lead'); if (old) { old.querySelector('.dot-lead-t').focus(); return; }
-    log.querySelectorAll('.dot-leadbtn').forEach(b => b.remove());
+    log.querySelectorAll('.dot-leadbtn').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); });
     const f = document.createElement('form');
     f.className = 'dot-lead'; f.noValidate = true; f.setAttribute('aria-labelledby', 'dotLeadT');
     f.innerHTML = `<p class="dot-lead-t" id="dotLeadT" tabindex="-1">Send your details to Gabriela</p>
@@ -222,11 +256,11 @@
 <div class="dot-ok"><input id="dotLc" name="consent" type="checkbox" required><label for="dotLc">I agree to send these details, Dot's short summary of this chat and the messages I wrote to Gabriela, so she can reply. <a href="/privacy/#dot">Privacy</a></label></div>
 <p class="dot-err" id="dotLerr" role="alert"></p>
 <div class="dot-lead-b"><button type="submit" class="dot-cta">Send to Gabriela</button><button type="button" class="dot-lead-x">Not now</button></div>`;
-    log.appendChild(f); quick.hidden = true; /* the form gets the room */
+    log.appendChild(f); quick.hidden = true; chatBox(false); /* the form gets the room */
     f.elements.business.value = known.business || '';
     f.elements.topic.value = known.question || '';
     const err = f.querySelector('.dot-err');
-    f.querySelector('.dot-lead-x').addEventListener('click', () => { f.remove(); suggest(); add('No problem. You can also email ' + EMAIL + ' any time.', 'bot', false, null, false, !leadSent); input.focus({ preventScroll: true }); });
+    f.querySelector('.dot-lead-x').addEventListener('click', () => { f.remove(); chatBox(true); suggest(); add('No problem. You can also email ' + EMAIL + ' any time.', 'bot', false, null, false, { lead: !leadSent, book: offered && !!booking }); input.focus({ preventScroll: true }); });
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const el = k => f.elements[k], v = k => el(k).value.trim();
@@ -239,7 +273,9 @@
       if (bad.length) {
         bad.forEach(([k]) => el(k).setAttribute('aria-invalid', 'true'));
         err.textContent = 'Please add ' + bad.map(b => b[1]).join(', ') + '.';
-        el(bad[0][0]).focus(); return;
+        /* focus the first field to fix, then keep the message and the Send button in view (phones) */
+        el(bad[0][0]).focus({ preventScroll: true });
+        f.querySelector('.dot-lead-b').scrollIntoView({ block: 'nearest' }); return;
       }
       const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending...'; err.textContent = '';
       let ok = false, why = '';
@@ -247,11 +283,16 @@
         const r = await fetch(API + '/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
           name: v('name'), email: v('email'), business: v('business'), topic: v('topic'), website: el('website').value, consent: true,
           lead: known, offered_call: offered, said: hist.filter(m => m.role === 'user').map(m => m.content) }) });
-        const j = await r.json(); ok = !!(j && j.ok); why = j && j.error;
+        const j = await r.json(); ok = !!(j && j.ok); why = j && j.error; if (j && okBooking(j.booking)) booking = j.booking;
       } catch (x) { ok = false; }
       if (ok) {
-        leadSent = true; f.remove(); suggest(); count('dot-lead', 'Dot: details sent');
-        add('Thanks, ' + v('name') + '. Gabriela has your details and will reply within 2 working days.', 'bot');
+        leadSent = true; sentDetails = { name: v('name'), email: v('email'), business: v('business'), topic: v('topic') };
+        f.remove(); chatBox(true); quick.hidden = true; /* next step is the call, not more suggested questions */
+        count('dot-lead', 'Dot: details sent');
+        /* older "Book" buttons go, so the one they use has their details filled in */
+        log.querySelectorAll('.dot-book').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); });
+        if (booking) add('Thanks, ' + v('name') + '. Gabriela has your details. The next step is a 20-minute call: pick a time that suits you. Gabriela is in New Zealand (Pacific/Auckland) and the booking page shows times in your own time zone. Cal.com will email you a confirmation with links to reschedule or cancel.', 'bot', false, null, false, { book: true });
+        else add('Thanks, ' + v('name') + '. Gabriela has your details and will email you within 2 working days to arrange a 20-minute call.', 'bot');
         log.lastElementChild.setAttribute('tabindex', '-1'); log.lastElementChild.focus({ preventScroll: true });
       } else {
         btn.disabled = false; btn.textContent = 'Send to Gabriela';
@@ -262,7 +303,7 @@
   }
 
   function endChat() {
-    ended = true; input.disabled = true; input.placeholder = 'Chat ended'; send.disabled = true; quick.hidden = true;
+    ended = true; chatBox(true); input.disabled = true; input.placeholder = 'Chat ended'; send.disabled = true; quick.hidden = true;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'dot-cta'; b.textContent = 'Start a new chat';
     b.addEventListener('click', restart);
@@ -271,7 +312,7 @@
 
   function restart() {
     if (busy) return;
-    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; suggest();
+    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; sentDetails = null; chatBox(true); suggest();
     input.disabled = false; input.placeholder = "Ask about Gabriela's services"; send.disabled = false; quick.hidden = false;
     open();
   }
