@@ -58,7 +58,7 @@
   const CASE = '/case-studies/litchfields-grain/';
   const QUICK = {
     'What services does Gabriela offer?': ["Gabriela offers three plans, each at a fixed price confirmed in writing: a One-off Snapshot Report (the place to start), a Quarterly Check-in, and a Quarterly Growth Dashboard in Power BI. All of them turn the numbers you already have into a dashboard and a plain-English summary of what to do next.", false],
-    'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. Gabriela works with small businesses across New Zealand. What kind of business do you run?", false],
+    'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. Gabriela works with small businesses across New Zealand. What kind of business do you run?", false, null, ['Café or restaurant', 'Shop or online store', 'Trades or services', 'Something else']],
     'How do I start?': ["Email Gabriela at " + EMAIL + ", or use the contact form, and tell her what you need. She replies within 2 working days with the plan that fits and her service catalogue.", true],
     'How much does it cost?': ["Snapshot Report from NZ$1,450. Quarterly Check-in from NZ$395 a month (if you've already done a Snapshot, it's credited). Growth Dashboard from NZ$595 a month plus setup from NZ$1,450. Prices are in NZD, with no GST added. Your final price is fixed and confirmed in writing before work starts, based on the size of your business, your data sources and how much history you have. To get yours, email " + EMAIL + " to arrange a 20-minute call with Gabriela.", true],
     'Which systems does she use?': ["Xero, MYOB, QuickBooks, Shopify, Square, Lightspeed, Unleashed, Cin7, Excel, Google Sheets, Power BI, CSV exports and bank statements. You don't need Xero, and there's no new software to install.", false],
@@ -88,7 +88,7 @@
     </div>
   </div>
   <div class="dot-log" id="dotLog" role="log" aria-live="polite"></div>
-  <div class="dot-quick" id="dotQuick"></div>
+  <div class="dot-quick" id="dotQuick" role="group" aria-label="Suggested replies"></div>
   <form class="dot-form" id="dotForm">
     <label for="dotIn" class="dot-sr">Your question</label>
     <textarea class="dot-in" id="dotIn" rows="1" placeholder="Ask about Gabriela's services" autocomplete="off" maxlength="${MAX_CHARS}"></textarea>
@@ -150,7 +150,7 @@
   function setBusy(on) { busy = on; send.disabled = on; quick.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
 
   async function think(q) {
-    if (QUICK[q]) return { reply: QUICK[q][0], cta: QUICK[q][1], link: QUICK[q][2], flag: 'none' };
+    if (QUICK[q]) return { reply: QUICK[q][0], cta: QUICK[q][1], link: QUICK[q][2], options: QUICK[q][3], flag: 'none' };
     /* never leave the visitor waiting: after 25 seconds Dot apologises and points to email */
     const ctl = window.AbortController ? new AbortController() : null;
     const timer = setTimeout(() => ctl && ctl.abort(), WAIT);
@@ -180,7 +180,7 @@
     const wait = MIN_WORK - (Date.now() - t0);
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
     if (QUICK[q]) askedQ.add(q);
-    ty.remove(); setWork(false); suggest(); add(r.reply, 'bot', !!r.cta, r.link, true);
+    ty.remove(); setWork(false); suggest(r.options); add(r.reply, 'bot', !!r.cta, r.link, true);
     /* Dot's own replies carry a signature from the server; replies without one are ignored there */
     hist.push({ role: 'user', content: q }, r.sig ? { role: 'assistant', content: r.reply, sig: r.sig } : { role: 'assistant', content: r.reply });
     setBusy(false);
@@ -224,8 +224,10 @@
 
   /* three suggestions to start, then two at a time (the next ones not asked yet) so answers keep their room;
      when all are used, typing is the way */
-  function suggest() {
-    const next = ORDER.filter(q => !askedQ.has(q)).slice(0, turns ? 2 : 3);
+  /* when Dot has just asked something, its quick replies (up to 4) take the place of the suggestions */
+  function suggest(options) {
+    const mine = Array.isArray(options) ? options.filter(o => typeof o === 'string' && o.trim()).slice(0, 4) : [];
+    const next = mine.length ? mine : ORDER.filter(q => !askedQ.has(q)).slice(0, turns ? 2 : 3);
     quick.innerHTML = next.map(q => `<button type="button">${esc(q)}</button>`).join('');
     quick.hidden = !next.length || ended;
   }
