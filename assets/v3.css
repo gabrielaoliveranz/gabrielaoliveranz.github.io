@@ -856,3 +856,7 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
   .hx .cluster .c3 .ring li:not(:first-child){display:none}
   .hx .cluster .c3 .ring svg{width:80px;height:80px;flex-basis:80px}
 }
+
+/* starting prices on the plan cards (28 Dec 2026) */
+.plan .price b{display:block;font:400 30px/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.plan.rec .price b{color:#fff}
