@@ -860,3 +860,11 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 /* starting prices on the plan cards (28 Dec 2026) */
 .plan .price b{display:block;font:400 30px/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .plan.rec .price b{color:#fff}
+/* Why not just use Xero? */
+.xero{padding-top:0}
+.xq{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.xq li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;font:400 18px/1.4 var(--serif);color:var(--ink)}
+.xq b{display:block;font:600 11.5px/1.2 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.xend{margin-top:24px;font-size:18px;color:var(--ink);max-width:62ch}
+@media (max-width:860px){.xq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.xq{grid-template-columns:1fr}}
