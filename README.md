@@ -41,17 +41,17 @@ on each page.
 - Typed questions go to a Cloudflare Worker (repo `microapps`, folder
   `dot-assistant`), which answers with Claude using only the facts and
   rules Gabriela wrote. The API key lives in Cloudflare, never in this repo.
-- If Dot can't answer a question about Gabriela's work, it says so and the
-  question is emailed to her (emails and phone numbers removed) so she can
-  add the answer to the Worker.
 - Dot gives the starting ("from") prices, asks interested visitors up to four
   short questions with tap-to-answer replies, and recommends one plan.
 - "Send my details to Gabriela" opens a small form inside the chat. Nothing
   is sent unless the visitor ticks the consent box; the details go by email
   to Gabriela's inbox, never to the AI.
-- "Book a 20-minute call" opens Gabriela's Cal.com page in a new tab (name and
-  email filled in only after the form was sent with consent). Without a
-  booking page it opens the site's contact form.
+- "Book a 20-minute call" opens Gabriela's Cal.com page in a new tab. No
+  personal details travel in the link (they would stay in browser history);
+  visitors type them on Cal.com. Without a booking page it opens the site's
+  contact form.
+- If Dot can't answer, it offers "Send this question to Gabriela"; only that
+  question is emailed, and only if the visitor taps the button.
 - Nothing typed in the chat is stored. Only anonymous counts are kept
   (GoatCounter events `dot-open`, `dot-question`, `dot-contact`, `dot-lead`,
   `dot-book`, plus totals on the Worker, shown on Gabriela's private numbers

@@ -5,9 +5,10 @@
    the visitor closes or leaves it. Only anonymous counts are kept (opened, asked, contacted).
    An interested visitor can send their details to Gabriela with the small form in the chat. It is sent
    only when they tick the consent box, goes straight to her inbox (never to the AI) and is not stored.
-   "Book a 20-minute call" opens Gabriela's Cal.com page in a new tab (the Worker says which page). Name and
-   email are filled in there only after the visitor has sent the form with consent. Without a booking page,
-   the button opens the site's contact form. */
+   "Book a 20-minute call" opens Gabriela's Cal.com page in a new tab (the Worker says which page). No personal
+   details travel in that link (they would stay in the browser's history): the visitor types them on Cal.com.
+   Without a booking page, the button opens the site's contact form.
+   When Dot can't answer, nothing is sent unless the visitor taps "Send this question to Gabriela". */
 (() => {
   if (window.__dot) return; window.__dot = true;
   const API = 'https://dot-assistant.plainmoney.workers.dev';
@@ -120,7 +121,7 @@
   const count = (name, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title, event: true }); } catch (e) {} };
   const ping = type => { try { fetch(API + '/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type }), keepalive: true }).catch(() => {}); } catch (e) {} };
 
-  /* offer = { book: show "Book a 20-minute call", lead: show "Send my details to Gabriela" } */
+  /* offer = { book: "Book a 20-minute call", lead: "Send my details to Gabriela", ask: { q, ticket } to offer sending an unanswered question } */
   function add(text, who, cta, link, rate, offer) {
     const d = document.createElement('div');
     d.className = 'dot-msg ' + (who === 'me' ? 'dot-me' : 'dot-bot');
@@ -129,10 +130,12 @@
       (link ? `<br><a class="dot-more" href="${esc(link.href)}">${esc(link.text)}</a>` : '') +
       (o.book ? `<br><a class="dot-cta dot-book" href="${esc(bookHref())}" target="_blank" rel="noopener">Book a 20-minute call<span class="dot-sr"> (opens in a new tab)</span></a>` : '') +
       (o.lead ? (o.book ? `<br><button type="button" class="dot-link dot-leadbtn">Or send your details to Gabriela first</button>` : `<br><button type="button" class="dot-cta dot-leadbtn">Send my details to Gabriela</button>`) : '') +
-      (!o.book && !o.lead && cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
+      (o.ask ? `<br><button type="button" class="dot-cta dot-askbtn">Send this question to Gabriela</button>` : '') +
+      (!o.book && !o.lead && !o.ask && cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
     log.appendChild(d);
     if (o.lead) d.querySelector('.dot-leadbtn').addEventListener('click', leadForm);
     if (o.book) d.querySelector('.dot-book').addEventListener('click', book);
+    if (o.ask) d.querySelector('.dot-askbtn').addEventListener('click', e => sendAsk(e.currentTarget, o.ask));
     /* thumbs under each answer: only anonymous counts are kept, nothing about the visitor */
     if (rate) {
       const r = document.createElement('div');
@@ -154,19 +157,27 @@
   let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
   /* what the visitor has told Dot so far (kind of business, systems, question...), never names or contact details;
      sent back with each question so Dot doesn't ask twice, and used to fill in the form */
-  let known = {}, offered = false, leadSent = false, sentDetails = null, booking = '', counted = {};
+  let known = {}, offered = false, leadSent = false, booking = '', counted = {};
   /* the booking page comes from the Worker (BOOKING_URL); only a Cal.com page is accepted */
   const okBooking = u => typeof u === 'string' && /^https:\/\/cal\.com\/[\w-]+\/[\w-]+$/.test(u);
-  /* name, email and topic go into the booking page only after they sent the form with consent */
+  /* only a non-personal tag travels in the link, so Gabriela can count bookings that came from Dot */
   function bookHref() {
     if (!booking) return 'mailto:' + EMAIL;
-    const q = new URLSearchParams();
-    if (sentDetails) {
-      q.set('name', sentDetails.name); q.set('email', sentDetails.email);
-      q.set('notes', ('Business: ' + sentDetails.business + (sentDetails.topic ? '. Topic: ' + sentDetails.topic : '')).slice(0, 400));
-    }
-    q.set('metadata[source]', 'dot');
-    return booking + '?' + q.toString();
+    return booking + '?' + new URLSearchParams({ 'metadata[source]': 'dot' }).toString();
+  }
+  /* the visitor chose to send the question Dot couldn't answer: only that question goes, by email */
+  async function sendAsk(btn, a) {
+    btn.disabled = true; btn.textContent = 'Sending...';
+    let ok = false;
+    try {
+      const r = await fetch(API + '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: a.q, ticket: a.ticket }) });
+      const j = await r.json(); ok = !!(j && j.ok);
+    } catch (x) { ok = false; }
+    const note = document.createElement('span');
+    note.className = 'dot-asked'; note.setAttribute('role', 'status');
+    note.textContent = ok ? 'Sent. Thanks! Gabriela will add the answer.' : "Sorry, that didn't go through. Please email " + EMAIL + '.';
+    btn.replaceWith(note);
+    if (ok) count('dot-ask-sent', 'Dot: unanswered question sent');
   }
   function book(e) {
     ping('book'); count('dot-book', 'Dot: book a call clicked');
@@ -236,7 +247,8 @@
     if (!counted.o && r.offer_call) { counted.o = 1; ping('offered'); }
     if (!counted.p && ['snapshot', 'checkin', 'growth'].includes(known.plan)) { counted.p = 1; ping('plan_' + known.plan); }
     const want = r.flag !== 'end' && (r.offer_call || LEAD_Q.has(q) || (r.cta && ['interested', 'price', 'call'].includes(known.intent)));
-    const offer = want ? { book: !!r.offer_call || leadSent, lead: !leadSent } : null;
+    let offer = want ? { book: !!r.offer_call || leadSent, lead: !leadSent } : null;
+    if (r.ask && r.flag !== 'end') offer = Object.assign(offer || {}, { ask: { q, ticket: r.ask } });
     if (offer) log.querySelectorAll('.dot-leadbtn,.dot-book').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); }); /* only the newest offer stays */
     ty.remove(); setWork(false); suggest(r.options); add(r.reply, 'bot', !!r.cta, r.link, true, offer);
     /* Dot's own replies carry a signature from the server; replies without one are ignored there */
@@ -291,7 +303,7 @@
         const j = await r.json(); ok = !!(j && j.ok); why = j && j.error; if (j && okBooking(j.booking)) booking = j.booking;
       } catch (x) { ok = false; }
       if (ok) {
-        leadSent = true; sentDetails = { name: v('name'), email: v('email'), business: v('business'), topic: v('topic') };
+        leadSent = true;
         f.remove(); chatBox(true); quick.hidden = true; /* next step is the call, not more suggested questions */
         count('dot-lead', 'Dot: details sent');
         /* older "Book" buttons go, so the one they use has their details filled in */
@@ -317,7 +329,7 @@
 
   function restart() {
     if (busy) return;
-    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; sentDetails = null; counted = {}; chatBox(true); suggest();
+    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; counted = {}; chatBox(true); suggest();
     input.disabled = false; input.placeholder = "Ask about Gabriela's services"; send.disabled = false; quick.hidden = false;
     open();
   }
