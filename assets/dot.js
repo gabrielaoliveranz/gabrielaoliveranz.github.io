@@ -154,7 +154,7 @@
   let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
   /* what the visitor has told Dot so far (kind of business, systems, question...), never names or contact details;
      sent back with each question so Dot doesn't ask twice, and used to fill in the form */
-  let known = {}, offered = false, leadSent = false, sentDetails = null, booking = '';
+  let known = {}, offered = false, leadSent = false, sentDetails = null, booking = '', counted = {};
   /* the booking page comes from the Worker (BOOKING_URL); only a Cal.com page is accepted */
   const okBooking = u => typeof u === 'string' && /^https:\/\/cal\.com\/[\w-]+\/[\w-]+$/.test(u);
   /* name, email and topic go into the booking page only after they sent the form with consent */
@@ -191,7 +191,7 @@
     [head].forEach(el => {
       if (!el) return;
       if (on) { if (!rm()) el.classList.add('work'); }
-      else { el.classList.remove('work'); replay(el, 'done'); }
+      else el.classList.remove('work'); /* no extra hop after each answer: Dot stays still */
     });
   }
   function setBusy(on) { busy = on; send.disabled = on; quick.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
@@ -230,6 +230,11 @@
     remember(r.lead);
     if (okBooking(r.booking)) booking = r.booking;
     if (r.offer_call) offered = true;
+    /* anonymous counts, once per conversation: qualified (kind of business + main question known),
+       call offered, and the first plan Dot recommended */
+    if (!counted.q && known.business && known.question) { counted.q = 1; ping('qualified'); }
+    if (!counted.o && r.offer_call) { counted.o = 1; ping('offered'); }
+    if (!counted.p && ['snapshot', 'checkin', 'growth'].includes(known.plan)) { counted.p = 1; ping('plan_' + known.plan); }
     const want = r.flag !== 'end' && (r.offer_call || LEAD_Q.has(q) || (r.cta && ['interested', 'price', 'call'].includes(known.intent)));
     const offer = want ? { book: !!r.offer_call || leadSent, lead: !leadSent } : null;
     if (offer) log.querySelectorAll('.dot-leadbtn,.dot-book').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); }); /* only the newest offer stays */
@@ -251,7 +256,7 @@
 <label for="dotLn">Your name</label><input id="dotLn" name="name" autocomplete="name" maxlength="80" required>
 <label for="dotLe">Email</label><input id="dotLe" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
 <label for="dotLb">Business <span>(name or type)</span></label><input id="dotLb" name="business" autocomplete="organization" maxlength="80" required>
-<label for="dotLt">What would you like to talk about? <span>(optional)</span></label><textarea id="dotLt" name="topic" rows="3" maxlength="300"></textarea>
+<label for="dotLt">What would you like to talk about? <span>(optional)</span></label><textarea id="dotLt" name="topic" rows="2" maxlength="300"></textarea>
 <div class="dot-hp" aria-hidden="true"><label for="dotLw">Leave this empty</label><input id="dotLw" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="dot-ok"><input id="dotLc" name="consent" type="checkbox" required><label for="dotLc">I agree to send these details, Dot's short summary of this chat and the messages I wrote to Gabriela, so she can reply. <a href="/privacy/#dot">Privacy</a></label></div>
 <p class="dot-err" id="dotLerr" role="alert"></p>
@@ -312,7 +317,7 @@
 
   function restart() {
     if (busy) return;
-    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; sentDetails = null; chatBox(true); suggest();
+    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; sentDetails = null; counted = {}; chatBox(true); suggest();
     input.disabled = false; input.placeholder = "Ask about Gabriela's services"; send.disabled = false; quick.hidden = false;
     open();
   }
@@ -333,7 +338,6 @@
 
   function close(back) {
     panel.hidden = true; launch.hidden = false; teaser.hidden = true; bub.setAttribute('aria-expanded', 'false');
-    replay(bubDot, 'hello');
     if (back !== false) bub.focus({ preventScroll: true });
   }
 
@@ -371,8 +375,8 @@
     if (document.getElementById('cmodal')) close(); /* focus goes back to the bubble when the form closes */
   }, true);
 
-  /* say hello once per visit, then a small wave now and then while waiting */
-  if (!store.get('dot-teased')) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; replay(bubDot, 'hello'); } }, 4000);
-  else setTimeout(() => replay(bubDot, 'hello'), 1400);
-  setInterval(() => { if (panel.hidden && !document.hidden) replay(bubDot, 'hello'); }, 15000);
+  /* one little hop when Dot first appears in a visit, then she stays still (none with "reduce motion") */
+  const hopOnce = () => { if (panel.hidden && !store.get('dot-hopped')) { store.set('dot-hopped'); replay(bubDot, 'hello'); } };
+  if (!store.get('dot-teased')) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; hopOnce(); } }, 4000);
+  else setTimeout(hopOnce, 1400);
 })();
