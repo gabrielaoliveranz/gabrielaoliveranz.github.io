@@ -13,7 +13,9 @@
   if (window.__dot) return; window.__dot = true;
   const API = 'https://dot-assistant.plainmoney.workers.dev';
   const EMAIL = 'hello@gabrielaolivera.nz';
-  const MAX_CHARS = 500, MAX_TURNS = 15, MIN_WORK = 1200, WAIT = 25000;
+  const MAX_CHARS = 500, MAX_TURNS = 15, WAIT = 25000;
+  /* Dot "works" for at least one full chart animation, so the magic can be seen (shorter with reduced motion) */
+  const MIN_WORK = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 2700);
   const SLOW = "Sorry, that took me too long. Please try again, or email " + 'hello@gabrielaolivera.nz' + " and Gabriela will reply within 2 working days.";
   /* phones and tablets: Enter adds a new line and the arrow sends; with a mouse and keyboard, Enter sends */
   const touch = () => matchMedia('(pointer: coarse)').matches;
@@ -30,7 +32,9 @@
   /* Dot is a set of images (WebP, PNG fallback) in assets/dot/, next to this file; the "working" magic is a light SVG layer on top */
   const ASSET = me ? me.replace(/dot\.js(\?.*)?$/, 'dot/') : '/assets/dot/';
   const pic = (n, w, cls) => `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${ASSET}${n}.webp"><img src="${ASSET}${n}.png" alt="" width="${w}" height="${w}" decoding="async" draggable="false"></picture>`;
-  const FACE = () => pic('dot-face', 96, 'd-face') + pic('dot-wave', 96, 'd-wavepose') + '<i class="d-glow" aria-hidden="true"></i>';
+  /* waving: the body and the arm are separate images, so the arm can wave from the shoulder */
+  const WAVE = cls => `<span class="${cls}">${pic('dot-wave-body', 96)}${pic('dot-wave-arm', 96, 'd-arm')}</span>`;
+  const FACE = () => pic('dot-face', 96, 'd-face') + pic('dot-blink', 96, 'd-blink') + WAVE('d-wavepose') + '<i class="d-glow" aria-hidden="true"></i>';
   const STAR = (x, y, r, c, k) => `<path class="fx-star fx-s${k}" d="M${x} ${y - r} Q${x + r * .18} ${y - r * .18} ${x + r} ${y} Q${x + r * .18} ${y + r * .18} ${x} ${y + r} Q${x - r * .18} ${y + r * .18} ${x - r} ${y} Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${c}"/>`;
   const MAGIC = `<svg class="d-fx" viewBox="75 75 874 874" aria-hidden="true" focusable="false">
 <circle class="fx-glow" cx="464" cy="116" r="78" fill="url(#dotfx-glow)"/>
@@ -233,7 +237,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     log.appendChild(ty); scroll();
     const t0 = Date.now();
     const r = await think(q);
-    const wait = MIN_WORK - (Date.now() - t0);
+    const wait = MIN_WORK() - (Date.now() - t0);
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
     if (QUICK[q]) askedQ.add(q);
     remember(r.lead);
@@ -338,7 +342,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (!openedOnce) { openedOnce = true; ping('open'); count('dot-open', 'Dot: opened'); }
     if (!started) {
       started = true;
-      log.innerHTML = `<div class="dot-intro"><span class="dot-c dot-img dot-introimg" aria-hidden="true">${pic('dot-wave', 64)}</span><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
+      log.innerHTML = `<div class="dot-intro"><span class="dot-c dot-img dot-introimg" aria-hidden="true">${WAVE('d-wavestill')}</span><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
       replay(log.querySelector('.dot-intro .dot-c'), 'hello');
       setTimeout(() => add('I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', 'bot'), rm() ? 0 : 500);
     }
