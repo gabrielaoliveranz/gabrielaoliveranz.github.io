@@ -139,3 +139,17 @@ document.querySelectorAll('.arc').forEach(c=>{if(matchMedia('(prefers-reduced-mo
 /* question cards: all four charts play when the row arrives (on phones the cards beside the first are off to the side) */
 (()=>{const q=document.querySelector('.qcards');if(!q||!('IntersectionObserver' in window))return;
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){q.querySelectorAll('.qc').forEach(c=>c.classList.add('in'));io.disconnect();}},{threshold:.2});io.observe(q);})();
+/* question cards carousel (phones and portrait tablets): with a mouse or trackpad the row can be dragged sideways too */
+(()=>{const c=document.querySelector('.qcards.arc');if(!c)return;let down=false,moved=false,x0=0,s0=0;
+  const on=()=>getComputedStyle(c).display==='flex';
+  c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!on())return;down=true;moved=false;x0=e.clientX;s0=c.scrollLeft;});
+  addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(!moved&&Math.abs(d)>5){moved=true;c.style.scrollSnapType='none';c.style.cursor='grabbing';}if(moved){c.scrollLeft=s0-d;e.preventDefault();}});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;c.style.cursor='';if(!moved)return;
+    const cards=[...c.children],cen=k=>k.offsetLeft+k.offsetWidth/2-c.clientWidth/2;
+    let i0=0,bd=1e9;cards.forEach((k,i)=>{const dd=Math.abs(cen(k)-s0);if(dd<bd){bd=dd;i0=i;}});
+    const d=c.scrollLeft-s0,i=Math.max(0,Math.min(cards.length-1,i0+(d>50?1:d<-50?-1:0)));
+    const target=cen(cards[i]);
+    c.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    setTimeout(()=>{c.style.scrollSnapType='';},450);});
+  c.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  c.addEventListener('dragstart',e=>e.preventDefault());})();

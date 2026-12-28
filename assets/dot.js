@@ -394,7 +394,7 @@
   if (qcs.length) {
     let qt = false;
     const away = () => { qt = false;
-      const on = innerWidth <= 760 && panel.hidden && qcs.some(c => { const r = c.getBoundingClientRect(); return r.top < innerHeight - 8 && r.bottom > innerHeight - 100; });
+      const row = qcs[0].parentElement; const on = getComputedStyle(row).display === 'flex' && panel.hidden && qcs.some(c => { const r = c.getBoundingClientRect(); return r.top < innerHeight - 8 && r.bottom > innerHeight - 100; });
       document.documentElement.classList.toggle('dot-away', on); };
     addEventListener('scroll', () => { if (!qt) { qt = true; requestAnimationFrame(away); } }, { passive: true });
     addEventListener('resize', away); away();
