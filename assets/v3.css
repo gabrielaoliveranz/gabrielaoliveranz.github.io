@@ -969,7 +969,6 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 @media (prefers-reduced-motion:no-preference){
     .xp.grow .xbars span::before{transform:scaleY(0)}
   .xp.grow .xhb span::after{transform:scaleX(0)}
-  .xp.grow .xgr i.d{transform:scale(0)}
   .xp.grow .xln path{stroke-dashoffset:1}
   .xln path{transition:stroke-dashoffset 1.1s var(--ease)}.xln .l2{transition-delay:.25s}
   .xbars span:nth-child(2)::before,.xhb span:nth-child(2)::after{transition-delay:.08s}
@@ -1017,3 +1016,14 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 .plans{background:#fff}
 .tst3{background:var(--warmcream)}
 .news{background:var(--pale)}
+
+/* tabs: no underline bar */
+.xtabs button::after{display:none}
+/* stock: boxes flicker on and off in the stock colour, then the dead-stock lines stay lit */
+.xgr i:nth-child(1){--k:0}.xgr i:nth-child(2){--k:7}.xgr i:nth-child(3){--k:14}.xgr i:nth-child(4){--k:3}.xgr i:nth-child(5){--k:10}.xgr i:nth-child(6){--k:17}.xgr i:nth-child(7){--k:6}.xgr i:nth-child(8){--k:13}.xgr i:nth-child(9){--k:2}.xgr i:nth-child(10){--k:9}.xgr i:nth-child(11){--k:16}.xgr i:nth-child(12){--k:5}.xgr i:nth-child(13){--k:12}.xgr i:nth-child(14){--k:1}.xgr i:nth-child(15){--k:8}.xgr i:nth-child(16){--k:15}.xgr i:nth-child(17){--k:4}.xgr i:nth-child(18){--k:11}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes xblip{0%,100%{background:#fff}45%{background:color-mix(in srgb,var(--c) 55%,#fff)}}
+  @keyframes xlit{0%{background:#fff;box-shadow:0 0 0 1px rgba(16,27,46,.08)}60%{background:color-mix(in srgb,var(--c) 60%,#fff)}100%{background:var(--c);box-shadow:none}}
+  .xp:not([hidden]) .xgr i{animation:xblip 1s ease-in-out calc(var(--k) * .08s) 2}
+  .xp:not([hidden]) .xgr i.d{animation:xlit .5s ease-out calc(1.9s + var(--k) * .06s) both}
+}
