@@ -389,6 +389,19 @@
 
   /* one little hop when Dot first appears in a visit, then she stays still (none with "reduce motion") */
   const hopOnce = () => { if (panel.hidden && !store.get('dot-hopped')) { store.set('dot-hopped'); replay(bubDot, 'hello'); } };
-  if (!store.get('dot-teased')) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; hopOnce(); } }, 4000);
+  /* the greeting never covers the footer links, and closes itself after a few seconds */
+  const foot = document.querySelector('.site-foot');
+  const atFoot = () => !!foot && foot.getBoundingClientRect().top < innerHeight;
+  if (foot && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) teaser.hidden = true; })).observe(foot);
+  let teaseHold = false;
+  teaser.addEventListener('pointerenter', () => { teaseHold = true; });
+  teaser.addEventListener('focusin', () => { teaseHold = true; });
+  if (!store.get('dot-teased')) setTimeout(() => {
+    if (!panel.hidden) return;
+    hopOnce();
+    if (atFoot()) return;
+    teaser.hidden = false;
+    setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 9000);
+  }, 4000);
   else setTimeout(hopOnce, 1400);
 })();

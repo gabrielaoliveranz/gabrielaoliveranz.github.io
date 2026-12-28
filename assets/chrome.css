@@ -306,3 +306,9 @@ body:has(.work-head) .how-top h2,body:has(.work-head) .ex h3{font-weight:400}
 .fb .fmail{display:inline-block;margin-top:12px;color:#dbe8f5;font:600 14px/1.4 "Archivo",system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(219,232,245,.35);padding-bottom:2px;transition:color .2s,border-color .2s}
 .fb .fmail:hover{color:#4fc3ff;border-color:#4fc3ff}
 .fb .fmail:focus-visible{outline:2px solid #4fc3ff;outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* smaller back-to-top button, so it doesn't compete with Dot */
+html body .totop{width:48px!important;height:48px!important}
+html body .totop svg{width:20px;height:20px}
+html body .totop .ring{display:block!important;inset:-4px;width:56px!important;height:56px!important}
+@media (max-width:640px){html body .totop{width:40px!important;height:40px!important}html body .totop .ring{display:none!important}html body .totop svg{width:18px;height:18px}}

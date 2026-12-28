@@ -104,3 +104,27 @@ document.querySelectorAll('.arc').forEach(c=>{if(matchMedia('(prefers-reduced-mo
   if(!('IntersectionObserver' in window))return;
   const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));f();});
   [hero,...ends].filter(Boolean).forEach(e=>{vis.set(e,false);io.observe(e);});vis.set(hero,true);f();})();
+/* Why not just use Xero: four answers the person picks from; the chart grows and the number counts once when picked. */
+(()=>{const d=document.querySelector('.xd');if(!d)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tabs=[...d.querySelectorAll('[role="tab"]')];
+  const fmt=(v,el)=>{const dec=+el.dataset.dec||0,pre=el.dataset.pre||'',suf=el.dataset.suf||'';return (v<0?'−':'')+pre+Math.abs(v).toFixed(dec)+suf;};
+  const count=el=>{const to=+el.dataset.to;if(rm){el.textContent=fmt(to,el);return;}const t0=performance.now(),D=700;
+    const step=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=fmt(to*(1-Math.pow(1-k,3)),el);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+  const show=(t,focus,quiet)=>{d.dataset.tab=t;
+    tabs.forEach(b=>{const on=b.id==='xt-'+t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();});
+    d.querySelectorAll('[role="tabpanel"]').forEach(p=>{const on=p.id==='xp-'+t;p.hidden=!on;
+      if(on&&!quiet){if(!rm){p.classList.add('grow');void p.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('grow')));}const n=p.querySelector('[data-to]');n&&count(n);}});};
+  tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b.id.slice(3)));
+    b.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;
+      if(j!==null){e.preventDefault();show(tabs[j].id.slice(3),true);}});});
+  show('delivery',false,true);const cur=d.querySelector('[role="tabpanel"]:not([hidden])');if(cur&&!rm)cur.classList.add('grow');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.disconnect();show(d.dataset.tab);}}),{threshold:.35});io.observe(d);}else show('delivery');})();
+/* one sentence reveals word by word as you scroll past it */
+(()=>{const el=document.querySelector('[data-words]');if(!el)return;
+  const words=el.textContent.trim().split(/\s+/);const full=el.textContent.trim();
+  el.innerHTML='<span class="vh">'+full+'</span>'+words.map(w=>'<span class="w8" aria-hidden="true">'+w+'</span>').join(' ');
+  const sp=[...el.querySelectorAll('.w8')];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){sp.forEach(s=>s.classList.add('on'));return;}
+  let raf=0;const upd=()=>{raf=0;const r=el.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.9-r.top)/(vh*.45)));
+    const n=Math.round(p*sp.length);sp.forEach((s,i)=>s.classList.toggle('on',i<n));};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();})();
