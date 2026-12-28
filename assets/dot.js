@@ -28,81 +28,78 @@
 
   /* Perch Dot: a sky-blue ball sitting on the three bars of the logo */
   /* Dot: soft 3D character (viewBox -7 -16 254 254 for the whole body; the round button and the header crop to his face) */
-  const DOT = `<ellipse class="d-shadow" cx="120" cy="216" rx="58" ry="9" fill="url(#dotn-shadow)"/>
+  const DOT = `<ellipse class="d-shadow" cx="120" cy="218" rx="62" ry="9" fill="url(#dotn-shadow)"/>
   <g class="d-all">
-    <ellipse cx="98" cy="206" rx="17" ry="10" fill="url(#dotn-navy)"/>
-    <ellipse cx="142" cy="206" rx="17" ry="10" fill="url(#dotn-navy)"/>
-    <ellipse cx="94" cy="202" rx="7" ry="3" fill="#ffffff" opacity=".18"/>
-    <ellipse cx="138" cy="202" rx="7" ry="3" fill="#ffffff" opacity=".18"/>
-    <path d="M120 58 C120 44 124 36 132 28" fill="none" stroke="#2e6fb0" stroke-width="5" stroke-linecap="round"/>
-    <circle class="d-glow" cx="134" cy="24" r="17" fill="url(#dotn-glow)"/>
-    <circle cx="134" cy="24" r="9.5" fill="url(#dotn-bulb)"/>
-    <circle class="d-bulbhi" cx="134" cy="24" r="9.5" fill="#e6fffb"/><circle cx="131" cy="20.5" r="3" fill="#ffffff" opacity=".9"/>
-    <path d="M56 134 C40 140 30 156 35 168 C40 177 54 171 58 158 Z" fill="url(#dotn-arm)"/>
-    <ellipse cx="40" cy="160" rx="4" ry="2.6" fill="#ffffff" opacity=".3" transform="rotate(-60 40 160)"/>
-    <path d="M120 56 C170 56 196 88 196 132 C196 176 166 202 120 202 C74 202 44 176 44 132 C44 88 70 56 120 56 Z" fill="url(#dotn-body)"/>
-    <path d="M120 56 C170 56 196 88 196 132 C196 176 166 202 120 202 C74 202 44 176 44 132 C44 88 70 56 120 56 Z" fill="url(#dotn-rim)"/>
-    <ellipse cx="94" cy="78" rx="26" ry="11" fill="#ffffff" opacity=".45" transform="rotate(-18 94 78)"/>
-    <ellipse cx="120" cy="136" rx="56" ry="46" fill="#1f6fb3" opacity=".18" transform="translate(0 3)"/>
-    <ellipse cx="120" cy="134" rx="56" ry="46" fill="url(#dotn-face)"/>
+    <ellipse cx="96" cy="207" rx="21" ry="13" fill="url(#dotn-navy)"/>
+    <ellipse cx="144" cy="207" rx="21" ry="13" fill="url(#dotn-navy)"/>
+    <path d="M120 62 C119 48 121 38 124 30" fill="none" stroke="#1a3a66" stroke-width="5.5" stroke-linecap="round"/>
+    <circle class="d-glow" cx="124" cy="22" r="19" fill="url(#dotn-glow)"/>
+    <circle cx="124" cy="22" r="10.5" fill="url(#dotn-bulb)"/>
+    <circle class="d-bulbhi" cx="124" cy="22" r="10.5" fill="#e8fffc"/><circle cx="120.5" cy="18" r="3.2" fill="#ffffff" opacity=".9"/>
+    <path d="M54 136 C40 142 34 160 40 172 C45 180 58 174 60 160 Z" fill="url(#dotn-arm)"/>
+    <path d="M120 58 C162 58 188 92 191 134 C194 176 168 206 120 206 C72 206 46 176 49 134 C52 92 78 58 120 58 Z" fill="url(#dotn-body)"/>
+    <path d="M120 58 C162 58 188 92 191 134 C194 176 168 206 120 206 C72 206 46 176 49 134 C52 92 78 58 120 58 Z" fill="url(#dotn-rim)"/>
+    <ellipse cx="96" cy="80" rx="22" ry="9" fill="#ffffff" opacity=".22" transform="rotate(-20 96 80)"/>
+    <ellipse cx="120" cy="124" rx="54" ry="45" fill="#3e6aa8" opacity=".16" transform="translate(0 3)"/>
+    <ellipse cx="120" cy="122" rx="54" ry="45" fill="url(#dotn-face)"/>
     <g class="d-lids">
-      <ellipse cx="99" cy="128" rx="13" ry="16" fill="url(#dotn-eye)"/>
-      <ellipse cx="141" cy="128" rx="13" ry="16" fill="url(#dotn-eye)"/>
-      <circle cx="94.5" cy="121.5" r="4.6" fill="#ffffff"/>
-      <circle cx="136.5" cy="121.5" r="4.6" fill="#ffffff"/>
-      <circle cx="103" cy="134" r="2" fill="#ffffff" opacity=".7"/>
-      <circle cx="145" cy="134" r="2" fill="#ffffff" opacity=".7"/>
+      <ellipse cx="99" cy="116" rx="12.5" ry="15.5" fill="url(#dotn-eye)"/>
+      <ellipse cx="141" cy="116" rx="12.5" ry="15.5" fill="url(#dotn-eye)"/>
+      <circle cx="94.5" cy="109.5" r="4.6" fill="#ffffff"/>
+      <circle cx="136.5" cy="109.5" r="4.6" fill="#ffffff"/>
+      <circle cx="103" cy="122" r="2" fill="#ffffff" opacity=".7"/>
+      <circle cx="145" cy="122" r="2" fill="#ffffff" opacity=".7"/>
     </g>
-    <ellipse cx="80" cy="148" rx="9" ry="5.5" fill="#7fcff8" opacity=".55"/>
-    <ellipse cx="160" cy="148" rx="9" ry="5.5" fill="#7fcff8" opacity=".55"/>
-    <path d="M108 151 Q120 162 132 151" fill="none" stroke="#16345e" stroke-width="4.2" stroke-linecap="round"/>
+    <ellipse cx="80" cy="136" rx="9" ry="5.5" fill="#e9cfb3" opacity=".8"/>
+    <ellipse cx="160" cy="136" rx="9" ry="5.5" fill="#e9cfb3" opacity=".8"/>
+    <path d="M107 138 Q120 141 133 138 Q131 154 120 154 Q109 154 107 138 Z" fill="#14274a"/>
+    <path d="M112 148 Q120 145 128 148 Q125 153 120 153 Q115 153 112 148 Z" fill="#4f7fc2"/>
     <g class="d-wave">
-      <path d="M184 140 C198 132 212 116 215 102 C217 91 206 86 199 94 C190 104 182 122 180 134 Z" fill="url(#dotn-arm)"/>
-      <ellipse cx="206" cy="96" rx="5" ry="3" fill="#ffffff" opacity=".4" transform="rotate(-40 206 96)"/>
+      <path d="M182 142 C196 134 210 118 214 104 C217 92 206 86 198 94 C189 104 180 122 178 134 Z" fill="url(#dotn-arm)"/>
     </g>
   </g>`;
   const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<radialGradient id="dotn-body" cx="36%" cy="28%" r="78%">
-      <stop offset="0" stop-color="#e3f6ff"/>
-      <stop offset=".32" stop-color="#9fdcff"/>
-      <stop offset=".7" stop-color="#4fb8f0"/>
-      <stop offset="1" stop-color="#2479c2"/>
+<radialGradient id="dotn-body" cx="38%" cy="26%" r="80%">
+      <stop offset="0" stop-color="#d8eaf8"/>
+      <stop offset=".45" stop-color="#a3cbee"/>
+      <stop offset=".82" stop-color="#74a8de"/>
+      <stop offset="1" stop-color="#4f84c4"/>
     </radialGradient>
-    <radialGradient id="dotn-rim" cx="50%" cy="38%" r="62%">
-      <stop offset=".72" stop-color="#0f3c6e" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0f3c6e" stop-opacity=".32"/>
+    <radialGradient id="dotn-rim" cx="50%" cy="40%" r="60%">
+      <stop offset=".75" stop-color="#1a3f72" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1a3f72" stop-opacity=".22"/>
     </radialGradient>
-    <radialGradient id="dotn-face" cx="42%" cy="34%" r="72%">
-      <stop offset="0" stop-color="#fffdf8"/>
-      <stop offset=".75" stop-color="#f7f0e2"/>
-      <stop offset="1" stop-color="#e9dfcb"/>
+    <radialGradient id="dotn-face" cx="44%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset=".7" stop-color="#f6efe1"/>
+      <stop offset="1" stop-color="#e6dbc6"/>
     </radialGradient>
-    <radialGradient id="dotn-eye" cx="45%" cy="40%" r="65%">
-      <stop offset="0" stop-color="#2e5f9e"/>
-      <stop offset=".55" stop-color="#16345e"/>
-      <stop offset="1" stop-color="#0d1a2e"/>
+    <radialGradient id="dotn-eye" cx="42%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#28508a"/>
+      <stop offset=".6" stop-color="#142c50"/>
+      <stop offset="1" stop-color="#0b1628"/>
     </radialGradient>
-    <linearGradient id="dotn-navy" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a5590"/>
-      <stop offset="1" stop-color="#12233f"/>
-    </linearGradient>
+    <radialGradient id="dotn-navy" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#34609c"/>
+      <stop offset="1" stop-color="#14274a"/>
+    </radialGradient>
     <radialGradient id="dotn-arm" cx="35%" cy="30%" r="80%">
-      <stop offset="0" stop-color="#bfe9ff"/>
-      <stop offset=".6" stop-color="#5cbff2"/>
-      <stop offset="1" stop-color="#2a82c8"/>
+      <stop offset="0" stop-color="#cbe2f5"/>
+      <stop offset=".6" stop-color="#8dbbe7"/>
+      <stop offset="1" stop-color="#5f95d2"/>
     </radialGradient>
     <radialGradient id="dotn-bulb" cx="38%" cy="32%" r="70%">
-      <stop offset="0" stop-color="#e6fffb"/>
-      <stop offset=".45" stop-color="#7fe3d8"/>
-      <stop offset="1" stop-color="#22a9a0"/>
+      <stop offset="0" stop-color="#e8fffc"/>
+      <stop offset=".45" stop-color="#6fe0d6"/>
+      <stop offset="1" stop-color="#1ea79f"/>
     </radialGradient>
     <radialGradient id="dotn-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#7fe3d8" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#7fe3d8" stop-opacity="0"/>
+      <stop offset="0" stop-color="#6fe0d6" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#6fe0d6" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="dotn-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#0f2440" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#0f2440" stop-opacity="0"/>
+      <stop offset="0" stop-color="#14274a" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#14274a" stop-opacity="0"/>
     </radialGradient>
 <linearGradient id="dotn-bara" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d82c6"/><stop offset="1" stop-color="#2e6fb0"/></linearGradient>
 <linearGradient id="dotn-barb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#245a9a"/><stop offset="1" stop-color="#1a4a82"/></linearGradient>
