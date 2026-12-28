@@ -1027,7 +1027,6 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 }
 @media (min-width:1101px) and (max-width:1440px){.w,.v3f .fw{padding-inline:clamp(40px,calc(104px - (100vw - 1200px) / 2),104px)}}
 /* question cards (28 Dec): four visible at once, charts draw once, the arrow asks Dot */
-.qcards .qc{cursor:pointer}
 .qc .get::after{display:none!important}
 .qask{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-7px -7px -7px 0;border:0;border-radius:50%;background:var(--tint);color:var(--blue);cursor:pointer;transition:background .25s,color .25s,transform .25s}
 .qask svg{width:16px;height:16px}
@@ -1069,3 +1068,6 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 .about .aph::before{content:none!important;display:none!important}
 .about .aph img.aphi{height:100%!important;width:100%!important;top:0;object-position:50% 0;-webkit-mask:none!important;mask:none!important}
 @media (max-width:760px){.about .aph{border-radius:16px!important;width:132px!important}}
+/* consent card on small tablets: everything lines up on the left, like the other cards */
+@media (max-width:760px){.bento .bt:last-child{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important}
+  .bento .bt:last-child .frag{align-self:flex-start!important;justify-content:flex-start!important;margin-left:0!important}}
