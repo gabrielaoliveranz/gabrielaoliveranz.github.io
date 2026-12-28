@@ -30,6 +30,16 @@
 /* working: the antenna light glows softly (the typing dots show beside it) */
 .dot-c.work .d-glow{animation:dotn-glow 1.4s ease-in-out infinite}
 .dot-c.work .d-bulbhi{animation:dotn-bulb 1.4s ease-in-out infinite}
+/* while Dot is thinking, inside the "Dot is checking" bubble only: he hops from bar to bar and each bar lights up as he lands */
+.dot-bars .d-hopper{transform:translate(-.4px,35px);animation:dotn-bars 2.6s ease-in-out infinite}
+.dot-bars .d-lit{opacity:0}
+.dot-bars .d-lit1{animation:dotn-lit1 2.6s ease-in-out infinite}
+.dot-bars .d-lit2{animation:dotn-lit2 2.6s ease-in-out infinite}
+.dot-bars .d-lit3{animation:dotn-lit3 2.6s ease-in-out infinite}
+@keyframes dotn-bars{0%,100%{transform:translate(-.4px,35px)}12%{transform:translate(34.6px,-30px)}25%{transform:translate(69.6px,-5px)}37%{transform:translate(104.6px,-25px)}50%{transform:translate(139.6px,15px)}62%{transform:translate(104.6px,-25px)}75%{transform:translate(69.6px,-5px)}87%{transform:translate(34.6px,-30px)}}
+@keyframes dotn-lit1{0%,6%{opacity:.55}14%,88%{opacity:0}96%,100%{opacity:.55}}
+@keyframes dotn-lit2{0%,19%{opacity:0}25%,29%{opacity:.55}37%,69%{opacity:0}75%,79%{opacity:.55}87%,100%{opacity:0}}
+@keyframes dotn-lit3{0%,44%{opacity:0}50%,54%{opacity:.55}62%,100%{opacity:0}}
 @keyframes dotn-hop{0%{transform:none}12%{transform:scale(1.06,.9)}36%{transform:translateY(-16px) scale(.97,1.04)}60%{transform:scale(1.04,.95)}80%{transform:translateY(-3px)}100%{transform:none}}
 @keyframes dotn-shadow{0%,100%{transform:none}36%{transform:scale(.78);opacity:.6}}
 @keyframes dotn-wave{0%,100%{transform:rotate(0)}18%{transform:rotate(22deg)}36%{transform:rotate(-8deg)}54%{transform:rotate(20deg)}72%{transform:rotate(-6deg)}}
@@ -92,6 +102,7 @@
 .dot-thanks{font-size:14px;color:#5f5a51;margin-left:6px}
 .dot-typing{display:flex;align-items:center;gap:4px;color:var(--d-muted);font-size:14px;font-style:italic;padding:12px 18px 8px 10px}
 .dot-typing .dot-c{width:52px;height:52px;flex:none;margin-right:6px}
+.dot-typing .dot-c.dot-bars{width:84px;height:84px;margin-right:2px}
 .dot-typing-t{display:flex;align-items:center;gap:6px}
 .dot-typing i{width:6px;height:6px;border-radius:50%;background:var(--d-blue2);animation:dot-tp 1s infinite}
 .dot-typing i:nth-child(2){animation-delay:.15s}.dot-typing i:nth-child(3){animation-delay:.3s}

@@ -104,6 +104,8 @@
       <stop offset="0" stop-color="#0f2440" stop-opacity=".28"/>
       <stop offset="1" stop-color="#0f2440" stop-opacity="0"/>
     </radialGradient>
+<linearGradient id="dotn-bara" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d82c6"/><stop offset="1" stop-color="#2e6fb0"/></linearGradient>
+<linearGradient id="dotn-barb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#245a9a"/><stop offset="1" stop-color="#1a4a82"/></linearGradient>
 </defs></svg>`;
   const ICON = {
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -284,7 +286,7 @@
     const ty = document.createElement('div');
     ty.className = 'dot-msg dot-bot dot-typing';
     /* while Dot works, his antenna light glows softly next to the typing dots (he stays put) */
-    ty.innerHTML = `<svg class="dot-c work" viewBox="-7 -16 254 254" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
+    ty.innerHTML = `<svg class="dot-c work dot-bars" viewBox="0 -40 240 240" aria-hidden="true" focusable="false"><rect x="20" y="126" width="60" height="70" rx="14" fill="url(#dotn-bara)"/><rect class="d-lit d-lit1" x="20" y="126" width="60" height="70" rx="14" fill="#9fdcff"/><rect x="90" y="86" width="60" height="110" rx="14" fill="url(#dotn-barb)"/><rect class="d-lit d-lit2" x="90" y="86" width="60" height="110" rx="14" fill="#9fdcff"/><rect x="160" y="106" width="60" height="90" rx="14" fill="url(#dotn-barb)"/><rect class="d-lit d-lit3" x="160" y="106" width="60" height="90" rx="14" fill="#9fdcff"/><g class="d-hopper"><g transform="scale(.42)">${DOT}</g></g></svg><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
     log.appendChild(ty); scroll();
     const t0 = Date.now();
     const r = await think(q);
