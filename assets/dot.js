@@ -14,12 +14,27 @@
   const API = 'https://dot-assistant.plainmoney.workers.dev';
   const EMAIL = 'hello@gabrielaolivera.nz';
   const MAX_CHARS = 500, MAX_TURNS = 15, WAIT = 25000;
+  /* Dot's buttons and texts follow the visitor's language: the browser's language at first, then the language the visitor writes in (the Worker says which) */
+  const TX = {
+    en: { book: 'Book a 20-minute call', tab: ' (opens in a new tab)', leadOr: 'Or send your details to Gabriela first', lead: 'Send my details to Gabriela', ask: 'Send this question to Gabriela', touch: 'Get in touch with Gabriela', checking: 'Dot is checking', ph: "Ask about Gabriela's services", label: 'Your question', send: 'Send', fine: 'Dot is an AI assistant and can make mistakes. Please keep personal and business details out of your messages.', priv: 'Privacy', ended: 'Chat ended', again: 'Start a new chat', long: 'Could you shorten that a little? I can read up to 500 characters at a time.', limit: "That's all I can answer for now. For anything else, email ", slow: 'Sorry, that took me too long. Please try again, or email EMAIL and Gabriela will reply within 2 working days.', down: "I can't answer right now. Please email EMAIL and Gabriela will reply within 2 working days.", hi: 'I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', role: "Gabriela's assistant", sugg: 'Suggested replies',
+      lt: 'Send your details to Gabriela', ls: "She replies within 2 working days. Please don't include figures, client details or files.", ln: 'Your name', le: 'Email', lb: 'Business', lbs: '(name or type)', lq: 'What would you like to talk about?', opt: '(optional)', lc: "I agree to send these details, Dot's short summary of this chat and the messages I wrote to Gabriela, so she can reply.", lsend: 'Send to Gabriela', lno: 'Not now', sending: 'Sending...', add: 'Please add ', fn: 'your name', fe: 'a valid email', fb: 'your business', fc: 'your consent (tick the box)', efields: 'Please check your name, email and business.', elimit: "We've already received your details today. Gabriela will be in touch.", efail: "Sorry, that didn't go through. Please email ", nop: 'No problem. You can also email EMAIL any time.', thx: 'Thanks, NAME. Gabriela has your details. The next step is a 20-minute call: pick a time that suits you. Gabriela is in New Zealand (Pacific/Auckland) and the booking page shows times in your own time zone. Cal.com will email you a confirmation with links to reschedule or cancel.', thx2: 'Thanks, NAME. Gabriela has your details and will email you within 2 working days to arrange a 20-minute call.',
+      order: ['What services does Gabriela offer?', 'Is this for my business?', 'Want a Dot for your business?', 'How do I start?', 'How much does it cost?', 'Can I see an example?', 'Which systems does she use?', 'How long does it take?', 'Is my data safe?'] },
+    es: { book: 'Reservar una llamada de 20 minutos', tab: ' (se abre en otra pestaña)', leadOr: 'O enviarle tus datos a Gabriela primero', lead: 'Enviar mis datos a Gabriela', ask: 'Enviar esta pregunta a Gabriela', touch: 'Contactar a Gabriela', checking: 'Dot está revisando', ph: 'Pregunta sobre los servicios de Gabriela', label: 'Tu pregunta', send: 'Enviar', fine: 'Dot es un asistente con IA y puede equivocarse. No escribas datos personales ni de tu negocio en los mensajes.', priv: 'Privacidad', ended: 'Chat terminado', again: 'Empezar un chat nuevo', long: '¿Podrías acortarlo un poco? Puedo leer hasta 500 caracteres por mensaje.', limit: 'Hasta acá puedo responder por ahora. Para lo demás, escribe a ', slow: 'Perdón, tardé demasiado. Prueba otra vez o escribe a EMAIL y Gabriela responde dentro de 2 días hábiles.', down: 'Ahora no puedo responder. Escribe a EMAIL y Gabriela responde dentro de 2 días hábiles.', hi: 'Te cuento qué hace Gabriela y si le sirve a tu negocio. Elige una pregunta o escribe la tuya.', role: 'El asistente de Gabriela', sugg: 'Respuestas sugeridas',
+      lt: 'Enviarle tus datos a Gabriela', ls: 'Responde dentro de 2 días hábiles. No incluyas cifras, datos de clientes ni archivos.', ln: 'Tu nombre', le: 'Email', lb: 'Negocio', lbs: '(nombre o rubro)', lq: '¿De qué te gustaría hablar?', opt: '(opcional)', lc: 'Acepto enviar estos datos, un breve resumen de este chat hecho por Dot y los mensajes que escribí, para que Gabriela pueda responderme.', lsend: 'Enviar a Gabriela', lno: 'Ahora no', sending: 'Enviando...', add: 'Falta: ', fn: 'tu nombre', fe: 'un email válido', fb: 'tu negocio', fc: 'tu consentimiento (marca la casilla)', efields: 'Revisa tu nombre, email y negocio.', elimit: 'Ya recibimos tus datos hoy. Gabriela se va a comunicar contigo.', efail: 'Perdón, no se pudo enviar. Escribe a ', nop: 'No hay problema. También puedes escribir a EMAIL cuando quieras.', thx: 'Gracias, NAME. Gabriela ya tiene tus datos. El próximo paso es una llamada de 20 minutos: elige el horario que te quede mejor. Gabriela está en Nueva Zelanda y la página de reservas muestra los horarios en tu zona horaria. Cal.com te enviará una confirmación con enlaces para cambiar o cancelar.', thx2: 'Gracias, NAME. Gabriela ya tiene tus datos y te escribirá dentro de 2 días hábiles para coordinar una llamada de 20 minutos.',
+      order: ['¿Qué servicios ofrece Gabriela?', '¿Sirve para mi negocio?', '¿Quieres un Dot para tu negocio?', '¿Cómo empiezo?', '¿Cuánto cuesta?', '¿Atiende en español?', '¿Tienes un ejemplo?', '¿Mis datos están seguros?'] },
+    pt: { book: 'Agendar uma chamada de 20 minutos', tab: ' (abre em outra aba)', leadOr: 'Ou enviar seus dados para a Gabriela antes', lead: 'Enviar meus dados para a Gabriela', ask: 'Enviar esta pergunta para a Gabriela', touch: 'Falar com a Gabriela', checking: 'Dot está verificando', ph: 'Pergunte sobre os serviços da Gabriela', label: 'Sua pergunta', send: 'Enviar', fine: 'Dot é um assistente com IA e pode errar. Não escreva dados pessoais nem do seu negócio nas mensagens.', priv: 'Privacidade', ended: 'Chat encerrado', again: 'Começar um novo chat', long: 'Pode encurtar um pouco? Consigo ler até 500 caracteres por mensagem.', limit: 'Por enquanto é tudo o que posso responder. Para o resto, escreva para ', slow: 'Desculpe, demorei demais. Tente de novo ou escreva para EMAIL e a Gabriela responde em até 2 dias úteis.', down: 'Agora não consigo responder. Escreva para EMAIL e a Gabriela responde em até 2 dias úteis.', hi: 'Posso contar o que a Gabriela faz e se serve para o seu negócio. Escolha uma pergunta ou escreva a sua.', role: 'O assistente da Gabriela', sugg: 'Respostas sugeridas',
+      lt: 'Enviar seus dados para a Gabriela', ls: 'Ela responde em até 2 dias úteis. Não inclua números, dados de clientes nem arquivos.', ln: 'Seu nome', le: 'Email', lb: 'Negócio', lbs: '(nome ou tipo)', lq: 'Sobre o que você gostaria de falar?', opt: '(opcional)', lc: 'Concordo em enviar estes dados, um breve resumo deste chat feito pelo Dot e as mensagens que escrevi, para que a Gabriela possa responder.', lsend: 'Enviar para a Gabriela', lno: 'Agora não', sending: 'Enviando...', add: 'Falta: ', fn: 'seu nome', fe: 'um email válido', fb: 'seu negócio', fc: 'seu consentimento (marque a caixa)', efields: 'Confira seu nome, email e negócio.', elimit: 'Já recebemos seus dados hoje. A Gabriela vai entrar em contato.', efail: 'Desculpe, não foi possível enviar. Escreva para ', nop: 'Sem problema. Você também pode escrever para EMAIL quando quiser.', thx: 'Obrigado, NAME. A Gabriela já tem seus dados. O próximo passo é uma chamada de 20 minutos: escolha o horário que preferir. A Gabriela está na Nova Zelândia e a página de agendamento mostra os horários no seu fuso. O Cal.com vai enviar uma confirmação com links para remarcar ou cancelar.', thx2: 'Obrigado, NAME. A Gabriela já tem seus dados e vai escrever em até 2 dias úteis para combinar uma chamada de 20 minutos.',
+      order: ['Que serviços a Gabriela oferece?', 'Serve para o meu negócio?', 'Quer um Dot para o seu negócio?', 'Como começo?', 'Quanto custa?', 'Tem um exemplo?', 'Meus dados estão seguros?'] }
+  };
+  let L = /^(es|pt)/i.test(navigator.language || '') ? navigator.language.slice(0, 2).toLowerCase() : 'en';
+  const T = k => (TX[L] && TX[L][k]) || TX.en[k];
+  const TE = k => T(k).replace('EMAIL', EMAIL);
   /* Dot "works" for at least one full chart animation, so the magic can be seen (shorter with reduced motion) */
   const MIN_WORK = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 2700);
-  const SLOW = "Sorry, that took me too long. Please try again, or email " + 'hello@gabrielaolivera.nz' + " and Gabriela will reply within 2 working days.";
+  
   /* phones and tablets: Enter adds a new line and the arrow sends; with a mouse and keyboard, Enter sends */
   const touch = () => matchMedia('(pointer: coarse)').matches;
-  const DOWN = "I can't answer right now. Please email " + EMAIL + " and Gabriela will reply within 2 working days.";
+  
   const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* the stylesheet sits next to this file */
@@ -66,8 +81,9 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
      After every answer Dot offers the next ones the visitor hasn't asked yet. */
   const CASE = '/case-studies/litchfields-grain/';
   /* after these local answers Dot offers the form to send details to Gabriela */
-  const LEAD_Q = new Set(['How do I start?', 'How much does it cost?']);
+  const LEAD_Q = new Set(['How do I start?', 'How much does it cost?', '¿Cómo empiezo?', '¿Cuánto cuesta?', 'Como começo?', 'Quanto custa?']);
   const QUICK = {
+    'Want a Dot for your business?': ["Dot is the first assistant from VioPop, Gabriela's studio for friendly AI assistants for small businesses. Yours gets its own name, character, colours and voice, and is added to the website you already have.", true, null, null, true],
     'What services does Gabriela offer?': ["Gabriela offers three plans, each at a fixed price confirmed in writing: a One-off Snapshot Report (the place to start), a Quarterly Check-in, and a Quarterly Growth Dashboard in Power BI. All of them turn the numbers you already have into a dashboard and a plain-English summary of what to do next.", false],
     'Is this for my business?': ["If you have sales records, invoices or spreadsheets you never get time to look at, it probably is. Gabriela works with small businesses across New Zealand. What kind of business do you run?", false, null, ['Café or restaurant', 'Shop or online store', 'Trades or services', 'Something else']],
     'How do I start?': ["Email Gabriela at " + EMAIL + ", or use the contact form, and tell her what you need. She replies within 2 working days with the plan that fits and her service catalogue.", true],
@@ -77,7 +93,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     'Is my data safe?': ["Yes. Your files are shared through a private OneDrive folder with two-step verification and worked on an encrypted laptop, by Gabriela only. AI is never used with client data, and everything is deleted within 30 days of the project ending.", false],
     'Can I see an example?': ["Yes. For Litchfields Grain, a family-run maize company in Te Puke, Gabriela combined three sets of records into one dashboard. It showed which products bring most of the sales and that price is their main lever.", false, { href: CASE, text: 'Read the case study' }]
   };
-  const ORDER = ['What services does Gabriela offer?', 'Is this for my business?', 'How do I start?', 'How much does it cost?', 'Can I see an example?', 'Which systems does she use?', 'How long does it take?', 'Is my data safe?'];
+  const ORDER = () => T('order');
 
   const root = document.createElement('div');
   root.className = 'dot-root';
@@ -99,13 +115,13 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     </div>
   </div>
   <div class="dot-log" id="dotLog" role="log" aria-live="polite"></div>
-  <div class="dot-quick" id="dotQuick" role="group" aria-label="Suggested replies"></div>
+  <div class="dot-quick" id="dotQuick" role="group" aria-label="${T('sugg')}"></div>
   <form class="dot-form" id="dotForm">
-    <label for="dotIn" class="dot-sr">Your question</label>
-    <textarea class="dot-in" id="dotIn" rows="1" placeholder="Ask about Gabriela's services" autocomplete="off" maxlength="${MAX_CHARS}"></textarea>
-    <button class="dot-send" id="dotSend" type="submit" aria-label="Send">${ICON.send}</button>
+    <label for="dotIn" class="dot-sr">${T('label')}</label>
+    <textarea class="dot-in" id="dotIn" rows="1" placeholder="${T('ph')}" autocomplete="off" maxlength="${MAX_CHARS}"></textarea>
+    <button class="dot-send" id="dotSend" type="submit" aria-label="${T('send')}">${ICON.send}</button>
   </form>
-  <p class="dot-fine">Dot is an AI assistant and can make mistakes. Please keep personal and business details out of your messages. <a href="/privacy/#dot">Privacy</a></p>
+  <p class="dot-fine" id="dotFine">${T('fine')} <a href="/privacy/#dot">${T('priv')}</a></p>
 </section>`;
   document.body.appendChild(root);
 
@@ -131,10 +147,10 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     const o = offer || {};
     d.innerHTML = (who === 'me' ? esc(text) : linkify(text)) +
       (link ? `<br><a class="dot-more" href="${esc(link.href)}">${esc(link.text)}</a>` : '') +
-      (o.book ? `<br><a class="dot-cta dot-book" href="${esc(bookHref())}" target="_blank" rel="noopener">Book a 20-minute call<span class="dot-sr"> (opens in a new tab)</span></a>` : '') +
-      (o.lead ? (o.book ? `<br><button type="button" class="dot-link dot-leadbtn">Or send your details to Gabriela first</button>` : `<br><button type="button" class="dot-cta dot-leadbtn">Send my details to Gabriela</button>`) : '') +
-      (o.ask ? `<br><button type="button" class="dot-cta dot-askbtn">Send this question to Gabriela</button>` : '') +
-      (!o.book && !o.lead && !o.ask && cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">Get in touch with Gabriela</a>` : '');
+      (o.book ? `<br><a class="dot-cta dot-book" href="${esc(bookHref())}" target="_blank" rel="noopener">${T('book')}<span class="dot-sr">${T('tab')}</span></a>` : '') +
+      (o.lead ? (o.book ? `<br><button type="button" class="dot-link dot-leadbtn">${T('leadOr')}</button>` : `<br><button type="button" class="dot-cta dot-leadbtn">${T('lead')}</button>`) : '') +
+      (o.ask ? `<br><button type="button" class="dot-cta dot-askbtn">${T('ask')}</button>` : '') +
+      (!o.book && !o.lead && !o.ask && cta ? `<br><a class="dot-cta" href="mailto:${EMAIL}">${T('touch')}</a>` : '');
     log.appendChild(d);
     if (o.lead) d.querySelector('.dot-leadbtn').addEventListener('click', leadForm);
     if (o.book) d.querySelector('.dot-book').addEventListener('click', book);
@@ -160,7 +176,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
   /* what the visitor has told Dot so far (kind of business, systems, question...), never names or contact details;
      sent back with each question so Dot doesn't ask twice, and used to fill in the form */
-  let known = {}, offered = false, leadSent = false, booking = '', counted = {};
+  let known = {}, offered = false, leadSent = false, booking = 'https://cal.com/gabrielaolivera/intro', counted = {};
   /* the booking page comes from the Worker (BOOKING_URL); only a Cal.com page is accepted */
   const okBooking = u => typeof u === 'string' && /^https:\/\/cal\.com\/[\w-]+\/[\w-]+$/.test(u);
   /* only a non-personal tag travels in the link, so Gabriela can count bookings that came from Dot */
@@ -170,7 +186,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   }
   /* the visitor chose to send the question Dot couldn't answer: only that question goes, by email */
   async function sendAsk(btn, a) {
-    btn.disabled = true; btn.textContent = 'Sending...';
+    btn.disabled = true; btn.textContent = T('sending');
     let ok = false;
     try {
       const r = await fetch(API + '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: a.q, ticket: a.ticket }) });
@@ -211,7 +227,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   function setBusy(on) { busy = on; send.disabled = on; quick.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
 
   async function think(q) {
-    if (QUICK[q]) return { reply: QUICK[q][0], cta: QUICK[q][1], link: QUICK[q][2], options: QUICK[q][3], flag: 'none' };
+    if (QUICK[q] && L === 'en') return { reply: QUICK[q][0], cta: QUICK[q][1], link: QUICK[q][2], options: QUICK[q][3], offer_call: !!QUICK[q][4], flag: 'none' };
     /* never leave the visitor waiting: after 25 seconds Dot apologises and points to email */
     const ctl = window.AbortController ? new AbortController() : null;
     const timer = setTimeout(() => ctl && ctl.abort(), WAIT);
@@ -220,27 +236,28 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
       const j = await r.json();
       if (!j || typeof j.reply !== 'string') throw 0;
       return j;
-    } catch (e) { return { reply: e && e.name === 'AbortError' ? SLOW : DOWN, cta: true, flag: 'none' }; }
+    } catch (e) { return { reply: e && e.name === 'AbortError' ? TE('slow') : TE('down'), cta: true, flag: 'none' }; }
     finally { clearTimeout(timer); }
   }
 
   async function ask(q) {
     q = (q || '').trim();
     if (busy || ended || !q) return;
-    if (q.length > MAX_CHARS) { add('Could you shorten that a little? I can read up to 500 characters at a time.', 'bot'); return; }
-    if (turns >= MAX_TURNS) { add("That's all I can answer for now. For anything else, email " + EMAIL + '.', 'bot', true); return; }
+    if (q.length > MAX_CHARS) { add(T('long'), 'bot'); return; }
+    if (turns >= MAX_TURNS) { add(T('limit') + EMAIL + '.', 'bot', true); return; }
     turns++; setBusy(true); add(q, 'me'); setWork(true);
     if (!asked) { asked = true; count('dot-question', 'Dot: first question'); }
     const ty = document.createElement('div');
     ty.className = 'dot-msg dot-bot dot-typing';
     /* while Dot works he holds his chart: the antenna glows, sparkles appear, the bars rise and the arrow draws itself */
-    ty.innerHTML = `<span class="dot-c dot-img dot-magic" aria-hidden="true">${pic('dot-chart', 96, 'd-chart')}${pic('dot-thinking', 96, 'd-think')}${MAGIC}</span><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
+    ty.innerHTML = `<span class="dot-c dot-img dot-magic" aria-hidden="true">${pic('dot-chart', 96, 'd-chart')}${pic('dot-thinking', 96, 'd-think')}${MAGIC}</span><span class="dot-typing-t">${T('checking')} <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
     log.appendChild(ty); scroll();
     const t0 = Date.now();
     const r = await think(q);
     const wait = MIN_WORK() - (Date.now() - t0);
     if (wait > 0) await new Promise(x => setTimeout(x, wait));
     if (QUICK[q]) askedQ.add(q);
+    if (r.lang && TX[r.lang] && r.lang !== L) { L = r.lang; relabel(); }
     remember(r.lead);
     if (okBooking(r.booking)) booking = r.booking;
     if (r.offer_call) offered = true;
@@ -266,33 +283,33 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     log.querySelectorAll('.dot-leadbtn').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); });
     const f = document.createElement('form');
     f.className = 'dot-lead'; f.noValidate = true; f.setAttribute('aria-labelledby', 'dotLeadT');
-    f.innerHTML = `<p class="dot-lead-t" id="dotLeadT" tabindex="-1">Send your details to Gabriela</p>
-<p class="dot-lead-s">She replies within 2 working days. Please don't include figures, client details or files.</p>
-<label for="dotLn">Your name</label><input id="dotLn" name="name" autocomplete="name" maxlength="80" required>
-<label for="dotLe">Email</label><input id="dotLe" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
-<label for="dotLb">Business <span>(name or type)</span></label><input id="dotLb" name="business" autocomplete="organization" maxlength="80" required>
-<label for="dotLt">What would you like to talk about? <span>(optional)</span></label><textarea id="dotLt" name="topic" rows="2" maxlength="300"></textarea>
+    f.innerHTML = `<p class="dot-lead-t" id="dotLeadT" tabindex="-1">${T('lt')}</p>
+<p class="dot-lead-s">${T('ls')}</p>
+<label for="dotLn">${T('ln')}</label><input id="dotLn" name="name" autocomplete="name" maxlength="80" required>
+<label for="dotLe">${T('le')}</label><input id="dotLe" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+<label for="dotLb">${T('lb')} <span>${T('lbs')}</span></label><input id="dotLb" name="business" autocomplete="organization" maxlength="80" required>
+<label for="dotLt">${T('lq')} <span>${T('opt')}</span></label><textarea id="dotLt" name="topic" rows="2" maxlength="300"></textarea>
 <div class="dot-hp" aria-hidden="true"><label for="dotLw">Leave this empty</label><input id="dotLw" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="dot-ok"><input id="dotLc" name="consent" type="checkbox" required><label for="dotLc">I agree to send these details, Dot's short summary of this chat and the messages I wrote to Gabriela, so she can reply. <a href="/privacy/#dot">Privacy</a></label></div>
+<div class="dot-ok"><input id="dotLc" name="consent" type="checkbox" required><label for="dotLc">${T('lc')} <a href="/privacy/#dot">${T('priv')}</a></label></div>
 <p class="dot-err" id="dotLerr" role="alert"></p>
-<div class="dot-lead-b"><button type="submit" class="dot-cta">Send to Gabriela</button><button type="button" class="dot-lead-x">Not now</button></div>`;
+<div class="dot-lead-b"><button type="submit" class="dot-cta">${T('lsend')}</button><button type="button" class="dot-lead-x">${T('lno')}</button></div>`;
     log.appendChild(f); quick.hidden = true; chatBox(false); /* the form gets the room */
     f.elements.business.value = known.business || '';
     f.elements.topic.value = known.question || '';
     const err = f.querySelector('.dot-err');
-    f.querySelector('.dot-lead-x').addEventListener('click', () => { f.remove(); chatBox(true); suggest(); add('No problem. You can also email ' + EMAIL + ' any time.', 'bot', false, null, false, { lead: !leadSent, book: offered && !!booking }); input.focus({ preventScroll: true }); });
+    f.querySelector('.dot-lead-x').addEventListener('click', () => { f.remove(); chatBox(true); suggest(); add(TE('nop'), 'bot', false, null, false, { lead: !leadSent, book: offered && !!booking }); input.focus({ preventScroll: true }); });
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const el = k => f.elements[k], v = k => el(k).value.trim();
       const bad = [];
       f.querySelectorAll('input,textarea').forEach(x => x.removeAttribute('aria-invalid'));
-      if (!v('name')) bad.push(['name', 'your name']);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) bad.push(['email', 'a valid email']);
-      if (!v('business')) bad.push(['business', 'your business']);
-      if (!el('consent').checked) bad.push(['consent', 'your consent (tick the box)']);
+      if (!v('name')) bad.push(['name', T('fn')]);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) bad.push(['email', T('fe')]);
+      if (!v('business')) bad.push(['business', T('fb')]);
+      if (!el('consent').checked) bad.push(['consent', T('fc')]);
       if (bad.length) {
         bad.forEach(([k]) => el(k).setAttribute('aria-invalid', 'true'));
-        err.textContent = 'Please add ' + bad.map(b => b[1]).join(', ') + '.';
+        err.textContent = T('add') + bad.map(b => b[1]).join(', ') + '.';
         /* focus the first field to fix, then keep the message and the Send button in view (phones) */
         el(bad[0][0]).focus({ preventScroll: true });
         f.querySelector('.dot-lead-b').scrollIntoView({ block: 'nearest' }); return;
@@ -311,21 +328,21 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
         count('dot-lead', 'Dot: details sent');
         /* older "Book" buttons go, so the one they use has their details filled in */
         log.querySelectorAll('.dot-book').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); });
-        if (booking) add('Thanks, ' + v('name') + '. Gabriela has your details. The next step is a 20-minute call: pick a time that suits you. Gabriela is in New Zealand (Pacific/Auckland) and the booking page shows times in your own time zone. Cal.com will email you a confirmation with links to reschedule or cancel.', 'bot', false, null, false, { book: true });
-        else add('Thanks, ' + v('name') + '. Gabriela has your details and will email you within 2 working days to arrange a 20-minute call.', 'bot');
+        if (booking) add(T('thx').replace('NAME', v('name')), 'bot', false, null, false, { book: true });
+        else add(T('thx2').replace('NAME', v('name')), 'bot');
         log.lastElementChild.setAttribute('tabindex', '-1'); log.lastElementChild.focus({ preventScroll: true });
       } else {
-        btn.disabled = false; btn.textContent = 'Send to Gabriela';
-        err.textContent = why === 'fields' ? 'Please check your name, email and business.' : why === 'limit' ? "We've already received your details today. Gabriela will be in touch." : "Sorry, that didn't go through. Please email " + EMAIL + '.';
+        btn.disabled = false; btn.textContent = T('lsend');
+        err.textContent = why === 'fields' ? T('efields') : why === 'limit' ? T('elimit') : T('efail') + EMAIL + '.';
       }
     });
     scroll(); f.querySelector('.dot-lead-t').focus({ preventScroll: true }); f.scrollIntoView({ block: 'start' });
   }
 
   function endChat() {
-    ended = true; chatBox(true); input.disabled = true; input.placeholder = 'Chat ended'; send.disabled = true; quick.hidden = true;
+    ended = true; chatBox(true); input.disabled = true; input.placeholder = T('ended'); send.disabled = true; quick.hidden = true;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'dot-cta'; b.textContent = 'Start a new chat';
+    b.type = 'button'; b.className = 'dot-cta'; b.textContent = T('again');
     b.addEventListener('click', restart);
     log.appendChild(b); scroll(); b.focus();
   }
@@ -333,7 +350,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   function restart() {
     if (busy) return;
     hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; counted = {}; chatBox(true); suggest();
-    input.disabled = false; input.placeholder = "Ask about Gabriela's services"; send.disabled = false; quick.hidden = false;
+    input.disabled = false; input.placeholder = T('ph'); send.disabled = false; quick.hidden = false;
     open();
   }
 
@@ -343,9 +360,9 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (!openedOnce) { openedOnce = true; ping('open'); count('dot-open', 'Dot: opened'); }
     if (!started) {
       started = true;
-      log.innerHTML = `<div class="dot-intro"><span class="dot-c dot-img dot-introimg" aria-hidden="true">${WAVE('d-wavestill')}</span><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
+      log.innerHTML = `<div class="dot-intro"><span class="dot-c dot-img dot-introimg" aria-hidden="true">${WAVE('d-wavestill')}</span><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">${T('role')}</span></div>`;
       replay(log.querySelector('.dot-intro .dot-c'), 'hello');
-      setTimeout(() => add('I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', 'bot'), rm() ? 0 : 500);
+      setTimeout(() => add(T('hi'), 'bot'), rm() ? 0 : 500);
     }
     replay(head, 'hello');
     if (!touch()) input.focus({ preventScroll: true });
@@ -361,7 +378,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   /* when Dot has just asked something, its quick replies (up to 4) take the place of the suggestions */
   function suggest(options) {
     const mine = Array.isArray(options) ? options.filter(o => typeof o === 'string' && o.trim()).slice(0, 4) : [];
-    const next = mine.length ? mine : ORDER.filter(q => !askedQ.has(q)).slice(0, turns ? 2 : 3);
+    const next = mine.length ? mine : ORDER().filter(q => !askedQ.has(q)).slice(0, turns ? 2 : 3);
     quick.innerHTML = next.map(q => `<button type="button">${esc(q)}</button>`).join('');
     quick.hidden = !next.length || ended;
   }
@@ -375,13 +392,16 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   });
   /* question cards and "Ask Dot" links: open Dot on that topic. Nothing is sent for the visitor:
      Dot names the topic and offers the question as a button they can tap, or they type their own. */
+  function relabel() {
+    if (!input.disabled) input.placeholder = T('ph');
+    send.setAttribute('aria-label', T('send')); quick.setAttribute('aria-label', T('sugg'));
+    const lab = root.querySelector('label[for=dotIn]'); if (lab) lab.textContent = T('label');
+    const fine = $('dotFine'); if (fine) fine.innerHTML = esc(T('fine')) + ' <a href="/privacy/#dot">' + esc(T('priv')) + '</a>';
+  }
   function openTopic(q) {
     const fresh = !started;
     open();
-    const say = () => {
-      add('You picked: "' + q + '" Tap it below to ask, or type your own question about it.', 'bot');
-      suggest([q, 'How does it work?', 'How much does it cost?']);
-    };
+    const say = () => ask(q); /* the card's question is sent straight away */
     if (fresh) setTimeout(say, rm() ? 0 : 900); else say();
     count('dot-topic', 'Dot: question card');
   }
