@@ -185,3 +185,7 @@
 .dot-asked{display:inline-block;margin-top:10px;font:600 15px/1.4 var(--d-label);color:var(--d-blue)}
 
 @media (prefers-reduced-motion:reduce){.dot-c,.dot-c *{animation:none!important}.dot-magic .d-fx,.dot-magic .d-chart{display:none}.dot-magic .d-think{display:block}}
+/* inside the round button the hello pose sits a touch lower and hops less, so the antenna and the waving hand never touch the edge */
+.dot-bub .d-wavepose{transform:scale(.92);transform-origin:50% 94%}
+.dot-bub .dot-c.hello{animation-name:dotn-hopsm}
+@keyframes dotn-hopsm{0%{transform:none}12%{transform:scale(1.04,.94)}36%{transform:translateY(-3px) scale(.98,1.02)}60%{transform:scale(1.03,.97)}80%{transform:translateY(-1px)}100%{transform:none}}
