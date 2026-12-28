@@ -922,7 +922,7 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 @media (max-width:760px){.about .aph{width:120px;border-radius:50%}}
 
 /* ---------- Why not just use Xero: sources -> one model -> answers (28 Dec preview) ---------- */
-:root{--teal:#14a399;--coral:#e86f5c;--warm:#e0a422;--green:#2f9e66;--pale:#eef5fc;--warmcream:#f7f2e8}
+:root{--pale:#eef5fc;--warmcream:#f7f2e8}
 .xero{background:var(--pale)}
 .xd{margin-top:44px;background:#fff;border-radius:24px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 1px rgba(16,27,46,.06),0 40px 70px -50px rgba(16,27,46,.45)}
 /* tabs */
@@ -960,7 +960,7 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 .xln path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 .xln .l1{stroke:var(--navy)}.xln .l2{stroke:var(--c)}
 .xlg{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--label);color:var(--muted)}
-.xlg i{width:14px;height:3px;border-radius:2px}.xlg .a{background:var(--navy)}.xlg .b{background:var(--green);margin-left:8px}
+.xlg i{width:14px;height:3px;border-radius:2px}.xlg .a{background:var(--navy)}.xlg .b{background:var(--c);margin-left:8px}
 .xnote{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:500 12px/1 var(--label);letter-spacing:.04em;color:var(--muted)}
 .xnote i{width:6px;height:6px;border-radius:50%;background:var(--sky)}
 .xend{margin-top:34px;font:400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--ink);max-width:40ch}
@@ -995,23 +995,7 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 .xtabs button[aria-selected="true"]::after{transform:scaleX(1)}
 .xtabs button i{width:10px;height:10px}
 @media (max-width:560px){.xtabs{grid-template-columns:1fr 1fr}}
-/* "No new software": each source has its colour, the wires draw once, the result stands out */
-.flowbox .node i{width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
-.flowbox .src .node{background:#fff;border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
-.flowbox .wires path{stroke-dasharray:1;stroke-dashoffset:0;opacity:.85}
-@media (prefers-reduced-motion:no-preference){
-  .flowbox.rv .wires path{stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease)}
-  .flowbox.rv.in .wires path{stroke-dashoffset:0}
-  .flowbox.rv.in .wires path#w2{transition-delay:.1s}.flowbox.rv.in .wires path#w3{transition-delay:.2s}.flowbox.rv.in .wires path#w4{transition-delay:.3s}
-  .flowbox.rv.in .wires path#w5,.flowbox.rv.in .wires path#w6,.flowbox.rv.in .wires path#w7{transition-delay:.9s}
-  .flowbox .hub{transform:scale(.94);transition:transform .8s var(--ease) .7s,box-shadow .8s var(--ease) .7s}
-  .flowbox.in .hub{transform:none}
-}
-.flowbox .hub{box-shadow:0 30px 60px -30px rgba(26,74,130,.45)}
-.flowbox .hring{position:absolute;inset:-7px;border-radius:50%;z-index:-1;background:conic-gradient(#e0a422 0 25%,#13b5ea 0 50%,#2f9e66 0 75%,#e86f5c 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
-.flowbox .hub b{color:var(--navy)}
 .flowbox .hub::before,.flowbox .col.out::before{animation:none!important}
-.flowbox .src .node::before{display:none!important}
 .xbars span::before{flex:none;height:calc(var(--v) * .72)}
 .plans{background:#fff}
 .tst3{background:var(--warmcream)}
