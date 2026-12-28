@@ -87,6 +87,13 @@ async function revealFullPage(driver) {
   }
   await driver.executeScript("window.scrollTo(0, document.documentElement.scrollHeight);");
   await driver.sleep(900);
+  // Staggered reveals (.rv with --d delays up to 0.5s plus a 0.9s fade) can still be mid-fade here,
+  // and axe would measure half-transparent text. Wait for every running CSS transition to finish.
+  await driver.executeAsyncScript(
+    "var done = arguments[arguments.length - 1];" +
+      "var t = document.getAnimations().filter(function (a) { return a instanceof CSSTransition; });" +
+      "Promise.all(t.map(function (a) { return a.finished.catch(function () {}); })).then(function () { setTimeout(done, 100); });"
+  );
 
   const stuck = await driver.executeScript(
     "return Array.from(document.querySelectorAll('[data-reveal]:not(.is-visible)'))" +
