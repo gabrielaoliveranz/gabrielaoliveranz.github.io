@@ -1061,8 +1061,11 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
   .qask,.qc:hover .qask{transition:none;transform:none}
 }
 .qcards .qc.ready{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;transition-delay:0s}
-@media (max-width:1024px){html.dot-away .dot-launch,html.dot-away .totop{opacity:0!important;pointer-events:none!important;transform:translateY(12px);transition:opacity .25s,transform .25s}
-  .dot-launch{transition:opacity .25s,transform .25s}}
+/* phones and tablets: over the swipe cards Dot stays, just smaller in the corner, so he never covers a card's arrow; back-to-top steps aside */
+@media (max-width:1024px){html.dot-away .totop{opacity:0!important;pointer-events:none!important;transform:translateY(12px);transition:opacity .25s,transform .25s}
+  html.dot-away .dot-launch{transform:scale(.68);transform-origin:100% 100%}
+  html.dot-away .dot-teaser{display:none}
+  .dot-launch{transition:transform .25s}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.dot-away .dot-launch,html.dot-away .totop,.dot-launch{transition:none;transform:none}}
 /* about photo: the real photo only, no blurred extension above the head */
 .about .aph::before{content:none!important;display:none!important}
