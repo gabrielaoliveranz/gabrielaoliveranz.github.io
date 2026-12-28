@@ -98,3 +98,9 @@ document.querySelectorAll('.arc').forEach(c=>{if(matchMedia('(prefers-reduced-mo
       b.addEventListener('click',()=>{const j=(i+1)%n;c.scrollTo({left:items[j].offsetLeft-items[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
         setTimeout(()=>items[j].querySelector('.cnx').focus({preventScroll:true}),450);});
       it.appendChild(b);});});})();
+/* phones: sticky "Book a call" bar after the hero buttons scroll away, hidden again near the contact section and footer */
+(()=>{const bar=document.getElementById('sbar');if(!bar)return;const hero=document.querySelector('.hero .cta'),ends=[...document.querySelectorAll('#bizContact,.site-foot')];
+  const vis=new Map();const f=()=>{const on=!vis.get(hero)&&!ends.some(e=>vis.get(e))&&!!hero;bar.classList.toggle('on',on);document.documentElement.classList.toggle('sbar-on',on);};
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));f();});
+  [hero,...ends].filter(Boolean).forEach(e=>{vis.set(e,false);io.observe(e);});vis.set(hero,true);f();})();

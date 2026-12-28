@@ -890,3 +890,55 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 @media (max-width:860px){.xb{grid-template-columns:1fr 1fr}.xc.xw{grid-column:1/-1}}
 @media (max-width:560px){.xb{grid-template-columns:1fr}.xc.xw{grid-column:auto}.xv{height:170px}}
 @media (prefers-reduced-motion:reduce){.xc{transition:none}}
+/* ---------- website polish preview (28 Dec) ---------- */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* hero: short social proof under the buttons */
+.hproof{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:22px;text-decoration:none;color:var(--ink);font-size:15px}
+.hproof .stars{color:#e0a100;letter-spacing:2px;font-size:14px}
+.hproof .hq{font-family:var(--serif);font-style:italic}
+.hproof small{color:var(--muted);font:500 13px var(--label)}
+.hproof:hover .hq{text-decoration:underline;text-underline-offset:3px}
+/* xero: source tag, legend, draw-in */
+.xs{display:inline-block;margin-top:10px;font:500 11.5px/1 var(--mono);letter-spacing:.04em;color:var(--blue);background:var(--tint);padding:5px 8px;border-radius:5px}
+.xfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:28px}
+.xfoot .xend{margin-top:0}
+.xnote{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff}
+.xnote i{width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.xc .xdraw{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .xc.rv .xdraw{stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .25s}
+  .xc.rv.in .xdraw{stroke-dashoffset:0}
+  .xc .xglow,.xc .xpill{opacity:0;transform:translateY(4px);transition:opacity .5s ease 1.2s,transform .5s ease 1.2s}
+  .xc .xpill[style*="translateX"]{transform:translateX(-50%) translateY(4px)}
+  .xc.in .xglow,.xc.in .xpill{opacity:1;transform:none}
+  .xc.in .xpill[style*="translateX"]{transform:translateX(-50%)}
+  .xc:hover{border-color:#c9d7e6}
+}
+/* case: three takeaways from the published case study */
+.cwins{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.cwins li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
+.cwins b{font:400 22px/1 var(--serif);color:var(--blue)}
+.cwins span{font-size:15px;color:var(--body)}
+/* about: more presence */
+.about .aph img{width:clamp(160px,18vw,240px);border-radius:16px;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--line),0 30px 50px -30px rgba(16,27,46,.45)}
+.about .abio{margin-top:14px;max-width:56ch;font-size:17px;color:var(--body)}
+.about .alinks{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+/* phones: sticky "Book a call" bar, clear of Dot (right) and the back-to-top button */
+.sbar{display:none}
+@media (max-width:760px){
+  .sbar{display:block;position:fixed;left:12px;right:96px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:50;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+  .sbar.on{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s}
+  .sbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--navy);color:#fff;font:600 15px/1 var(--label);text-decoration:none;box-shadow:0 16px 30px -14px rgba(16,27,46,.6)}
+  .sbar a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+  html.sbar-on .dot-teaser{display:none!important}
+  .xv{height:150px}
+  .xrows{top:20px;gap:8px}.xrows div{padding:8px 10px}
+  .xgrid{top:18px;gap:6px;grid-template-columns:repeat(6,20px)}.xgrid i{height:20px}
+  .xroute{top:14px;height:110px}
+  .xt{padding:2px 20px 20px}
+  .xb{gap:14px;margin-top:32px}
+  .cwins li{grid-template-columns:56px 1fr}
+  .about .aph img{width:120px}
+}
+@media (prefers-reduced-motion:reduce){.sbar,.sbar.on{transition:none}}
+@media (max-width:760px){html.sbar-on .totop{opacity:0!important;pointer-events:none!important}}
