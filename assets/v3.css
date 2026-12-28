@@ -1024,12 +1024,8 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
   .about .w{grid-template-columns:1fr!important;gap:22px!important;align-items:start}
   .about .aph{width:132px!important;margin-top:4px}
   .about .aph img.aphi{height:84%!important}
-  .site-foot .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
-  .site-foot .legal>span{flex-basis:100%}
-  .site-foot .fbot{padding-bottom:92px}
 }
 @media (min-width:1101px) and (max-width:1440px){.w,.v3f .fw{padding-inline:clamp(40px,calc(104px - (100vw - 1200px) / 2),104px)}}
-@media (min-width:761px){.site-foot .fbot{padding-right:110px}}
 /* question cards (28 Dec): four visible at once, charts draw once, the arrow asks Dot */
 .qcards .qc{cursor:pointer}
 .qc .get::after{display:none!important}

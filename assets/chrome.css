@@ -312,3 +312,11 @@ html body .totop{width:48px!important;height:48px!important}
 html body .totop svg{width:20px;height:20px}
 html body .totop .ring{display:block!important;inset:-4px;width:56px!important;height:56px!important}
 @media (max-width:640px){html body .totop{width:40px!important;height:40px!important}html body .totop .ring{display:none!important}html body .totop svg{width:18px;height:18px}}
+
+/* footer bottom row, every page: clear of Dot (bottom right) and the back-to-top button.
+   Up to tablet width everything lines up on the left; wide screens keep one row */
+.v3f .fbot{padding-bottom:96px}
+@media (max-width:1100px){.v3f .fbot{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px}
+  .v3f .legal{display:flex!important;flex-wrap:wrap;justify-content:flex-start;width:100%;gap:8px 20px!important}}
+@media (max-width:760px){.v3f .legal>span{flex-basis:100%}}
+@media (min-width:1101px){.v3f .fbot{padding-right:120px}.v3f .legal{flex-wrap:nowrap;white-space:nowrap}}
