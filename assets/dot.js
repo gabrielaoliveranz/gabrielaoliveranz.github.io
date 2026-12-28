@@ -427,7 +427,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   let teaseHold = false;
   teaser.addEventListener('pointerenter', () => { teaseHold = true; });
   teaser.addEventListener('focusin', () => { teaseHold = true; });
-  /* greet once the visitor has scrolled past the hero, so the bubble never sits on the hero cards */
+  /* greet once per visit, as soon as the corner is clear (not over a button, a heading, the diagram, the cards or the plans) */
   const heroEl = document.querySelector('.hero');
   const tease = () => {
     if (!panel.hidden || store.get('dot-teased')) return;
@@ -440,8 +440,8 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (!heroEl) { tease(); return; }
     const busy = [...document.querySelectorAll('.qcards,.flowbox,.xd,.plans .table,main .btn,main h2,main h3,.site-foot')];
     const clash = () => busy.some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight - 200 && r.right > innerWidth - 420; });
-    const chk = () => { if (heroEl.getBoundingClientRect().bottom < innerHeight * .25 && !clash()) { removeEventListener('scroll', chk); tease(); addEventListener('scroll', () => { if (!teaser.hidden && clash()) teaser.hidden = true; }, { passive: true }); } };
+    const chk = () => { if (!clash()) { removeEventListener('scroll', chk); tease(); addEventListener('scroll', () => { if (!teaser.hidden && clash()) teaser.hidden = true; }, { passive: true }); } };
     addEventListener('scroll', chk, { passive: true }); chk();
-  }, 4000);
+  }, 2500);
   else setTimeout(hopOnce, 1400);
 })();
