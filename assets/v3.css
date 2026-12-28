@@ -1070,3 +1070,7 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 @media (max-width:760px){html.dot-away .dot-launch,html.dot-away .totop{opacity:0!important;pointer-events:none!important;transform:translateY(12px);transition:opacity .25s,transform .25s}
   .dot-launch{transition:opacity .25s,transform .25s}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.dot-away .dot-launch,html.dot-away .totop,.dot-launch{transition:none;transform:none}}
+/* about photo: the real photo only, no blurred extension above the head */
+.about .aph::before{content:none!important;display:none!important}
+.about .aph img.aphi{height:100%!important;width:100%!important;top:0;object-position:50% 0;-webkit-mask:none!important;mask:none!important}
+@media (max-width:760px){.about .aph{border-radius:16px!important;width:132px!important}}
