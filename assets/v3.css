@@ -860,11 +860,33 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 /* starting prices on the plan cards (28 Dec 2026) */
 .plan .price b{display:block;font:400 30px/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .plan.rec .price b{color:#fff}
-/* Why not just use Xero? */
+/* Why not just use Xero? four calm cards */
 .xero{padding-top:0}
-.xq{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.xq li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;font:400 18px/1.4 var(--serif);color:var(--ink)}
-.xq b{display:block;font:600 11.5px/1.2 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-.xend{margin-top:24px;font-size:18px;color:var(--ink);max-width:62ch}
-@media (max-width:860px){.xq{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.xq{grid-template-columns:1fr}}
+.xb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.xc{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.16,.84,.24,1),box-shadow .5s}
+.xc.xw{grid-column:span 2}
+.xc:hover{transform:translateY(-4px);box-shadow:0 26px 44px -30px rgba(16,27,46,.3)}
+.xv{position:relative;height:190px;overflow:hidden;background:radial-gradient(circle at 1px 1px,rgba(16,27,46,.06) 1px,transparent 1.4px) 0 0/18px 18px,linear-gradient(180deg,#f4f8fc,#fff)}
+.xt{display:flex;gap:12px;align-items:flex-start;padding:4px 24px 24px}
+.xi{flex:none;width:28px;height:28px;border-radius:8px;background:var(--tint);display:grid;place-items:center;margin-top:2px}
+.xi svg{width:15px;height:15px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xt h3{font:600 16px/1.3 var(--label);color:var(--ink)}
+.xt p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:4px}
+.xpill{position:absolute;display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:7px 12px;font:600 12.5px/1 var(--label);color:var(--ink);box-shadow:0 0 0 1px rgba(16,27,46,.07),0 10px 22px -14px rgba(16,27,46,.35);white-space:nowrap}
+.xpill i{width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.xroute{position:absolute;left:6%;right:6%;top:30px;width:88%;height:130px}
+.xrows{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:min(230px,80%);display:flex;flex-direction:column;gap:10px}
+.xrows div{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 0 0 1px rgba(16,27,46,.06),0 8px 18px -14px rgba(16,27,46,.3)}
+.xrows i{width:20px;height:20px;border-radius:50%;background:#e8eef6;flex:none}
+.xrows span{height:7px;border-radius:4px;background:#e8eef6;flex:1}
+.xrows .on i{background:var(--tint);box-shadow:inset 0 0 0 2px #c9dcf0}
+.xrows b{font:600 12px var(--label);color:var(--blue)}
+.xgrid{position:absolute;left:50%;top:30px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(6,22px);gap:8px}
+.xgrid i{height:22px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(16,27,46,.07)}
+.xgrid i.k{background:var(--blue);box-shadow:0 6px 14px -6px rgba(26,74,130,.6)}
+.xchart{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
+.xglow{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sky);border:2px solid #fff;box-shadow:0 0 0 6px rgba(79,195,255,.18)}
+.xend{margin-top:28px;font:400 clamp(20px,2vw,24px)/1.4 var(--serif);color:var(--ink);max-width:40ch}
+@media (max-width:860px){.xb{grid-template-columns:1fr 1fr}.xc.xw{grid-column:1/-1}}
+@media (max-width:560px){.xb{grid-template-columns:1fr}.xc.xw{grid-column:auto}.xv{height:170px}}
+@media (prefers-reduced-motion:reduce){.xc{transition:none}}
