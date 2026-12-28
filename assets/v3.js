@@ -99,11 +99,15 @@ document.querySelectorAll('.arc').forEach(c=>{if(matchMedia('(prefers-reduced-mo
         setTimeout(()=>items[j].querySelector('.cnx').focus({preventScroll:true}),450);});
       it.appendChild(b);});});})();
 /* phones: sticky "Book a call" bar after the hero buttons scroll away, hidden again near the contact section and footer */
-(()=>{const bar=document.getElementById('sbar');if(!bar)return;const hero=document.querySelector('.hero .cta'),ends=[...document.querySelectorAll('#bizContact,.site-foot')];
-  const vis=new Map();const f=()=>{const on=!vis.get(hero)&&!ends.some(e=>vis.get(e))&&!!hero;bar.classList.toggle('on',on);document.documentElement.classList.toggle('sbar-on',on);};
-  if(!('IntersectionObserver' in window))return;
-  const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));f();});
-  [hero,...ends].filter(Boolean).forEach(e=>{vis.set(e,false);io.observe(e);});vis.set(hero,true);f();})();
+(()=>{const bar=document.getElementById('sbar');if(!bar)return;
+  /* phone dock: appears when the visitor scrolls back up, never over the hero button, the diagram, the Xero examples, the plans, the contact block or the footer */
+  const keep=[...document.querySelectorAll('.hero .cta,.flowbox,.xd,.plans .table,main .btn,#bizContact,.site-foot')];
+  let lastY=scrollY,up=false,tick=false;
+  const f=()=>{tick=false;const y=scrollY,d=y-lastY;if(Math.abs(d)>6){up=d<0;lastY=y;}
+    const band=innerHeight-110;const clash=keep.some(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.bottom>band;});
+    const heroR=keep[0]&&keep[0].getBoundingClientRect();const pastHero=!heroR||heroR.bottom<0;
+    const on=up&&pastHero&&!clash&&y>200;bar.classList.toggle('on',on);document.documentElement.classList.toggle('sbar-on',on);};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(f);}},{passive:true});addEventListener('resize',f);f();})();
 /* Why not just use Xero: four answers the person picks from; the chart grows and the number counts once when picked. */
 (()=>{const d=document.querySelector('.xd');if(!d)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tabs=[...d.querySelectorAll('[role="tab"]')];

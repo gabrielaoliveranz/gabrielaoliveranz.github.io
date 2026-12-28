@@ -1011,3 +1011,22 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
   .xp:not([hidden]) .xgr i{animation:xblip 1s ease-in-out calc(var(--k) * .08s) 2}
   .xp:not([hidden]) .xgr i.d{animation:xlit .5s ease-out calc(1.9s + var(--k) * .06s) both}
 }
+
+/* phone layout fixes (28 Dec): dock bar, plans stacked, about photo, footer clear of Dot */
+@media (max-width:760px){
+  .sbar{left:0;right:0;bottom:0;padding:17px 96px calc(17px + env(safe-area-inset-bottom,0px)) 12px;background:rgba(247,242,232,.97);border-top:1px solid var(--line);box-shadow:0 -12px 24px -20px rgba(16,27,46,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:translateY(100%)}
+  .sbar.on{transform:none}
+  .sbar a{box-shadow:none}
+  .plans .table{display:grid!important;grid-template-columns:1fr!important;gap:16px!important;overflow:visible!important;margin-inline:0!important;padding:0!important}
+  .plans .table .plan{width:auto;min-width:0;padding:22px 20px 20px}
+  .plans .table .plan+.plan{border:1px solid var(--line)!important}
+  .plans .table .plan.rec{border-color:var(--navy)!important}
+  .about .w{grid-template-columns:1fr!important;gap:22px!important;align-items:start}
+  .about .aph{width:132px!important;margin-top:4px}
+  .about .aph img.aphi{height:84%!important}
+  .site-foot .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .site-foot .legal>span{flex-basis:100%}
+  .site-foot .fbot{padding-bottom:92px}
+}
+@media (min-width:1101px) and (max-width:1440px){.w,.v3f .fw{padding-inline:clamp(40px,calc(104px - (100vw - 1200px) / 2),104px)}}
+@media (min-width:761px){.site-foot .fbot{padding-right:110px}}

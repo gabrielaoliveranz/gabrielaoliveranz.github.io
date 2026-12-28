@@ -396,12 +396,21 @@
   let teaseHold = false;
   teaser.addEventListener('pointerenter', () => { teaseHold = true; });
   teaser.addEventListener('focusin', () => { teaseHold = true; });
-  if (!store.get('dot-teased')) setTimeout(() => {
-    if (!panel.hidden) return;
+  /* greet once the visitor has scrolled past the hero, so the bubble never sits on the hero cards */
+  const heroEl = document.querySelector('.hero');
+  const tease = () => {
+    if (!panel.hidden || store.get('dot-teased')) return;
     hopOnce();
     if (atFoot()) return;
     teaser.hidden = false;
     setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 9000);
+  };
+  if (!store.get('dot-teased')) setTimeout(() => {
+    if (!heroEl) { tease(); return; }
+    const busy = [...document.querySelectorAll('.flowbox,.xd,.plans .table,main .btn,.site-foot')];
+    const clash = () => busy.some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight - 200 && r.right > innerWidth - 420; });
+    const chk = () => { if (heroEl.getBoundingClientRect().bottom < innerHeight * .25 && !clash()) { removeEventListener('scroll', chk); tease(); addEventListener('scroll', () => { if (!teaser.hidden && clash()) teaser.hidden = true; }, { passive: true }); } };
+    addEventListener('scroll', chk, { passive: true }); chk();
   }, 4000);
   else setTimeout(hopOnce, 1400);
 })();
