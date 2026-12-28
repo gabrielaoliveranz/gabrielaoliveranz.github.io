@@ -27,82 +27,28 @@
   document.head.appendChild(css);
 
   /* Perch Dot: a sky-blue ball sitting on the three bars of the logo */
-  /* Dot: soft 3D character (viewBox -7 -16 254 254 for the whole body; the round button and the header crop to his face) */
-  const DOT = `<ellipse class="d-shadow" cx="120" cy="218" rx="62" ry="9" fill="url(#dotn-shadow)"/>
-  <g class="d-all">
-    <ellipse cx="96" cy="207" rx="21" ry="13" fill="url(#dotn-navy)"/>
-    <ellipse cx="144" cy="207" rx="21" ry="13" fill="url(#dotn-navy)"/>
-    <path d="M120 62 C119 48 121 38 124 30" fill="none" stroke="#1a3a66" stroke-width="5.5" stroke-linecap="round"/>
-    <circle class="d-glow" cx="124" cy="22" r="19" fill="url(#dotn-glow)"/>
-    <circle cx="124" cy="22" r="10.5" fill="url(#dotn-bulb)"/>
-    <circle class="d-bulbhi" cx="124" cy="22" r="10.5" fill="#e8fffc"/><circle cx="120.5" cy="18" r="3.2" fill="#ffffff" opacity=".9"/>
-    <path d="M54 136 C40 142 34 160 40 172 C45 180 58 174 60 160 Z" fill="url(#dotn-arm)"/>
-    <path d="M120 58 C162 58 188 92 191 134 C194 176 168 206 120 206 C72 206 46 176 49 134 C52 92 78 58 120 58 Z" fill="url(#dotn-body)"/>
-    <path d="M120 58 C162 58 188 92 191 134 C194 176 168 206 120 206 C72 206 46 176 49 134 C52 92 78 58 120 58 Z" fill="url(#dotn-rim)"/>
-    <ellipse cx="96" cy="80" rx="22" ry="9" fill="#ffffff" opacity=".22" transform="rotate(-20 96 80)"/>
-    <ellipse cx="120" cy="124" rx="54" ry="45" fill="#3e6aa8" opacity=".16" transform="translate(0 3)"/>
-    <ellipse cx="120" cy="122" rx="54" ry="45" fill="url(#dotn-face)"/>
-    <g class="d-lids">
-      <ellipse cx="99" cy="116" rx="12.5" ry="15.5" fill="url(#dotn-eye)"/>
-      <ellipse cx="141" cy="116" rx="12.5" ry="15.5" fill="url(#dotn-eye)"/>
-      <circle cx="94.5" cy="109.5" r="4.6" fill="#ffffff"/>
-      <circle cx="136.5" cy="109.5" r="4.6" fill="#ffffff"/>
-      <circle cx="103" cy="122" r="2" fill="#ffffff" opacity=".7"/>
-      <circle cx="145" cy="122" r="2" fill="#ffffff" opacity=".7"/>
-    </g>
-    <ellipse cx="80" cy="136" rx="9" ry="5.5" fill="#e9cfb3" opacity=".8"/>
-    <ellipse cx="160" cy="136" rx="9" ry="5.5" fill="#e9cfb3" opacity=".8"/>
-    <path d="M107 138 Q120 141 133 138 Q131 154 120 154 Q109 154 107 138 Z" fill="#14274a"/>
-    <path d="M112 148 Q120 145 128 148 Q125 153 120 153 Q115 153 112 148 Z" fill="#4f7fc2"/>
-    <g class="d-wave">
-      <path d="M182 142 C196 134 210 118 214 104 C217 92 206 86 198 94 C189 104 180 122 178 134 Z" fill="url(#dotn-arm)"/>
-    </g>
-  </g>`;
+  /* Dot is a set of images (WebP, PNG fallback) in assets/dot/, next to this file; the "working" magic is a light SVG layer on top */
+  const ASSET = me ? me.replace(/dot\.js(\?.*)?$/, 'dot/') : '/assets/dot/';
+  const pic = (n, w, cls) => `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${ASSET}${n}.webp"><img src="${ASSET}${n}.png" alt="" width="${w}" height="${w}" decoding="async" draggable="false"></picture>`;
+  const FACE = () => pic('dot-face', 96, 'd-face') + pic('dot-wave', 96, 'd-wavepose') + '<i class="d-glow" aria-hidden="true"></i>';
+  const STAR = (x, y, r, c, k) => `<path class="fx-star fx-s${k}" d="M${x} ${y - r} Q${x + r * .18} ${y - r * .18} ${x + r} ${y} Q${x + r * .18} ${y + r * .18} ${x} ${y + r} Q${x - r * .18} ${y + r * .18} ${x - r} ${y} Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${c}"/>`;
+  const MAGIC = `<svg class="d-fx" viewBox="75 75 874 874" aria-hidden="true" focusable="false">
+<circle class="fx-glow" cx="464" cy="116" r="78" fill="url(#dotfx-glow)"/>
+<g transform="matrix(1.73 .18 -.32 1.96 714 436)">
+<rect x="2" y="2" width="92" height="95" rx="5" fill="#eeeeea"/>
+<rect class="fx-bar fx-b1" x="12" y="66" width="14" height="22" rx="2.5" fill="#1a4a82"/>
+<rect class="fx-bar fx-b2" x="33" y="53" width="14" height="35" rx="2.5" fill="#2e6fb0"/>
+<rect class="fx-bar fx-b3" x="54" y="43" width="14" height="45" rx="2.5" fill="#3d8fd6"/>
+<rect class="fx-bar fx-b4" x="74" y="30" width="14" height="58" rx="2.5" fill="#2fb9ad"/>
+<polyline class="fx-arrow" points="10,52 38,40 52,44 84,14" pathLength="1" fill="none" stroke="#2fb9ad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fx-head" d="M75 13.5 L85 13 L83.5 23" fill="none" stroke="#2fb9ad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="fx-flash" cx="84.5" cy="14" r="17" fill="url(#dotfx-flash)"/>
+</g>
+${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915, 760, 46, '#4fd8cc', 3)}${STAR(612, 700, 34, '#7fd5ff', 4)}${STAR(935, 585, 30, '#4fd8cc', 5)}
+</svg>`;
   const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<radialGradient id="dotn-body" cx="38%" cy="26%" r="80%">
-      <stop offset="0" stop-color="#d8eaf8"/>
-      <stop offset=".45" stop-color="#a3cbee"/>
-      <stop offset=".82" stop-color="#74a8de"/>
-      <stop offset="1" stop-color="#4f84c4"/>
-    </radialGradient>
-    <radialGradient id="dotn-rim" cx="50%" cy="40%" r="60%">
-      <stop offset=".75" stop-color="#1a3f72" stop-opacity="0"/>
-      <stop offset="1" stop-color="#1a3f72" stop-opacity=".22"/>
-    </radialGradient>
-    <radialGradient id="dotn-face" cx="44%" cy="36%" r="70%">
-      <stop offset="0" stop-color="#fffdf7"/>
-      <stop offset=".7" stop-color="#f6efe1"/>
-      <stop offset="1" stop-color="#e6dbc6"/>
-    </radialGradient>
-    <radialGradient id="dotn-eye" cx="42%" cy="38%" r="70%">
-      <stop offset="0" stop-color="#28508a"/>
-      <stop offset=".6" stop-color="#142c50"/>
-      <stop offset="1" stop-color="#0b1628"/>
-    </radialGradient>
-    <radialGradient id="dotn-navy" cx="40%" cy="30%" r="80%">
-      <stop offset="0" stop-color="#34609c"/>
-      <stop offset="1" stop-color="#14274a"/>
-    </radialGradient>
-    <radialGradient id="dotn-arm" cx="35%" cy="30%" r="80%">
-      <stop offset="0" stop-color="#cbe2f5"/>
-      <stop offset=".6" stop-color="#8dbbe7"/>
-      <stop offset="1" stop-color="#5f95d2"/>
-    </radialGradient>
-    <radialGradient id="dotn-bulb" cx="38%" cy="32%" r="70%">
-      <stop offset="0" stop-color="#e8fffc"/>
-      <stop offset=".45" stop-color="#6fe0d6"/>
-      <stop offset="1" stop-color="#1ea79f"/>
-    </radialGradient>
-    <radialGradient id="dotn-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#6fe0d6" stop-opacity=".6"/>
-      <stop offset="1" stop-color="#6fe0d6" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="dotn-shadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#14274a" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#14274a" stop-opacity="0"/>
-    </radialGradient>
-<linearGradient id="dotn-bara" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d82c6"/><stop offset="1" stop-color="#2e6fb0"/></linearGradient>
-<linearGradient id="dotn-barb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#245a9a"/><stop offset="1" stop-color="#1a4a82"/></linearGradient>
+<radialGradient id="dotfx-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fe8de" stop-opacity=".85"/><stop offset=".45" stop-color="#4fd8cc" stop-opacity=".45"/><stop offset="1" stop-color="#4fd8cc" stop-opacity="0"/></radialGradient>
+<radialGradient id="dotfx-flash" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bff4ee" stop-opacity=".8"/><stop offset="1" stop-color="#4fd8cc" stop-opacity="0"/></radialGradient>
 </defs></svg>`;
   const ICON = {
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -136,11 +82,11 @@
     <button type="button" class="dot-teaser-open" id="dotTeaserOpen">Hi! I'm <b>Dot</b> 👋 Got a question about your numbers?</button>
     <button type="button" class="dot-teaser-x" id="dotTeaserX" aria-label="Hide this message">${ICON.x}</button>
   </div>
-  <button type="button" class="dot-bub" id="dotBub" aria-expanded="false" aria-controls="dotPanel" aria-label="Chat with Dot, Gabriela's assistant"><svg class="dot-c" viewBox="14 8 212 212" aria-hidden="true" focusable="false">${DOT}</svg></button>
+  <button type="button" class="dot-bub" id="dotBub" aria-expanded="false" aria-controls="dotPanel" aria-label="Chat with Dot, Gabriela's assistant"><span class="dot-c dot-img" aria-hidden="true">${FACE()}</span></button>
 </div>
 <section class="dot-panel" id="dotPanel" role="dialog" aria-labelledby="dotName" hidden>
   <div class="dot-head">
-    <div class="dot-av"><svg class="dot-c" id="dotHead" viewBox="14 8 212 212" aria-hidden="true" focusable="false">${DOT}</svg></div>
+    <div class="dot-av"><span class="dot-c dot-img" id="dotHead" aria-hidden="true">${FACE()}</span></div>
     <div><h2 class="dot-name" id="dotName">Dot</h2><span class="dot-status">Gabriela's assistant</span></div>
     <div class="dot-hbtns">
       <button type="button" class="dot-ibtn" id="dotAgain" aria-label="Start a new chat" title="Start a new chat">${ICON.again}</button>
@@ -282,8 +228,8 @@
     if (!asked) { asked = true; count('dot-question', 'Dot: first question'); }
     const ty = document.createElement('div');
     ty.className = 'dot-msg dot-bot dot-typing';
-    /* while Dot works, his antenna light glows softly next to the typing dots (he stays put) */
-    ty.innerHTML = `<svg class="dot-c work dot-bars" viewBox="0 -40 240 240" aria-hidden="true" focusable="false"><rect x="20" y="126" width="60" height="70" rx="14" fill="url(#dotn-bara)"/><rect class="d-lit d-lit1" x="20" y="126" width="60" height="70" rx="14" fill="#9fdcff"/><rect x="90" y="86" width="60" height="110" rx="14" fill="url(#dotn-barb)"/><rect class="d-lit d-lit2" x="90" y="86" width="60" height="110" rx="14" fill="#9fdcff"/><rect x="160" y="106" width="60" height="90" rx="14" fill="url(#dotn-barb)"/><rect class="d-lit d-lit3" x="160" y="106" width="60" height="90" rx="14" fill="#9fdcff"/><g class="d-hopper"><g transform="scale(.42)">${DOT}</g></g></svg><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
+    /* while Dot works he holds his chart: the antenna glows, sparkles appear, the bars rise and the arrow draws itself */
+    ty.innerHTML = `<span class="dot-c dot-img dot-magic" aria-hidden="true">${pic('dot-chart', 96, 'd-chart')}${pic('dot-thinking', 96, 'd-think')}${MAGIC}</span><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
     log.appendChild(ty); scroll();
     const t0 = Date.now();
     const r = await think(q);
@@ -392,7 +338,7 @@
     if (!openedOnce) { openedOnce = true; ping('open'); count('dot-open', 'Dot: opened'); }
     if (!started) {
       started = true;
-      log.innerHTML = `<div class="dot-intro"><svg class="dot-c" viewBox="-7 -16 254 254" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
+      log.innerHTML = `<div class="dot-intro"><span class="dot-c dot-img dot-introimg" aria-hidden="true">${pic('dot-wave', 64)}</span><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
       replay(log.querySelector('.dot-intro .dot-c'), 'hello');
       setTimeout(() => add('I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', 'bot'), rm() ? 0 : 500);
     }
