@@ -45,7 +45,7 @@
   form.addEventListener('submit',e=>{if(!window.fetch)return;e.preventDefault();send.disabled=true;note.textContent='Sending…';note.className='mnote on';
     fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw 0;form.reset();mbox.classList.add('sent');title.textContent='Message sent';sub.textContent="Thanks for getting in touch. I'll reply within 2 working days.";note.className='mnote';})
     .catch(()=>{note.textContent="Sorry, that didn't send. Please email me at hello@gabrielaolivera.nz.";note.className='mnote on err';}).finally(()=>{send.disabled=false;});});
-  document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const t=a.textContent.trim();if(/^(Get in touch|Ask me|Got a different question)/.test(t)||(a.classList.contains('cta')&&location.pathname==='/')){e.preventDefault();open();}},true);
+  document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const t=a.textContent.trim();if(/^(Get in touch|Ask me|Got a different question)/.test(t)||(a.classList.contains('cta')&&location.pathname==='/'&&!/cal\.com/.test(a.href))){e.preventDefault();open();}},true);
 })();
 /* header goes dark over dark sections (home + case study) */
 (()=>{const top=document.querySelector('.top');if(!top||window.__siteJs)return;
