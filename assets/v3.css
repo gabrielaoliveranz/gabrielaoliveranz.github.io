@@ -1030,3 +1030,43 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 }
 @media (min-width:1101px) and (max-width:1440px){.w,.v3f .fw{padding-inline:clamp(40px,calc(104px - (100vw - 1200px) / 2),104px)}}
 @media (min-width:761px){.site-foot .fbot{padding-right:110px}}
+/* question cards (28 Dec): four visible at once, charts draw once, the arrow asks Dot */
+.qcards .qc{cursor:pointer}
+.qc .get::after{display:none!important}
+.qask{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-7px -7px -7px 0;border:0;border-radius:50%;background:var(--tint);color:var(--blue);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.qask svg{width:16px;height:16px}
+.qask:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qc:hover .qask,.qask:hover,.qask:active{background:var(--navy);color:#fff}
+.qc:hover .qask{transform:translateX(2px)}
+.qc:hover{transform:translateY(-4px)}
+.qc:hover .win{transform:translateY(6px);box-shadow:none}
+.qc:hover .viz::before{transform:none}
+.qcards .qc.rv{transform:translateY(14px)}
+.qcards .qc.rv.in{transform:none}
+.qcards .qc.rv.in:hover{transform:translateY(-4px)}
+/* charts start empty and play once when the card arrives */
+.qc .qline{stroke-dasharray:1;stroke-dashoffset:1}
+.qc .qend{opacity:0}
+.qc .qh rect{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.qc .qv rect{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0)}
+.qc.in .qline{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease) calc(var(--d,0s) + .35s)}
+.qc.in .qend{opacity:1;transition:opacity .4s ease calc(var(--d,0s) + 1.35s)}
+.qc.in .qh rect,.qc.in .qv rect{transform:none;transition:transform .8s var(--ease)}
+.qc.in .qh rect:nth-child(1),.qc.in .qv rect:nth-child(1){transition-delay:calc(var(--d,0s) + .35s)}
+.qc.in .qh rect:nth-child(2),.qc.in .qv rect:nth-child(2){transition-delay:calc(var(--d,0s) + .47s)}
+.qc.in .qh rect:nth-child(3),.qc.in .qv rect:nth-child(3){transition-delay:calc(var(--d,0s) + .59s)}
+.qc.in .qh rect:nth-child(4),.qc.in .qv rect:nth-child(4){transition-delay:calc(var(--d,0s) + .71s)}
+.qc.in .qv rect:nth-child(5){transition-delay:calc(var(--d,0s) + .83s)}
+.qc.in .qh .qend{transition-delay:calc(var(--d,0s) + 1.1s)}
+@media (max-width:640px){.qcards{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;padding:0!important;margin-inline:0!important;gap:16px!important}.qcards>.qc{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .qcards .qc.rv,.qcards .qc.rv.in,.qc:hover,.qcards .qc.rv.in:hover{transform:none!important;transition:none!important;opacity:1!important}
+  .qc .qline{stroke-dashoffset:0!important;transition:none!important}
+  .qc .qend{opacity:1!important;transition:none!important}
+  .qc .qh rect,.qc .qv rect{transform:none!important;transition:none!important}
+  .qask,.qc:hover .qask{transition:none;transform:none}
+}
+.qcards .qc.ready{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;transition-delay:0s}
+@media (max-width:760px){html.dot-away .dot-launch,html.dot-away .totop{opacity:0!important;pointer-events:none!important;transform:translateY(12px);transition:opacity .25s,transform .25s}
+  .dot-launch{transition:opacity .25s,transform .25s}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){html.dot-away .dot-launch,html.dot-away .totop,.dot-launch{transition:none;transform:none}}

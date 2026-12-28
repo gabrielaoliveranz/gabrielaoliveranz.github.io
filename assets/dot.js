@@ -370,6 +370,35 @@
   input.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch()) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }
   });
+  /* question cards and "Ask Dot" links: open Dot on that topic. Nothing is sent for the visitor:
+     Dot names the topic and offers the question as a button they can tap, or they type their own. */
+  function openTopic(q) {
+    const fresh = !started;
+    open();
+    const say = () => {
+      add('You picked: "' + q + '" Tap it below to ask, or type your own question about it.', 'bot');
+      suggest([q, 'How does it work?', 'How much does it cost?']);
+    };
+    if (fresh) setTimeout(say, rm() ? 0 : 900); else say();
+    count('dot-topic', 'Dot: question card');
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('[data-dot-topic],[data-dot-open]');
+    if (!t || t.closest('.dot-root')) return;
+    e.preventDefault();
+    const q = t.getAttribute('data-dot-topic');
+    if (q) openTopic(q); else open();
+  });
+  /* phones: over the question cards (each one opens Dot anyway) the bubble and the back-to-top button step aside, so they never cover a card */
+  const qcs = [...document.querySelectorAll('.qcards .qc')];
+  if (qcs.length) {
+    let qt = false;
+    const away = () => { qt = false;
+      const on = innerWidth <= 760 && panel.hidden && qcs.some(c => { const r = c.getBoundingClientRect(); return r.top < innerHeight - 8 && r.bottom > innerHeight - 100; });
+      document.documentElement.classList.toggle('dot-away', on); };
+    addEventListener('scroll', () => { if (!qt) { qt = true; requestAnimationFrame(away); } }, { passive: true });
+    addEventListener('resize', away); away();
+  }
   bub.addEventListener('click', open);
   $('dotTeaserOpen').addEventListener('click', open);
   $('dotTeaserX').addEventListener('click', () => { teaser.hidden = true; store.set('dot-teased'); bub.focus(); });
@@ -407,7 +436,7 @@
   };
   if (!store.get('dot-teased')) setTimeout(() => {
     if (!heroEl) { tease(); return; }
-    const busy = [...document.querySelectorAll('.flowbox,.xd,.plans .table,main .btn,.site-foot')];
+    const busy = [...document.querySelectorAll('.qcards,.flowbox,.xd,.plans .table,main .btn,.site-foot')];
     const clash = () => busy.some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight - 200 && r.right > innerWidth - 420; });
     const chk = () => { if (heroEl.getBoundingClientRect().bottom < innerHeight * .25 && !clash()) { removeEventListener('scroll', chk); tease(); addEventListener('scroll', () => { if (!teaser.hidden && clash()) teaser.hidden = true; }, { passive: true }); } };
     addEventListener('scroll', chk, { passive: true }); chk();
