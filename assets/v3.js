@@ -137,3 +137,6 @@ document.querySelectorAll('.arc').forEach(c=>{if(matchMedia('(prefers-reduced-mo
   c.addEventListener('click',e=>{if(e.target.closest('button,a'))return;b.click();});
   c.addEventListener('transitionend',e=>{if(e.target===c&&c.classList.contains('in'))c.classList.add('ready');});
   b.addEventListener('click',()=>{if(!window.__dot)location.href='mailto:hello@gabrielaolivera.nz';});});})();
+/* question cards: all four charts play when the row arrives (on phones the cards beside the first are off to the side) */
+(()=>{const q=document.querySelector('.qcards');if(!q||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){q.querySelectorAll('.qc').forEach(c=>c.classList.add('in'));io.disconnect();}},{threshold:.2});io.observe(q);})();
