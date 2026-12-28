@@ -29,6 +29,11 @@
 /* an occasional blink: his eyes close for a moment, then back to normal */
 .dot-img .d-blink{position:absolute;inset:0;opacity:0;animation:dotn-blinkimg 6.5s linear 4s infinite}
 .dot-c.hello .d-blink,.dot-c.work .d-blink{animation:none;opacity:0}
+/* in the waving pose he blinks with his hand still up: once while saying hello, now and then in the chat welcome */
+.dot-img .d-wblink{opacity:0}
+.dot-c.hello .d-wavepose .d-wblink{animation:dotn-blinkonce 2.6s linear 1}
+.dot-img .d-wavestill .d-wblink{animation:dotn-blinkimg 6.5s linear 3s infinite}
+@keyframes dotn-blinkonce{0%,57.9%{opacity:0}58%,63.9%{opacity:1}64%,100%{opacity:0}}
 @keyframes dotn-blinkimg{0%,95.9%{opacity:0}96%,98.4%{opacity:1}98.5%,100%{opacity:0}}
 .dot-img .d-glow{position:absolute;left:50.2%;top:6.9%;width:20%;height:20%;margin:-10% 0 0 -10%;border-radius:50%;background:radial-gradient(circle,rgba(127,232,222,.9),rgba(79,216,204,.35) 45%,rgba(79,216,204,0) 70%);opacity:0;pointer-events:none}
 /* hello: one soft hop and the wave pose, then back to his face and still */

@@ -33,7 +33,7 @@
   const ASSET = me ? me.replace(/dot\.js(\?.*)?$/, 'dot/') : '/assets/dot/';
   const pic = (n, w, cls) => `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${ASSET}${n}.webp"><img src="${ASSET}${n}.png" alt="" width="${w}" height="${w}" decoding="async" draggable="false"></picture>`;
   /* waving: the body and the arm are separate images, so the arm can wave from the shoulder */
-  const WAVE = cls => `<span class="${cls}">${pic('dot-wave-body', 96)}${pic('dot-wave-arm', 96, 'd-arm')}</span>`;
+  const WAVE = cls => `<span class="${cls}">${pic('dot-wave-body', 96)}${pic('dot-wave-blink', 96, 'd-wblink')}${pic('dot-wave-arm', 96, 'd-arm')}</span>`;
   const FACE = () => pic('dot-face', 96, 'd-face') + pic('dot-blink', 96, 'd-blink') + WAVE('d-wavepose') + '<i class="d-glow" aria-hidden="true"></i>';
   const STAR = (x, y, r, c, k) => `<path class="fx-star fx-s${k}" d="M${x} ${y - r} Q${x + r * .18} ${y - r * .18} ${x + r} ${y} Q${x + r * .18} ${y + r * .18} ${x} ${y + r} Q${x - r * .18} ${y + r * .18} ${x - r} ${y} Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${c}"/>`;
   const MAGIC = `<svg class="d-fx" viewBox="75 75 874 874" aria-hidden="true" focusable="false">
