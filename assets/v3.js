@@ -134,6 +134,7 @@ document.querySelectorAll('.arc').forEach(c=>{if(matchMedia('(prefers-reduced-mo
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();})();
 /* question cards: only the arrow asks Dot (a tap on the card itself does nothing, so phones can swipe freely); hover lifts without the entrance delay */
 (()=>{document.querySelectorAll('.qcards .qc').forEach(c=>{const b=c.querySelector('.qask');if(!b)return;
+  c.addEventListener('click',e=>{if(e.target.closest('button,a'))return;const row=c.parentElement;if(getComputedStyle(row).display==='flex')return;b.click();});
   c.addEventListener('transitionend',e=>{if(e.target===c&&c.classList.contains('in'))c.classList.add('ready');});
   b.addEventListener('click',()=>{if(!window.__dot)location.href='mailto:hello@gabrielaolivera.nz';});});})();
 /* question cards: all four charts play when the row arrives (on phones the cards beside the first are off to the side) */

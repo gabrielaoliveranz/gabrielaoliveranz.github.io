@@ -27,30 +27,83 @@
   document.head.appendChild(css);
 
   /* Perch Dot: a sky-blue ball sitting on the three bars of the logo */
-  const DOT = `<ellipse cx="60" cy="114" rx="40" ry="4" fill="#101b2e" opacity=".14" filter="url(#dotg-soft)"/>
-<g class="pb pb1"><rect x="14" y="74" width="22" height="40" rx="6" fill="url(#dotg-barA)"/><rect class="lit lit1" x="14" y="74" width="22" height="40" rx="6" fill="#4fc3ff"/><rect x="18" y="78" width="4" height="30" rx="2" fill="#fff" opacity=".18"/></g>
-<g class="pb pb2"><rect x="44" y="56" width="22" height="58" rx="6" fill="url(#dotg-barB)"/><rect class="lit lit2" x="44" y="56" width="22" height="58" rx="6" fill="#4fc3ff"/><rect x="48" y="60" width="4" height="48" rx="2" fill="#fff" opacity=".18"/></g>
-<g class="pb pb3"><rect x="74" y="66" width="22" height="48" rx="6" fill="url(#dotg-barB)"/><rect class="lit lit3" x="74" y="66" width="22" height="48" rx="6" fill="#4fc3ff"/><rect x="78" y="70" width="4" height="38" rx="2" fill="#fff" opacity=".18"/></g>
-<g class="mover">
- <g class="legs"><g class="sw1"><rect x="78.5" y="58" width="5" height="15" rx="2.5" fill="#3fb4f2"/><ellipse cx="81" cy="73.5" rx="4.5" ry="3" fill="#1e86cf"/></g><g class="sw2"><rect x="88" y="58" width="5" height="15" rx="2.5" fill="#3fb4f2"/><ellipse cx="90.5" cy="73.5" rx="4.5" ry="3" fill="#1e86cf"/></g></g>
- <g class="body3">
-  <ellipse cx="66" cy="44" rx="5.5" ry="8.5" fill="url(#dotg-dg)"/>
-  <g class="armw"><ellipse cx="104" cy="44" rx="5.5" ry="8.5" fill="url(#dotg-dg)"/></g>
-  <circle cx="85" cy="40" r="22" fill="url(#dotg-dg)"/><circle cx="85" cy="40" r="22" fill="url(#dotg-rim)"/>
-  <ellipse cx="77" cy="26" rx="8.5" ry="4.5" fill="#fff" opacity=".6" filter="url(#dotg-soft)"/>
-  <ellipse cx="75" cy="44" rx="4" ry="2.6" fill="#ff8fab" opacity=".55" filter="url(#dotg-soft)"/>
-  <ellipse cx="95" cy="44" rx="4" ry="2.6" fill="#ff8fab" opacity=".55" filter="url(#dotg-soft)"/>
-  <g class="blink"><g class="look"><ellipse cx="79" cy="38" rx="3" ry="4" fill="#101b2e"/><ellipse cx="91" cy="38" rx="3" ry="4" fill="#101b2e"/><circle cx="80" cy="36.4" r="1.1" fill="#fff"/><circle cx="92" cy="36.4" r="1.1" fill="#fff"/></g></g>
-  <path d="M82 45.5 q3 2.8 6 0" stroke="#101b2e" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <g class="specs3" fill="rgba(255,255,255,.25)" stroke="#101b2e" stroke-width="1.6"><circle cx="79" cy="38.5" r="5.2"/><circle cx="91" cy="38.5" r="5.2"/><path d="M84.2 37.8 q.8 -1.4 1.6 0" fill="none"/></g>
- </g>
-</g>`;
+  /* Dot: soft 3D character (viewBox -7 -16 254 254 for the whole body; the round button and the header crop to his face) */
+  const DOT = `<ellipse class="d-shadow" cx="120" cy="216" rx="58" ry="9" fill="url(#dotn-shadow)"/>
+  <g class="d-all">
+    <ellipse cx="98" cy="206" rx="17" ry="10" fill="url(#dotn-navy)"/>
+    <ellipse cx="142" cy="206" rx="17" ry="10" fill="url(#dotn-navy)"/>
+    <ellipse cx="94" cy="202" rx="7" ry="3" fill="#ffffff" opacity=".18"/>
+    <ellipse cx="138" cy="202" rx="7" ry="3" fill="#ffffff" opacity=".18"/>
+    <path d="M120 58 C120 44 124 36 132 28" fill="none" stroke="#2e6fb0" stroke-width="5" stroke-linecap="round"/>
+    <circle class="d-glow" cx="134" cy="24" r="17" fill="url(#dotn-glow)"/>
+    <circle cx="134" cy="24" r="9.5" fill="url(#dotn-bulb)"/>
+    <circle class="d-bulbhi" cx="134" cy="24" r="9.5" fill="#e6fffb"/><circle cx="131" cy="20.5" r="3" fill="#ffffff" opacity=".9"/>
+    <path d="M56 134 C40 140 30 156 35 168 C40 177 54 171 58 158 Z" fill="url(#dotn-arm)"/>
+    <ellipse cx="40" cy="160" rx="4" ry="2.6" fill="#ffffff" opacity=".3" transform="rotate(-60 40 160)"/>
+    <path d="M120 56 C170 56 196 88 196 132 C196 176 166 202 120 202 C74 202 44 176 44 132 C44 88 70 56 120 56 Z" fill="url(#dotn-body)"/>
+    <path d="M120 56 C170 56 196 88 196 132 C196 176 166 202 120 202 C74 202 44 176 44 132 C44 88 70 56 120 56 Z" fill="url(#dotn-rim)"/>
+    <ellipse cx="94" cy="78" rx="26" ry="11" fill="#ffffff" opacity=".45" transform="rotate(-18 94 78)"/>
+    <ellipse cx="120" cy="136" rx="56" ry="46" fill="#1f6fb3" opacity=".18" transform="translate(0 3)"/>
+    <ellipse cx="120" cy="134" rx="56" ry="46" fill="url(#dotn-face)"/>
+    <g class="d-lids">
+      <ellipse cx="99" cy="128" rx="13" ry="16" fill="url(#dotn-eye)"/>
+      <ellipse cx="141" cy="128" rx="13" ry="16" fill="url(#dotn-eye)"/>
+      <circle cx="94.5" cy="121.5" r="4.6" fill="#ffffff"/>
+      <circle cx="136.5" cy="121.5" r="4.6" fill="#ffffff"/>
+      <circle cx="103" cy="134" r="2" fill="#ffffff" opacity=".7"/>
+      <circle cx="145" cy="134" r="2" fill="#ffffff" opacity=".7"/>
+    </g>
+    <ellipse cx="80" cy="148" rx="9" ry="5.5" fill="#7fcff8" opacity=".55"/>
+    <ellipse cx="160" cy="148" rx="9" ry="5.5" fill="#7fcff8" opacity=".55"/>
+    <path d="M108 151 Q120 162 132 151" fill="none" stroke="#16345e" stroke-width="4.2" stroke-linecap="round"/>
+    <g class="d-wave">
+      <path d="M184 140 C198 132 212 116 215 102 C217 91 206 86 199 94 C190 104 182 122 180 134 Z" fill="url(#dotn-arm)"/>
+      <ellipse cx="206" cy="96" rx="5" ry="3" fill="#ffffff" opacity=".4" transform="rotate(-40 206 96)"/>
+    </g>
+  </g>`;
   const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<radialGradient id="dotg-dg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#d9f4ff"/><stop offset=".35" stop-color="#7fd5ff"/><stop offset=".75" stop-color="#3fb4f2"/><stop offset="1" stop-color="#1e86cf"/></radialGradient>
-<radialGradient id="dotg-rim" cx="50%" cy="20%" r="85%"><stop offset=".7" stop-color="#0b3f73" stop-opacity="0"/><stop offset="1" stop-color="#0b3f73" stop-opacity=".35"/></radialGradient>
-<linearGradient id="dotg-barA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d82c6"/><stop offset="1" stop-color="#2e6fb0"/></linearGradient>
-<linearGradient id="dotg-barB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#245a9a"/><stop offset="1" stop-color="#1a4a82"/></linearGradient>
-<filter id="dotg-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<radialGradient id="dotn-body" cx="36%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#e3f6ff"/>
+      <stop offset=".32" stop-color="#9fdcff"/>
+      <stop offset=".7" stop-color="#4fb8f0"/>
+      <stop offset="1" stop-color="#2479c2"/>
+    </radialGradient>
+    <radialGradient id="dotn-rim" cx="50%" cy="38%" r="62%">
+      <stop offset=".72" stop-color="#0f3c6e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0f3c6e" stop-opacity=".32"/>
+    </radialGradient>
+    <radialGradient id="dotn-face" cx="42%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset=".75" stop-color="#f7f0e2"/>
+      <stop offset="1" stop-color="#e9dfcb"/>
+    </radialGradient>
+    <radialGradient id="dotn-eye" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#2e5f9e"/>
+      <stop offset=".55" stop-color="#16345e"/>
+      <stop offset="1" stop-color="#0d1a2e"/>
+    </radialGradient>
+    <linearGradient id="dotn-navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a5590"/>
+      <stop offset="1" stop-color="#12233f"/>
+    </linearGradient>
+    <radialGradient id="dotn-arm" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#bfe9ff"/>
+      <stop offset=".6" stop-color="#5cbff2"/>
+      <stop offset="1" stop-color="#2a82c8"/>
+    </radialGradient>
+    <radialGradient id="dotn-bulb" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#e6fffb"/>
+      <stop offset=".45" stop-color="#7fe3d8"/>
+      <stop offset="1" stop-color="#22a9a0"/>
+    </radialGradient>
+    <radialGradient id="dotn-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7fe3d8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7fe3d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dotn-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0f2440" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#0f2440" stop-opacity="0"/>
+    </radialGradient>
 </defs></svg>`;
   const ICON = {
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -84,11 +137,11 @@
     <button type="button" class="dot-teaser-open" id="dotTeaserOpen">Hi! I'm <b>Dot</b> 👋 Got a question about your numbers?</button>
     <button type="button" class="dot-teaser-x" id="dotTeaserX" aria-label="Hide this message">${ICON.x}</button>
   </div>
-  <button type="button" class="dot-bub" id="dotBub" aria-expanded="false" aria-controls="dotPanel" aria-label="Chat with Dot, Gabriela's assistant"><svg class="dot-c" viewBox="52 14 64 64" aria-hidden="true" focusable="false">${DOT}</svg></button>
+  <button type="button" class="dot-bub" id="dotBub" aria-expanded="false" aria-controls="dotPanel" aria-label="Chat with Dot, Gabriela's assistant"><svg class="dot-c" viewBox="14 8 212 212" aria-hidden="true" focusable="false">${DOT}</svg></button>
 </div>
 <section class="dot-panel" id="dotPanel" role="dialog" aria-labelledby="dotName" hidden>
   <div class="dot-head">
-    <div class="dot-av"><svg class="dot-c" id="dotHead" viewBox="52 14 64 64" aria-hidden="true" focusable="false">${DOT}</svg></div>
+    <div class="dot-av"><svg class="dot-c" id="dotHead" viewBox="14 8 212 212" aria-hidden="true" focusable="false">${DOT}</svg></div>
     <div><h2 class="dot-name" id="dotName">Dot</h2><span class="dot-status">Gabriela's assistant</span></div>
     <div class="dot-hbtns">
       <button type="button" class="dot-ibtn" id="dotAgain" aria-label="Start a new chat" title="Start a new chat">${ICON.again}</button>
@@ -230,8 +283,8 @@
     if (!asked) { asked = true; count('dot-question', 'Dot: first question'); }
     const ty = document.createElement('div');
     ty.className = 'dot-msg dot-bot dot-typing';
-    /* Dot works right where the visitor is looking: hopping across his bars inside the "checking" bubble */
-    ty.innerHTML = `<svg class="dot-c work" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
+    /* while Dot works, his antenna light glows softly next to the typing dots (he stays put) */
+    ty.innerHTML = `<svg class="dot-c work" viewBox="-7 -16 254 254" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-typing-t">Dot is checking <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
     log.appendChild(ty); scroll();
     const t0 = Date.now();
     const r = await think(q);
@@ -340,7 +393,7 @@
     if (!openedOnce) { openedOnce = true; ping('open'); count('dot-open', 'Dot: opened'); }
     if (!started) {
       started = true;
-      log.innerHTML = `<div class="dot-intro"><svg class="dot-c" viewBox="0 0 120 120" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
+      log.innerHTML = `<div class="dot-intro"><svg class="dot-c" viewBox="-7 -16 254 254" aria-hidden="true" focusable="false">${DOT}</svg><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">Gabriela's assistant</span></div>`;
       replay(log.querySelector('.dot-intro .dot-c'), 'hello');
       setTimeout(() => add('I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', 'bot'), rm() ? 0 : 500);
     }
@@ -436,7 +489,7 @@
   };
   if (!store.get('dot-teased')) setTimeout(() => {
     if (!heroEl) { tease(); return; }
-    const busy = [...document.querySelectorAll('.qcards,.flowbox,.xd,.plans .table,main .btn,.site-foot')];
+    const busy = [...document.querySelectorAll('.qcards,.flowbox,.xd,.plans .table,main .btn,main h2,main h3,.site-foot')];
     const clash = () => busy.some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight - 200 && r.right > innerWidth - 420; });
     const chk = () => { if (heroEl.getBoundingClientRect().bottom < innerHeight * .25 && !clash()) { removeEventListener('scroll', chk); tease(); addEventListener('scroll', () => { if (!teaser.hidden && clash()) teaser.hidden = true; }, { passive: true }); } };
     addEventListener('scroll', chk, { passive: true }); chk();
