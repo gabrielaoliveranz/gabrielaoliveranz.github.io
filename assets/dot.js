@@ -463,7 +463,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (!heroEl) { tease(); return; }
     const busy = [...document.querySelectorAll('.qcards,.flowbox,.xd,.plans .table,main .btn,main h2,main h3,.site-foot')];
     const clash = () => busy.some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight - 200 && r.right > innerWidth - 420; });
-    const chk = () => { if (!clash()) { removeEventListener('scroll', chk); tease(); addEventListener('scroll', () => { if (!teaser.hidden && clash()) teaser.hidden = true; }, { passive: true }); } };
+    const chk = () => { if (!clash()) { removeEventListener('scroll', chk); tease();  } };
     addEventListener('scroll', chk, { passive: true }); chk();
   }, 2500);
   else setTimeout(hopOnce, 1400); setInterval(() => { if (panel.hidden && !store.get('dot-teased') && !atFoot()) { replay(bubDot, 'hello'); teaser.hidden = false; setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 5000); } }, 45000); setInterval(() => { if (panel.hidden && teaser.hidden) { bubDot.classList.remove('hello'); replay(bubDot, 'look'); } }, 12000);
