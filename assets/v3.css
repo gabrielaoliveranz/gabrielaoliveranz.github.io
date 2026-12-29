@@ -898,7 +898,7 @@ h1 .hl,h3 .hl{font-weight:inherit;padding:0 .1em}
 .f1,.f2,.f3{animation:none}
 .cursor{animation-iteration-count:1!important}
 .plan.rec::before{animation:none!important}
-.shield i{animation-iteration-count:2!important}
+.shield i{animation-iteration-count:infinite!important}
 .hub .glow{animation:none!important}
 .flowbox .hub::before,.flowbox .col.out::before{animation-iteration-count:3!important}
 .track:hover{animation-play-state:paused}
