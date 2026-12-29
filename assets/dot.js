@@ -454,10 +454,10 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   const heroEl = document.querySelector('.hero');
   const tease = () => {
     if (!panel.hidden || store.get('dot-teased')) return;
-    hopOnce();
+    replay(bubDot, 'hello');
     if (atFoot()) return;
     teaser.hidden = false;
-    setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 9000);
+    setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 5000); 
   };
   if (!store.get('dot-teased')) setTimeout(() => {
     if (!heroEl) { tease(); return; }
@@ -466,5 +466,5 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     const chk = () => { if (!clash()) { removeEventListener('scroll', chk); tease(); addEventListener('scroll', () => { if (!teaser.hidden && clash()) teaser.hidden = true; }, { passive: true }); } };
     addEventListener('scroll', chk, { passive: true }); chk();
   }, 2500);
-  else setTimeout(hopOnce, 1400);
+  else setTimeout(hopOnce, 1400); setInterval(() => { if (panel.hidden && !store.get('dot-teased') && !atFoot()) { replay(bubDot, 'hello'); teaser.hidden = false; setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 5000); } }, 45000); setInterval(() => { if (panel.hidden && teaser.hidden) { bubDot.classList.remove('hello'); replay(bubDot, 'look'); } }, 12000);
 })();

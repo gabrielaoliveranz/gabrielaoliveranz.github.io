@@ -38,9 +38,9 @@
 .dot-img .d-glow{position:absolute;left:50.2%;top:6.9%;width:20%;height:20%;margin:-10% 0 0 -10%;border-radius:50%;background:radial-gradient(circle,rgba(127,232,222,.9),rgba(79,216,204,.35) 45%,rgba(79,216,204,0) 70%);opacity:0;pointer-events:none}
 /* hello: one soft hop and the wave pose, then back to his face and still */
 .dot-c.hello{animation:dotn-hop .9s cubic-bezier(.3,.7,.3,1) 1}
-.dot-c.hello .d-wavepose{animation:dotn-showwave 2.6s linear 1}
+.dot-c.hello .d-wavepose{animation:dotn-showwave 5s linear 1}
 .dot-c.hello .d-arm img,.dot-introimg.hello .d-arm img{animation:dotn-armwave 1.9s ease-in-out .35s 1}
-.dot-c.hello .d-face{animation:dotn-hideface 2.6s linear 1}
+.dot-c.hello .d-face{animation:dotn-hideface 5s linear 1}
 .dot-introimg.hello{animation:dotn-hop .9s cubic-bezier(.3,.7,.3,1) 1}
 @keyframes dotn-hop{0%{transform:none}12%{transform:scale(1.06,.9)}36%{transform:translateY(-6px) scale(.97,1.04)}60%{transform:scale(1.04,.95)}80%{transform:translateY(-2px)}100%{transform:none}}
 @keyframes dotn-showwave{0%,95%{opacity:1}100%{opacity:0}}
@@ -189,3 +189,4 @@
 .dot-bub .d-wavepose{transform:scale(.92);transform-origin:50% 94%}
 .dot-bub .dot-c.hello{animation-name:dotn-hopsm}
 @keyframes dotn-hopsm{0%{transform:none}12%{transform:scale(1.04,.94)}36%{transform:translateY(-3px) scale(.98,1.02)}60%{transform:scale(1.03,.97)}80%{transform:translateY(-1px)}100%{transform:none}}
+.dot-c.look{animation:dotn-look 2.2s ease-in-out 1}@keyframes dotn-look{0%,100%{transform:none}25%{transform:translateX(-3px) rotate(-4deg)}55%{transform:translateX(3px) rotate(4deg)}80%{transform:none}}
