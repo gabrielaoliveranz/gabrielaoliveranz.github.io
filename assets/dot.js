@@ -131,7 +131,14 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   document.body.appendChild(root);
   /* some phones refuse to play videos on their own (iPhone in Low Power Mode, data saver): then Dot stays on his still image
      instead of showing a play button */
-  const tryPlay = v => { if (!v || rm()) return; const p = v.play(); if (p && p.catch) p.catch(() => { const r = v.closest('.dot-rig'); if (r) r.classList.add('still'); }); };
+  const tryPlay = v => {
+    if (!v || rm()) return;
+    const r = v.closest('.dot-rig');
+    v.addEventListener('playing', () => { if (r) r.classList.remove('still'); });
+    /* only a real refusal (NotAllowedError) means the phone blocks video; an interrupted start (AbortError while loading) is normal */
+    const go = () => { if (!v.paused) return; const p = v.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError' && r) r.classList.add('still'); }); };
+    if (v.readyState >= 2) go(); else v.addEventListener('canplay', go, { once: true });
+  };
   root.querySelectorAll('video.n-vid').forEach(tryPlay);
 
   const $ = id => document.getElementById(id);
