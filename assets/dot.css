@@ -190,3 +190,38 @@
 .dot-bub .dot-c.hello{animation-name:dotn-hopsm}
 @keyframes dotn-hopsm{0%{transform:none}12%{transform:scale(1.04,.94)}36%{transform:translateY(-3px) scale(.98,1.02)}60%{transform:scale(1.03,.97)}80%{transform:translateY(-1px)}100%{transform:none}}
 .dot-c.look{animation:dotn-look 2.2s ease-in-out 1}@keyframes dotn-look{0%,100%{transform:none}25%{transform:translateX(-3px) rotate(-4deg)}55%{transform:translateX(3px) rotate(4deg)}80%{transform:none}}
+
+/* New Dot (preview): poses stacked on the same canvas, in a plain cream circle.
+   Closer framing in the bubble and the header, so his face reads well at small sizes */
+.dot-c.dot-rig{animation:none!important}
+.dot-c.dot-rig{border-radius:50%;background:#f6f0e8;overflow:hidden}
+.dot-rig .d-new{position:absolute;inset:0;display:block}
+.dot-rig .d-new picture{position:absolute;inset:0}
+.dot-bub .dot-rig .d-new,.dot-av .dot-rig .d-new{transform:scale(1.16)}
+.dot-bub{background:#f6f0e8}
+.dot-bub .dot-c.dot-rig{width:100%;height:100%}
+.dot-av{background:#f6f0e8}
+.dot-av .dot-c.dot-rig{width:48px;height:48px}
+.dot-typing .dot-c.dot-rig{width:52px;height:52px}
+/* Idle video loop on top of the still pose; the hello clip fades in over it, plays once and fades out */
+.dot-rig .n-vid,.dot-rig .n-wv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dot-rig .n-wv{opacity:0;transition:opacity .18s linear}
+.dot-rig.waving .n-wv{opacity:1}
+@media (prefers-reduced-motion:reduce){.dot-rig .n-vid,.dot-rig .n-wv{display:none}}
+/* Panel edge: a thin navy-tinted ring instead of a light border, so no pale line shows around the dark header on dark pages */
+.dot-panel{border:0;box-shadow:0 0 0 1px rgba(16,27,46,.14),0 30px 70px -24px rgba(16,27,46,.55);background:linear-gradient(var(--d-navy) 0 40px,var(--d-paper) 40px)}
+/* While Dot looks for the answer, the ball on his antenna lights up: a soft, round glow drawn in code (no halo baked into the video) */
+.dot-rig .n-glow{position:absolute;left:50.1%;top:16.2%;width:22%;height:22%;margin:-11% 0 0 -11%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(190,255,248,.95) 0,rgba(110,236,224,.75) 18%,rgba(79,216,204,.32) 42%,rgba(79,216,204,0) 70%)}
+.dot-rig.work .n-glow{animation:n-glow 1.3s ease-in-out infinite}
+@keyframes n-glow{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.dot-rig.work .n-glow{animation:none;opacity:.8}}
+/* Searching clip in the header: fades in over the calm loop while Dot works, fades out when the answer arrives */
+.dot-rig .n-lupa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .2s linear}
+.dot-rig.lupa .n-lupa{opacity:1}
+@media (prefers-reduced-motion:reduce){.dot-rig .n-lupa{display:none}}
+/* "Dot is checking": the juggling clip, on the same light blue as the message bubble (no circle), with his soft floor shadow */
+.dot-typing .dot-c.dot-juggle{width:76px;height:76px;margin-right:4px;background:transparent;border-radius:0;overflow:hidden}
+.dot-bot.dot-typing{background:#dfebf7} /* same light blue as the juggle clip as the browser shows it, so the video edge disappears */
+.dot-rig .n-jug{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.dot-rig .n-jug{display:none}.dot-bot.dot-typing{background:var(--d-tint)}} /* the still start image has the #E3EEFA background, the same as the normal bubble */

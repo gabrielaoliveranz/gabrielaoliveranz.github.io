@@ -16,13 +16,13 @@
   const MAX_CHARS = 500, MAX_TURNS = 15, WAIT = 25000;
   /* Dot's buttons and texts follow the visitor's language: the browser's language at first, then the language the visitor writes in (the Worker says which) */
   const TX = {
-    en: { book: 'Book a 20-minute call', tab: ' (opens in a new tab)', leadOr: 'Or send your details to Gabriela first', lead: 'Send my details to Gabriela', ask: 'Send this question to Gabriela', touch: 'Get in touch with Gabriela', checking: 'Dot is checking', ph: "Ask about Gabriela's services", label: 'Your question', send: 'Send', fine: 'Dot is an AI assistant and can make mistakes. Please keep personal and business details out of your messages.', priv: 'Privacy', ended: 'Chat ended', again: 'Start a new chat', long: 'Could you shorten that a little? I can read up to 500 characters at a time.', limit: "That's all I can answer for now. For anything else, email ", slow: 'Sorry, that took me too long. Please try again, or email EMAIL and Gabriela will reply within 2 working days.', down: "I can't answer right now. Please email EMAIL and Gabriela will reply within 2 working days.", hi: 'I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', role: "Gabriela's assistant", sugg: 'Suggested replies', close: 'Close chat',
+    en: { book: 'Book a 20-minute call', tab: ' (opens in a new tab)', leadOr: 'Or send your details to Gabriela first', lead: 'Send my details to Gabriela', ask: 'Send this question to Gabriela', touch: 'Get in touch with Gabriela', checking: 'Dot is checking', ph: "Ask about Gabriela's services", label: 'Your question', send: 'Send', fine: 'Dot is an AI assistant and can make mistakes. Please keep personal and business details out of your messages.', priv: 'Privacy', ended: 'Chat ended', again: 'Start a new chat', long: 'Could you shorten that a little? I can read up to 500 characters at a time.', limit: "That's all I can answer for now. For anything else, email ", slow: 'Sorry, that took me too long. Please try again, or email EMAIL and Gabriela will reply within 2 working days.', down: "I can't answer right now. Please email EMAIL and Gabriela will reply within 2 working days.", hi: 'I can tell you what Gabriela does and whether it fits your business. Pick a question or type your own.', role: "Gabriela's assistant", hiname: "Hi, I'm Dot", sugg: 'Suggested replies', close: 'Close chat',
       lt: 'Send your details to Gabriela', ls: "She replies within 2 working days. Please don't include figures, client details or files.", ln: 'Your name', le: 'Email', lb: 'Business', lbs: '(name or type)', lq: 'What would you like to talk about?', opt: '(optional)', lc: "I agree to send these details, Dot's short summary of this chat and the messages I wrote to Gabriela, so she can reply.", lsend: 'Send to Gabriela', lno: 'Not now', sending: 'Sending...', add: 'Please add ', fn: 'your name', fe: 'a valid email', fb: 'your business', fc: 'your consent (tick the box)', efields: 'Please check your name, email and business.', elimit: "We've already received your details today. Gabriela will be in touch.", efail: "Sorry, that didn't go through. Please email ", nop: 'No problem. You can also email EMAIL any time.', thx: 'Thanks, NAME. Gabriela has your details. The next step is a 20-minute call: pick a time that suits you. Gabriela is in New Zealand (Pacific/Auckland) and the booking page shows times in your own time zone. Cal.com will email you a confirmation with links to reschedule or cancel.', thx2: 'Thanks, NAME. Gabriela has your details and will email you within 2 working days to arrange a 20-minute call.',
       order: ['What services does Gabriela offer?', 'Is this for my business?', 'Want a Dot for your business?', 'How do I start?', 'How much does it cost?', 'Can I see an example?', 'Which systems does she use?', 'How long does it take?', 'Is my data safe?'] },
-    es: { book: 'Reservar una llamada de 20 minutos', tab: ' (se abre en otra pestaña)', leadOr: 'O enviarle tus datos a Gabriela primero', lead: 'Enviar mis datos a Gabriela', ask: 'Enviar esta pregunta a Gabriela', touch: 'Contactar a Gabriela', checking: 'Dot está revisando', ph: 'Escribe tu pregunta', label: 'Tu pregunta', send: 'Enviar', fine: 'Dot es un asistente con IA y puede equivocarse. No escribas datos personales ni de tu negocio en los mensajes.', priv: 'Privacidad', ended: 'Chat terminado', again: 'Empezar un chat nuevo', long: '¿Podrías acortarlo un poco? Puedo leer hasta 500 caracteres por mensaje.', limit: 'Hasta acá puedo responder por ahora. Para lo demás, escribe a ', slow: 'Perdón, tardé demasiado. Prueba otra vez o escribe a EMAIL y Gabriela responde dentro de 2 días hábiles.', down: 'Ahora no puedo responder. Escribe a EMAIL y Gabriela responde dentro de 2 días hábiles.', hi: 'Te cuento qué hace Gabriela y si le sirve a tu negocio. Elige una pregunta o escribe la tuya.', role: 'El asistente de Gabriela', sugg: 'Respuestas sugeridas', close: 'Cerrar el chat',
+    es: { book: 'Reservar una llamada de 20 minutos', tab: ' (se abre en otra pestaña)', leadOr: 'O enviarle tus datos a Gabriela primero', lead: 'Enviar mis datos a Gabriela', ask: 'Enviar esta pregunta a Gabriela', touch: 'Contactar a Gabriela', checking: 'Dot está revisando', ph: 'Escribe tu pregunta', label: 'Tu pregunta', send: 'Enviar', fine: 'Dot es un asistente con IA y puede equivocarse. No escribas datos personales ni de tu negocio en los mensajes.', priv: 'Privacidad', ended: 'Chat terminado', again: 'Empezar un chat nuevo', long: '¿Podrías acortarlo un poco? Puedo leer hasta 500 caracteres por mensaje.', limit: 'Hasta acá puedo responder por ahora. Para lo demás, escribe a ', slow: 'Perdón, tardé demasiado. Prueba otra vez o escribe a EMAIL y Gabriela responde dentro de 2 días hábiles.', down: 'Ahora no puedo responder. Escribe a EMAIL y Gabriela responde dentro de 2 días hábiles.', hi: 'Te cuento qué hace Gabriela y si le sirve a tu negocio. Elige una pregunta o escribe la tuya.', role: 'El asistente de Gabriela', hiname: 'Hola, soy Dot', sugg: 'Respuestas sugeridas', close: 'Cerrar el chat',
       lt: 'Enviarle tus datos a Gabriela', ls: 'Responde dentro de 2 días hábiles. No incluyas cifras, datos de clientes ni archivos.', ln: 'Tu nombre', le: 'Email', lb: 'Negocio', lbs: '(nombre o rubro)', lq: '¿De qué te gustaría hablar?', opt: '(opcional)', lc: 'Acepto enviar estos datos, un breve resumen de este chat hecho por Dot y los mensajes que escribí, para que Gabriela pueda responderme.', lsend: 'Enviar a Gabriela', lno: 'Ahora no', sending: 'Enviando...', add: 'Falta: ', fn: 'tu nombre', fe: 'un email válido', fb: 'tu negocio', fc: 'tu consentimiento (marca la casilla)', efields: 'Revisa tu nombre, email y negocio.', elimit: 'Ya recibimos tus datos hoy. Gabriela se va a comunicar contigo.', efail: 'Perdón, no se pudo enviar. Escribe a ', nop: 'No hay problema. También puedes escribir a EMAIL cuando quieras.', thx: 'Gracias, NAME. Gabriela ya tiene tus datos. El próximo paso es una llamada de 20 minutos: elige el horario que te quede mejor. Gabriela está en Nueva Zelanda y la página de reservas muestra los horarios en tu zona horaria. Cal.com te enviará una confirmación con enlaces para cambiar o cancelar.', thx2: 'Gracias, NAME. Gabriela ya tiene tus datos y te escribirá dentro de 2 días hábiles para coordinar una llamada de 20 minutos.',
       order: ['¿Qué servicios ofrece Gabriela?', '¿Sirve para mi negocio?', '¿Quieres un Dot para tu negocio?', '¿Cómo empiezo?', '¿Cuánto cuesta?', '¿Atiende en español?', '¿Tienes un ejemplo?', '¿Mis datos están seguros?'] },
-    pt: { book: 'Agendar uma chamada de 20 minutos', tab: ' (abre em outra aba)', leadOr: 'Ou enviar seus dados para a Gabriela antes', lead: 'Enviar meus dados para a Gabriela', ask: 'Enviar esta pergunta para a Gabriela', touch: 'Falar com a Gabriela', checking: 'Dot está verificando', ph: 'Escreva sua pergunta', label: 'Sua pergunta', send: 'Enviar', fine: 'Dot é um assistente com IA e pode errar. Não escreva dados pessoais nem do seu negócio nas mensagens.', priv: 'Privacidade', ended: 'Chat encerrado', again: 'Começar um novo chat', long: 'Pode encurtar um pouco? Consigo ler até 500 caracteres por mensagem.', limit: 'Por enquanto é tudo o que posso responder. Para o resto, escreva para ', slow: 'Desculpe, demorei demais. Tente de novo ou escreva para EMAIL e a Gabriela responde em até 2 dias úteis.', down: 'Agora não consigo responder. Escreva para EMAIL e a Gabriela responde em até 2 dias úteis.', hi: 'Posso contar o que a Gabriela faz e se serve para o seu negócio. Escolha uma pergunta ou escreva a sua.', role: 'O assistente da Gabriela', sugg: 'Respostas sugeridas', close: 'Fechar o chat',
+    pt: { book: 'Agendar uma chamada de 20 minutos', tab: ' (abre em outra aba)', leadOr: 'Ou enviar seus dados para a Gabriela antes', lead: 'Enviar meus dados para a Gabriela', ask: 'Enviar esta pergunta para a Gabriela', touch: 'Falar com a Gabriela', checking: 'Dot está verificando', ph: 'Escreva sua pergunta', label: 'Sua pergunta', send: 'Enviar', fine: 'Dot é um assistente com IA e pode errar. Não escreva dados pessoais nem do seu negócio nas mensagens.', priv: 'Privacidade', ended: 'Chat encerrado', again: 'Começar um novo chat', long: 'Pode encurtar um pouco? Consigo ler até 500 caracteres por mensagem.', limit: 'Por enquanto é tudo o que posso responder. Para o resto, escreva para ', slow: 'Desculpe, demorei demais. Tente de novo ou escreva para EMAIL e a Gabriela responde em até 2 dias úteis.', down: 'Agora não consigo responder. Escreva para EMAIL e a Gabriela responde em até 2 dias úteis.', hi: 'Posso contar o que a Gabriela faz e se serve para o seu negócio. Escolha uma pergunta ou escreva a sua.', role: 'O assistente da Gabriela', hiname: 'Olá, sou o Dot', sugg: 'Respostas sugeridas', close: 'Fechar o chat',
       lt: 'Enviar seus dados para a Gabriela', ls: 'Ela responde em até 2 dias úteis. Não inclua números, dados de clientes nem arquivos.', ln: 'Seu nome', le: 'Email', lb: 'Negócio', lbs: '(nome ou tipo)', lq: 'Sobre o que você gostaria de falar?', opt: '(opcional)', lc: 'Concordo em enviar estes dados, um breve resumo deste chat feito pelo Dot e as mensagens que escrevi, para que a Gabriela possa responder.', lsend: 'Enviar para a Gabriela', lno: 'Agora não', sending: 'Enviando...', add: 'Falta: ', fn: 'seu nome', fe: 'um email válido', fb: 'seu negócio', fc: 'seu consentimento (marque a caixa)', efields: 'Confira seu nome, email e negócio.', elimit: 'Já recebemos seus dados hoje. A Gabriela vai entrar em contato.', efail: 'Desculpe, não foi possível enviar. Escreva para ', nop: 'Sem problema. Você também pode escrever para EMAIL quando quiser.', thx: 'Obrigado, NAME. A Gabriela já tem seus dados. O próximo passo é uma chamada de 20 minutos: escolha o horário que preferir. A Gabriela está na Nova Zelândia e a página de agendamento mostra os horários no seu fuso. O Cal.com vai enviar uma confirmação com links para remarcar ou cancelar.', thx2: 'Obrigado, NAME. A Gabriela já tem seus dados e vai escrever em até 2 dias úteis para combinar uma chamada de 20 minutos.',
       order: ['Que serviços a Gabriela oferece?', 'Serve para o meu negócio?', 'Quer um Dot para o seu negócio?', 'Como começo?', 'Quanto custa?', 'Tem um exemplo?', 'Meus dados estão seguros?'] }
   };
@@ -47,10 +47,15 @@
   /* Dot is a set of images (WebP, PNG fallback) in assets/dot/, next to this file; the "working" magic is a light SVG layer on top */
   const ASSET = me ? me.replace(/dot\.js(\?.*)?$/, 'dot/') : '/assets/dot/';
   const pic = (n, w, cls) => `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${ASSET}${n}.webp"><img src="${ASSET}${n}.png" alt="" width="${w}" height="${w}" decoding="async" draggable="false"></picture>`;
-  /* waving: the body and the arm are separate images, so the arm can wave from the shoulder */
-  /* the arm sits behind the body, so its root never shows while it waves */
-  const WAVE = cls => `<span class="${cls}">${pic('dot-wave-arm', 96, 'd-arm')}${pic('dot-wave-body', 96)}${pic('dot-wave-blink', 96, 'd-wblink')}</span>`;
-  const FACE = () => pic('dot-face', 96, 'd-face') + pic('dot-blink', 96, 'd-blink') + WAVE('d-wavepose') + '<i class="d-glow" aria-hidden="true"></i>';
+  /* Dot's clips were generated with the Meta Model API (Muse Video 2) from one start image and are used exactly as downloaded: no trimming, re-encoding or background changes (prompts, video IDs and SHA-256 hashes are kept in a private clip record).
+     Idle: 5-second loop (breathing, a blink, a glance) on top of the start image. With "reduce motion" only the still image shows */
+  const IDLEVID = `<video class="n-vid" muted playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="${ASSET}dot-api-start-crema.webp"><source src="${ASSET}dot-api-idle.mp4" type="video/mp4"></video>`;
+  /* Hello: a 4-second clip from the same still image (lifts the arm, waves twice, back to rest), played on top and then hidden */
+  const WAVEVID = `<video class="n-wv" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="${ASSET}dot-api-wave.mp4" type="video/mp4"></video>`;
+  /* Searching (header only): a 5-second clip where he looks through a magnifying glass and puts it away, while his antenna lights up */
+  const LUPAVID = `<video class="n-lupa" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="${ASSET}dot-api-lupa.mp4" type="video/mp4"></video>`;
+  document.addEventListener('ended', e => { const v = e.target; if (v && v.classList && v.classList.contains('n-vid')) { try { v.currentTime = 0.5; } catch (x) {} v.play().catch(() => {}); } }, true); /* idle loops from 0.5 s: its first half second has a brighter antenna; the MP4 itself is not edited */
+  const RIG = (lupa) => `<span class="d-new">${pic('dot-api-start-crema', 96, 'n-idle')}${IDLEVID}${WAVEVID}${lupa ? LUPAVID : ''}<i class="n-glow" aria-hidden="true"></i></span>`;
   const STAR = (x, y, r, c, k) => `<path class="fx-star fx-s${k}" d="M${x} ${y - r} Q${x + r * .18} ${y - r * .18} ${x + r} ${y} Q${x + r * .18} ${y + r * .18} ${x} ${y + r} Q${x - r * .18} ${y + r * .18} ${x - r} ${y} Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${c}"/>`;
   const MAGIC = `<svg class="d-fx" viewBox="75 75 874 874" aria-hidden="true" focusable="false">
 <circle class="fx-glow" cx="464" cy="116" r="78" fill="url(#dotfx-glow)"/>
@@ -103,12 +108,12 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     <button type="button" class="dot-teaser-open" id="dotTeaserOpen">Hi! I'm <b>Dot</b> 👋 Got a question about your numbers?</button>
     <button type="button" class="dot-teaser-x" id="dotTeaserX" aria-label="Hide this message">${ICON.x}</button>
   </div>
-  <button type="button" class="dot-bub" id="dotBub" aria-expanded="false" aria-controls="dotPanel" aria-label="Chat with Dot, Gabriela's assistant"><span class="dot-c dot-img" aria-hidden="true">${FACE()}</span></button>
+  <button type="button" class="dot-bub" id="dotBub" aria-expanded="false" aria-controls="dotPanel" aria-label="Chat with Dot, Gabriela's assistant"><span class="dot-c dot-img dot-rig" aria-hidden="true">${RIG()}</span></button>
 </div>
 <section class="dot-panel" id="dotPanel" role="dialog" aria-labelledby="dotName" hidden>
   <div class="dot-head">
-    <div class="dot-av"><span class="dot-c dot-img" id="dotHead" aria-hidden="true">${FACE()}</span></div>
-    <div><h2 class="dot-name" id="dotName">Dot</h2><span class="dot-status" id="dotStatus">${T('role')}</span></div>
+    <div class="dot-av"><span class="dot-c dot-img dot-rig" id="dotHead" aria-hidden="true">${RIG(true)}</span></div>
+    <div><h2 class="dot-name" id="dotName">${T('hiname')}</h2><span class="dot-status" id="dotStatus">${T('role')}</span></div>
     <div class="dot-hbtns">
       <button type="button" class="dot-ibtn" id="dotAgain" aria-label="${T('again')}" title="${T('again')}">${ICON.again}</button>
       <button type="button" class="dot-ibtn" id="dotClose" aria-label="${T('close')}" title="${T('close')}">${ICON.x}</button>
@@ -132,7 +137,25 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
 
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const linkify = t => esc(t).replace(/hello@gabrielaolivera\.nz/g, `<a href="mailto:${EMAIL}">${EMAIL}</a>`);
-  const replay = (el, c) => { if (!el || rm()) return; el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+  /* the hello clip starts when the idle loop is back at its first frame, so a blink is never cut and the two clips meet on the same pose */
+  const helloWait = el => {
+    const iv = el && el.querySelector && el.querySelector('.n-vid');
+    if (!iv || rm() || iv.paused || !iv.duration) return 0;
+    return Math.max(0, (iv.duration - iv.currentTime) * 1000 - 40);
+  };
+  const waveClip = el => {
+    if (el._waveT) return;
+    const wait = helloWait(el);
+    el._waveT = setTimeout(() => { el._waveT = 0; waveNow(el); }, wait);
+  };
+  const waveNow = el => {
+    const v = el.querySelector('.n-wv'); if (!v) return;
+    v.onended = () => el.classList.remove('waving');
+    try { v.currentTime = 0; } catch (e) {}
+    const p = v.play(); el.classList.add('waving');
+    if (p && p.catch) p.catch(() => el.classList.remove('waving'));
+  };
+  const replay = (el, c) => { if (!el || rm()) return; if (c === 'hello' && el.classList.contains('dot-rig')) { waveClip(el); return; } if (el.classList.contains('dot-rig')) return; el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
   const scroll = () => { log.scrollTop = log.scrollHeight; };
   const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: k => { try { sessionStorage.setItem(k, '1'); } catch (e) {} } };
 
@@ -220,8 +243,21 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   function setWork(on) {
     [head].forEach(el => {
       if (!el) return;
-      if (on) { if (!rm()) el.classList.add('work'); }
-      else el.classList.remove('work'); /* no extra hop after each answer: Dot stays still */
+      const lv = el.querySelector('.n-lupa');
+      if (on) {
+        if (rm()) return;
+        el.classList.add('work');
+        if (lv) {
+          /* start with the magnifying glass already coming up, so even a quick answer shows it */
+          lv.loop = true; lv.onended = null;
+          if (!el.classList.contains('lupa')) { try { lv.currentTime = 0.3; } catch (e) {} }
+          el.classList.add('lupa');
+          const p = lv.play(); if (p && p.catch) p.catch(() => el.classList.remove('lupa'));
+        }
+      } else {
+        el.classList.remove('work'); /* the light goes off when the answer is in */
+        if (lv && el.classList.contains('lupa')) { lv.loop = false; lv.onended = () => { el.classList.remove('lupa'); lv.onended = null; }; } /* he finishes putting the glass away, then back to the calm loop */
+      }
     });
   }
   function setBusy(on) { busy = on; send.disabled = on; quick.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
@@ -250,7 +286,9 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     const ty = document.createElement('div');
     ty.className = 'dot-msg dot-bot dot-typing';
     /* while Dot works he holds his chart: the antenna glows, sparkles appear, the bars rise and the arrow draws itself */
-    ty.innerHTML = `<span class="dot-c dot-img dot-magic" aria-hidden="true">${pic('dot-chart', 96, 'd-chart')}${pic('dot-thinking', 96, 'd-think')}${MAGIC}</span><span class="dot-typing-t">${T('checking')} <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
+    /* while the answer is on its way, Dot juggles three little charts (a 5-second clip that starts and ends on his still pose, so it repeats without a jump) */
+    ty.innerHTML = `<span class="dot-c dot-img dot-rig dot-juggle" aria-hidden="true"><span class="d-new">${pic('dot-api-start-celeste', 96, 'n-idle')}<video class="n-jug" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="${ASSET}dot-api-juggle.mp4" type="video/mp4"></video></span></span><span class="dot-typing-t">${T('checking')} <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
+    { const jv = ty.querySelector('.n-jug'); if (jv) { jv.playbackRate = 1; const go = () => { try { jv.currentTime = 0.6; } catch (e) {} }; if (jv.readyState >= 1) go(); else jv.addEventListener('loadedmetadata', go, { once: true }); } }
     log.appendChild(ty); scroll();
     const t0 = Date.now();
     const r = await think(q);
@@ -360,8 +398,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (!openedOnce) { openedOnce = true; ping('open'); count('dot-open', 'Dot: opened'); }
     if (!started) {
       started = true;
-      log.innerHTML = `<div class="dot-intro"><span class="dot-c dot-img dot-introimg" aria-hidden="true">${WAVE('d-wavestill')}</span><span class="dot-intro-t">Hi, I'm Dot</span><span class="dot-intro-s">${T('role')}</span></div>`;
-      replay(log.querySelector('.dot-intro .dot-c'), 'hello');
+      log.innerHTML = ''; /* the header already says Hi, I'm Dot */
       setTimeout(() => add(T('hi'), 'bot'), rm() ? 0 : 500);
     }
     replay(head, 'hello');
@@ -394,7 +431,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
      Dot names the topic and offers the question as a button they can tap, or they type their own. */
   function relabel() {
     if (!input.disabled) input.placeholder = T('ph');
-    send.setAttribute('aria-label', T('send')); $('dotStatus').textContent = T('role');
+    send.setAttribute('aria-label', T('send')); $('dotStatus').textContent = T('role'); $('dotName').textContent = T('hiname');
     for (const [id, k] of [['dotAgain', 'again'], ['dotClose', 'close']]) { const e = $(id); if (e) { e.setAttribute('aria-label', T(k)); e.title = T(k); } }
     const ip = log.querySelector('.dot-intro-s'); if (ip) ip.textContent = T('role'); quick.setAttribute('aria-label', T('sugg'));
     const lab = root.querySelector('label[for=dotIn]'); if (lab) lab.textContent = T('label');
@@ -454,10 +491,10 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   const heroEl = document.querySelector('.hero');
   const tease = () => {
     if (!panel.hidden || store.get('dot-teased')) return;
+    const wait = helloWait(bubDot);
     replay(bubDot, 'hello');
     if (atFoot()) return;
-    teaser.hidden = false;
-    setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 5000); 
+    setTimeout(() => { if (!panel.hidden) return; teaser.hidden = false; setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 5000); }, wait);
   };
   if (!store.get('dot-teased')) setTimeout(() => {
     if (!heroEl) { tease(); return; }
@@ -466,5 +503,5 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     const chk = () => { if (!clash()) { removeEventListener('scroll', chk); tease();  } };
     addEventListener('scroll', chk, { passive: true }); chk();
   }, 2500);
-  else setTimeout(hopOnce, 1400); setInterval(() => { if (panel.hidden && !store.get('dot-teased') && !atFoot()) { replay(bubDot, 'hello'); teaser.hidden = false; setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 5000); } }, 45000); setInterval(() => { if (panel.hidden && teaser.hidden) { bubDot.classList.remove('hello'); replay(bubDot, 'look'); } }, 12000);
+  else setTimeout(hopOnce, 1400); setInterval(() => { if (panel.hidden && !store.get('dot-teased') && !atFoot()) { const wait = helloWait(bubDot); replay(bubDot, 'hello'); setTimeout(() => { if (!panel.hidden) return; teaser.hidden = false; setTimeout(() => { if (!teaseHold) teaser.hidden = true; }, 5000); }, wait); } }, 45000); setInterval(() => { if (panel.hidden && teaser.hidden) { bubDot.classList.remove('hello'); replay(bubDot, 'look'); } }, 12000);
 })();
