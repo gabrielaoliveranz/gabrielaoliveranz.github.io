@@ -140,6 +140,18 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (v.readyState >= 2) go(); else v.addEventListener('canplay', go, { once: true });
   };
   root.querySelectorAll('video.n-vid').forEach(tryPlay);
+  /* if the phone blocked the clips, the visitor's first tap is allowed to start them: idle starts for good, the other clips
+     are started and paused at once so later plays (wave, search) are allowed too. Nothing happens if the clips already play */
+  const unlock = () => {
+    if (rm() || !root.querySelector('.dot-rig.still')) return;
+    ['touchend', 'click', 'keydown'].forEach(ev => document.removeEventListener(ev, unlock, true));
+    root.querySelectorAll('.dot-rig video').forEach(v => {
+      const r = v.closest('.dot-rig'), keep = v.classList.contains('n-vid');
+      const p = v.play();
+      if (p && p.then) p.then(() => { if (!keep) { v.pause(); try { v.currentTime = 0; } catch (e) {} } if (r) r.classList.remove('still'); }).catch(() => {});
+    });
+  };
+  ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, true));
 
   const $ = id => document.getElementById(id);
   const launch = $('dotLaunch'), bub = $('dotBub'), teaser = $('dotTeaser'), panel = $('dotPanel'), log = $('dotLog'),
