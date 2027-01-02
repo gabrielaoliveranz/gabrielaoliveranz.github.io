@@ -103,6 +103,7 @@
 .dot-ibtn svg{width:18px;height:18px}
 .dot-head .dot-ibtn:focus-visible{outline-color:var(--d-sky)}
 .dot-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
+.dot-log{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px);mask-image:linear-gradient(to bottom,transparent 0,#000 16px)} /* messages fade out under the header instead of poking out below its straight edge */
 /* welcome: a small Dot beside the title, so the greeting and the suggested questions fit without scrolling */
 .dot-intro{display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:0 4px 2px}
 .dot-intro .dot-c{width:64px;height:64px;grid-row:1 / 3}

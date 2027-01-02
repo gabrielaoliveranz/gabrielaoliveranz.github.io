@@ -156,7 +156,16 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (p && p.catch) p.catch(() => el.classList.remove('waving'));
   };
   const replay = (el, c) => { if (!el || rm()) return; if (c === 'hello' && el.classList.contains('dot-rig')) { waveClip(el); return; } if (el.classList.contains('dot-rig')) return; el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
-  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  /* where the chat stays anchored: the bottom, the start of a long answer, or wherever the visitor scrolled to.
+     Re-applied whenever the log changes size (the suggestion chips below it can add a row after an answer arrives) */
+  let pin = 'bottom', pinEl = null;
+  const place = () => {
+    if (pin === 'bottom') log.scrollTop = log.scrollHeight;
+    else if (pin === 'answer' && pinEl) { const need = log.scrollHeight - pinEl.offsetTop + 12; log.scrollTop = need <= log.clientHeight ? log.scrollHeight : Math.max(0, pinEl.offsetTop - 12); }
+  };
+  const scroll = () => { pin = 'bottom'; place(); };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => log.addEventListener(ev, () => { pin = 'user'; }, { passive: true }));
+  if (window.ResizeObserver) new ResizeObserver(place).observe(log);
   const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: k => { try { sessionStorage.setItem(k, '1'); } catch (e) {} } };
 
   /* anonymous counts: GoatCounter (already on the site) and a daily total on the Worker */
@@ -192,8 +201,8 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
       });
       log.appendChild(r);
     }
-    /* a long answer opens at its first line, not its last */
-    if (who !== 'me' && d.offsetHeight > log.clientHeight * 0.6) log.scrollTop = Math.max(0, d.offsetTop - 12); else scroll();
+    /* an answer shows whole with its thumbs when it fits; a longer one opens at its first line */
+    if (who !== 'me') { pin = 'answer'; pinEl = d; place(); } else scroll();
   }
 
   let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
