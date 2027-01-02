@@ -129,6 +129,10 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   <p class="dot-fine" id="dotFine">${T('fine')} <a href="/privacy/#dot">${T('priv')}</a></p>
 </section>`;
   document.body.appendChild(root);
+  /* some phones refuse to play videos on their own (iPhone in Low Power Mode, data saver): then Dot stays on his still image
+     instead of showing a play button */
+  const tryPlay = v => { if (!v || rm()) return; const p = v.play(); if (p && p.catch) p.catch(() => { const r = v.closest('.dot-rig'); if (r) r.classList.add('still'); }); };
+  root.querySelectorAll('video.n-vid').forEach(tryPlay);
 
   const $ = id => document.getElementById(id);
   const launch = $('dotLaunch'), bub = $('dotBub'), teaser = $('dotTeaser'), panel = $('dotPanel'), log = $('dotLog'),
@@ -161,7 +165,14 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   let pin = 'bottom', pinEl = null;
   const place = () => {
     if (pin === 'bottom') log.scrollTop = log.scrollHeight;
-    else if (pin === 'answer' && pinEl) { const need = log.scrollHeight - pinEl.offsetTop + 12; log.scrollTop = need <= log.clientHeight ? log.scrollHeight : Math.max(0, pinEl.offsetTop - 12); }
+    else if (pin === 'answer' && pinEl) {
+      /* everything after the answer fits: show it all; if not, at least the answer with its thumbs; if not, the answer's first line */
+      const r = pinEl.nextElementSibling && pinEl.nextElementSibling.classList.contains('dot-rate') ? pinEl.nextElementSibling : pinEl;
+      const endR = r.offsetTop + r.offsetHeight + 16;
+      if (log.scrollHeight - pinEl.offsetTop + 12 <= log.clientHeight) log.scrollTop = log.scrollHeight;
+      else if (endR - pinEl.offsetTop + 12 <= log.clientHeight) log.scrollTop = endR - log.clientHeight;
+      else log.scrollTop = Math.max(0, pinEl.offsetTop - 12);
+    }
   };
   const scroll = () => { pin = 'bottom'; place(); };
   ['wheel', 'touchstart', 'keydown'].forEach(ev => log.addEventListener(ev, () => { pin = 'user'; }, { passive: true }));
@@ -208,6 +219,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
   let askedQ = new Set(), hist = [], turns = 0, busy = false, ended = false, started = false, openedOnce = false, asked = false;
   /* what the visitor has told Dot so far (kind of business, systems, question...), never names or contact details;
      sent back with each question so Dot doesn't ask twice, and used to fill in the form */
+  let replyN = 0, lastOffer = -9, langNoted = false;
   let known = {}, offered = false, leadSent = false, booking = 'https://cal.com/gabrielaolivera/intro', counted = {};
   /* the booking page comes from the Worker (BOOKING_URL); only a Cal.com page is accepted */
   const okBooking = u => typeof u === 'string' && /^https:\/\/cal\.com\/[\w-]+\/[\w-]+$/.test(u);
@@ -298,7 +310,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     /* while the answer is on its way, Dot juggles three little charts (a 5-second clip that starts and ends on his still pose, so it repeats without a jump) */
     ty.innerHTML = `<span class="dot-c dot-img dot-rig dot-juggle" aria-hidden="true"><span class="d-new">${pic('dot-api-start-celeste', 96, 'n-idle')}<video class="n-jug" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="${ASSET}dot-api-juggle.mp4" type="video/mp4"></video></span></span><span class="dot-typing-t">${T('checking')} <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>`;
     { const jv = ty.querySelector('.n-jug'); if (jv) { jv.playbackRate = 1; const go = () => { try { jv.currentTime = 0.6; } catch (e) {} }; if (jv.readyState >= 1) go(); else jv.addEventListener('loadedmetadata', go, { once: true }); } }
-    log.appendChild(ty); scroll();
+    log.appendChild(ty); scroll(); tryPlay(ty.querySelector('.n-jug'));
     const t0 = Date.now();
     const r = await think(q);
     const wait = MIN_WORK() - (Date.now() - t0);
@@ -315,9 +327,22 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
     if (!counted.p && ['snapshot', 'checkin', 'growth'].includes(known.plan)) { counted.p = 1; ping('plan_' + known.plan); }
     const want = r.flag !== 'end' && (r.offer_call || LEAD_Q.has(q) || (r.cta && ['interested', 'price', 'call'].includes(known.intent)));
     let offer = want ? { book: !!r.offer_call || leadSent, lead: !leadSent } : null;
+    /* the booking buttons don't follow every reply: after they show, the next two replies go without them
+       (the earlier ones stay in the chat), unless the visitor asks about a call, prices or getting started */
+    replyN++;
+    const askedCall = LEAD_Q.has(q) || known.intent === 'call' || /\b(call|book|meet|talk|price|prices|cost|quote|start|llamada|reservar|hablar|precio|cuesta|empezar|chamada|agendar|preço|custa|começar)\b/i.test(q);
+    if (offer && !askedCall && replyN - lastOffer < 3) offer = null;
+    if (offer) lastOffer = replyN;
     if (r.ask && r.flag !== 'end') offer = Object.assign(offer || {}, { ask: { q, ticket: r.ask } });
     if (offer) log.querySelectorAll('.dot-leadbtn,.dot-book').forEach(b => { if (b.previousElementSibling && b.previousElementSibling.tagName === 'BR') b.previousElementSibling.remove(); b.remove(); }); /* only the newest offer stays */
     ty.remove(); setWork(false); suggest(r.options); add(r.reply, 'bot', !!r.cta, r.link, true, offer);
+    /* a visitor writing in another language is told once that Gabriela works in English and Spanish (shown by the page, so it never depends on the model) */
+    if (typeof r.lang === 'string' && r.lang !== 'en' && r.lang !== 'es' && !langNoted) {
+      langNoted = true;
+      const n = document.createElement('p'); n.className = 'dot-langnote';
+      n.textContent = r.lang === 'pt' ? 'A Gabriela trabalha em inglês e espanhol (chamadas, e-mails e relatórios).' : 'Gabriela works in English and Spanish (calls, emails and reports). Gabriela trabaja en inglés y español.';
+      log.appendChild(n); place();
+    }
     /* Dot's own replies carry a signature from the server; replies without one are ignored there */
     hist.push({ role: 'user', content: q }, r.sig ? { role: 'assistant', content: r.reply, sig: r.sig } : { role: 'assistant', content: r.reply });
     setBusy(false);
@@ -396,7 +421,7 @@ ${STAR(640, 395, 52, '#4fd8cc', 1)}${STAR(915, 400, 40, '#7fd5ff', 2)}${STAR(915
 
   function restart() {
     if (busy) return;
-    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; counted = {}; chatBox(true); suggest();
+    hist = []; turns = 0; ended = false; started = false; askedQ = new Set(); known = {}; offered = false; leadSent = false; counted = {}; replyN = 0; lastOffer = -9; langNoted = false; chatBox(true); suggest();
     input.disabled = false; input.placeholder = T('ph'); send.disabled = false; quick.hidden = false;
     open();
   }

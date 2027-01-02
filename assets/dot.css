@@ -226,3 +226,8 @@
 .dot-bot.dot-typing{background:#dfebf7} /* same light blue as the juggle clip as the browser shows it, so the video edge disappears */
 .dot-rig .n-jug{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.dot-rig .n-jug{display:none}.dot-bot.dot-typing{background:var(--d-tint)}} /* the still start image has the #E3EEFA background, the same as the normal bubble */
+
+/* never show the browser's own play button on Dot's clips; if a phone won't play them, show the still image */
+.dot-rig video::-webkit-media-controls,.dot-rig video::-webkit-media-controls-start-playback-button,.dot-rig video::-webkit-media-controls-overlay-play-button,.dot-rig video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
+.dot-rig.still video{display:none!important}
+.dot-langnote{margin:0 0 2px;padding:0 4px;font-size:13px;line-height:1.4;color:#3d4b5f;font-style:italic} /* contrast 8.6:1 on the chat paper */
